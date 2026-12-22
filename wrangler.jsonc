@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard, or the Git-connected build fails.
+  "name": "holomaps",
+  "compatibility_date": "2026-12-22",
+  // Static files only: no Worker script runs.
+  "assets": { "directory": "./dist" },
+  // Gives other branches their own preview address.
+  "preview_urls": true,
+  // The first deploy creates the DNS record and certificate for this host.
+  "routes": [{ "pattern": "holomaps.nolnoch.com", "custom_domain": true }]
+}

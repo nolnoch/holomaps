@@ -1,0 +1,116 @@
+// Usage: node tools/build-dungeon.ts <dungeon-id>
+// dungeons/<id>.json + game files -> public/dungeons/<id>/{mesh.glb, navmesh.bin, dungeon.json}
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { Document, NodeIO } from '@gltf-transform/core';
+import { prune, weld } from '@gltf-transform/functions';
+import type { Dungeon, Marker, Room, Vec3, Zone } from '../src/shared/format.ts';
+import { buildRoute, dist, Floor, LIQUID_CELL, type RouteConfig, type WaterTile } from '../src/shared/paths.ts';
+import { buildNav, collidable } from './lib/navmesh.ts';
+import { loadWmo } from './lib/wmo.ts';
+
+interface Config {
+  name: string; subtitle: string; gameBuild: string; wmo: number; navRadius: number;
+  zones: Zone[]; rooms: Record<string, { name: string; zone: string; outside?: boolean }>; markers: Marker[]; sources: Dungeon['sources'];
+  routes: RouteConfig[];
+}
+const id = process.argv[2];
+if (!id) throw new Error('usage: node tools/build-dungeon.ts <dungeon-id>');
+const cfg: Config = JSON.parse(readFileSync(new URL(`../dungeons/${id}.json`, import.meta.url), 'utf8'));
+const out = new URL(`../public/dungeons/${id}/`, import.meta.url);
+const problems: string[] = [];
+const r2 = (p: ArrayLike<number>): Vec3 => [0, 1, 2].map((k) => Math.round(p[k] * 100) / 100) as Vec3;
+
+const w = await loadWmo(cfg.wmo);
+const doc = new Document(), buf = doc.createBuffer(), scene = doc.createScene(id), floor = new Floor();
+const lo: Vec3 = [1e9, 1e9, 1e9], hi: Vec3 = [-1e9, -1e9, -1e9];
+const addMesh = (name: string, pos: Float32Array<ArrayBuffer>, idx: Uint32Array<ArrayBuffer>) => {
+  const prim = doc.createPrimitive()
+    .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(pos).setBuffer(buf))
+    .setIndices(doc.createAccessor().setType('SCALAR').setArray(idx).setBuffer(buf));
+  scene.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(prim)));
+};
+
+const rooms: Room[] = [], water: WaterTile[] = [];
+let tris = 0;
+for (const g of w.groups) {
+  const keep: number[] = [];
+  for (let t = 0; t < g.triMat.length; t++) if (collidable(g.triFlags[t])) keep.push(g.indices[t * 3], g.indices[t * 3 + 1], g.indices[t * 3 + 2]);
+  const map = new Map<number, number>(), pos: number[] = [];
+  const idx = Uint32Array.from(keep, (i) => {
+    let n = map.get(i);
+    if (n === undefined) { map.set(i, (n = map.size)); pos.push(g.positions[i * 3], g.positions[i * 3 + 1], g.positions[i * 3 + 2]); }
+    return n;
+  });
+  floor.add(pos, idx, g.index);
+  tris += idx.length / 3;
+  const c: Vec3 = [0, 0, 0];
+  for (let i = 0; i < pos.length; i++) c[i % 3] += pos[i] / (pos.length / 3);
+  if (!cfg.rooms[g.index]?.outside) for (let i = 0; i < pos.length; i++) { lo[i % 3] = Math.min(lo[i % 3], pos[i]); hi[i % 3] = Math.max(hi[i % 3], pos[i]); }
+  const node = `room_${g.index}`, rc = cfg.rooms[g.index];
+  if (!rc) problems.push(`room ${g.index} (${g.name}) has no entry in the config`);
+  addMesh(node, new Float32Array(pos), idx);
+  rooms.push({ id: g.index, node, name: rc?.name ?? g.name, zone: rc?.zone ?? cfg.zones[0].id, outside: rc?.outside, center: r2(c) });
+  const L = g.liquid;
+  if (L && !rc?.outside) L.tiles.forEach((t, i) => {
+    if ((t & 15) === 15) return;
+    const tx = i % (L.nx - 1), ty = Math.floor(i / (L.nx - 1));
+    water.push({ x: L.corner[0] + tx * LIQUID_CELL, z: L.corner[2] - (ty + 1) * LIQUID_CELL, y: L.heights[tx + ty * L.nx] });
+  });
+}
+for (const id of Object.keys(cfg.rooms)) if (!w.groups[+id]) problems.push(`config names room ${id}, which does not exist`);
+water.forEach((t) => floor.addWater(t));
+// Game water runs on under the rock. Draw only the parts with a floor below, in thirds of a tile.
+const quads = water.flatMap((t) => Array.from({ length: 9 }, (_, i) => ({ x: t.x + ((i % 3) * LIQUID_CELL) / 3, y: t.y, z: t.z + (Math.floor(i / 3) * LIQUID_CELL) / 3 })))
+  .filter((q) => { const f = floor.at(q.x + LIQUID_CELL / 6, q.y, q.z + LIQUID_CELL / 6); return f && f.depth > 0 && Math.abs(f.y - q.y) < 0.1; });
+if (quads.length) {
+  const s = LIQUID_CELL / 3;
+  addMesh('water', Float32Array.from(quads.flatMap((t) => [t.x, t.y, t.z, t.x, t.y, t.z + s, t.x + s, t.y, t.z + s, t.x + s, t.y, t.z])),
+    Uint32Array.from(quads.flatMap((_, i) => [0, 1, 2, 0, 2, 3].map((k) => i * 4 + k))));
+}
+
+const nav = await buildNav(w, cfg.wmo, water, cfg.navRadius);
+for (const m of cfg.markers) { const f = floor.at(...m.pos); if (!f || Math.abs(f.y - m.pos[1]) > 2) problems.push(`${m.name} is not on a floor (${f ? `nearest is ${(m.pos[1] - f.y).toFixed(1)} yd away` : 'none here'})`); }
+
+/** First collidable triangle crossed by a-b, as a fraction of the way. Drops must have clear air. */
+function blocked(a: Vec3, b: Vec3): number | undefined {
+  const d = [0, 1, 2].map((k) => b[k] - a[k]); let first: number | undefined;
+  for (const g of w.groups) for (let t = 0; t < g.triMat.length; t++) {
+    if (!collidable(g.triFlags[t])) continue;
+    const P = [0, 1, 2].map((k) => { const i = g.indices[t * 3 + k] * 3; return g.positions.subarray(i, i + 3); });
+    const e1 = [0, 1, 2].map((k) => P[1][k] - P[0][k]), e2 = [0, 1, 2].map((k) => P[2][k] - P[0][k]);
+    const h = cross(d, e2), det = dot(e1, h); if (Math.abs(det) < 1e-9) continue;
+    const s = [0, 1, 2].map((k) => a[k] - P[0][k]), u = dot(s, h) / det; if (u < 0 || u > 1) continue;
+    const q = cross(s, e1), v = dot(d, q) / det; if (v < 0 || u + v > 1) continue;
+    const f = dot(e2, q) / det; if (f > 0 && f < 1 && (first === undefined || f < first)) first = f;
+  }
+  return first;
+}
+const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: number[], b: number[]) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+const routes = cfg.routes.map((rc) => {
+  const { route, problems: p } = buildRoute(rc, cfg.markers, nav.query, floor);
+  p.forEach((m) => problems.push(`route ${rc.id}: ${m}`));
+  console.log(`route ${rc.id}`);
+  for (const s of route.stops) {
+    console.log(`  ${s.title}: ${s.length} yd, ${s.swim} swimming, rooms ${s.rooms.join(' > ')}`);
+    if (!s.drop) continue;
+    const edge: Vec3 = [s.drop[0], s.pos[1] + 1.5, s.drop[2]], over = blocked([s.pos[0], edge[1], s.pos[2]], edge), down = blocked(edge, [s.drop[0], s.drop[1] + 0.5, s.drop[2]]);
+    if (over !== undefined) problems.push(`route ${rc.id}: the drop at "${s.title}" hits a wall before the edge`);
+    if (down !== undefined) problems.push(`route ${rc.id}: the drop at "${s.title}" hits rock ${(down * (edge[1] - s.drop[1])).toFixed(1)} yd down`);
+    const depth = floor.at(...s.drop)?.depth ?? 0;
+    console.log(`    drop ${dist(s.pos, s.drop).toFixed(1)} yd (${(s.pos[1] - s.drop[1]).toFixed(1)} down) onto ${depth ? `water ${depth.toFixed(1)} yd deep` : 'ground'}`);
+  }
+  return route;
+});
+
+const portals = w.portals.map((p) => ({ a: p.a, b: p.b, center: r2([0, 1, 2].map((k) => p.verts.reduce((s, v) => s + v[k], 0) / p.verts.length)) }));
+const data: Dungeon = { id, name: cfg.name, subtitle: cfg.subtitle, gameBuild: cfg.gameBuild, wmo: cfg.wmo, bounds: [r2(lo), r2(hi)], zones: cfg.zones, rooms, water: water.map((t) => r2([t.x, t.y, t.z])), portals, markers: cfg.markers, routes, sources: cfg.sources };
+await doc.transform(weld(), prune());
+const glb = await new NodeIO().writeBinary(doc);
+mkdirSync(out, { recursive: true });
+writeFileSync(new URL('mesh.glb', out), glb);
+writeFileSync(new URL('navmesh.bin', out), nav.data);
+writeFileSync(new URL('dungeon.json', out), JSON.stringify(data));
+console.log(`${rooms.length} rooms, ${tris} triangles, ${water.length} water tiles, mesh ${(glb.length / 1e6).toFixed(2)} MB, navmesh ${(nav.data.length / 1e6).toFixed(2)} MB`);
+if (problems.length) { console.error(`\n${problems.length} problem(s):\n- ${problems.join('\n- ')}`); process.exitCode = 1; }

@@ -1,0 +1,452 @@
+{
+ "name": "Wailing Caverns",
+ "subtitle": "The Barrens",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7952328,
+ "navRadius": 1.2,
+ "zones": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "pit",
+   "name": "Pit of Fangs",
+   "color": "#34d399"
+  },
+  {
+   "id": "cobrahn",
+   "name": "Cobrahn's Branch",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "gully",
+   "name": "Screaming Gully",
+   "color": "#fb923c"
+  },
+  {
+   "id": "pythas",
+   "name": "Pythas's Hollow",
+   "color": "#f472b6"
+  },
+  {
+   "id": "chasm",
+   "name": "Winding Chasm",
+   "color": "#a3e635"
+  },
+  {
+   "id": "crag",
+   "name": "Crag of the Everliving",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "dream",
+   "name": "Naralex's Chamber",
+   "color": "#c084fc"
+  },
+  {
+   "id": "outside",
+   "name": "Behind the portal",
+   "color": "#64748b"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Anacondra's Cavern",
+   "zone": "pit"
+  },
+  "1": {
+   "name": "Pit River",
+   "zone": "pit"
+  },
+  "2": {
+   "name": "Cobrahn's Tunnel",
+   "zone": "cobrahn"
+  },
+  "3": {
+   "name": "Screaming Gully",
+   "zone": "gully"
+  },
+  "4": {
+   "name": "Naralex's Chamber",
+   "zone": "dream"
+  },
+  "5": {
+   "name": "Entrance Cave",
+   "zone": "entrance"
+  },
+  "6": {
+   "name": "Entrance Descent",
+   "zone": "entrance"
+  },
+  "7": {
+   "name": "Pit of Fangs",
+   "zone": "pit"
+  },
+  "8": {
+   "name": "Kresh's Channel",
+   "zone": "cobrahn"
+  },
+  "9": {
+   "name": "Crag of the Everliving",
+   "zone": "crag"
+  },
+  "10": {
+   "name": "Outer Cave",
+   "zone": "outside",
+   "outside": true
+  },
+  "11": {
+   "name": "Dreamer's Rock",
+   "zone": "outside",
+   "outside": true
+  },
+  "12": {
+   "name": "River Crossing",
+   "zone": "gully"
+  },
+  "13": {
+   "name": "Slanted Hall",
+   "zone": "crag"
+  },
+  "14": {
+   "name": "Middle Bridge",
+   "zone": "chasm"
+  },
+  "15": {
+   "name": "East Gully Passage",
+   "zone": "chasm"
+  },
+  "16": {
+   "name": "Faerie Dragon Passage",
+   "zone": "pythas"
+  },
+  "17": {
+   "name": "Upper Pit Passage",
+   "zone": "pythas"
+  },
+  "18": {
+   "name": "Pythas's Hollow",
+   "zone": "pythas"
+  },
+  "19": {
+   "name": "Winding Chasm",
+   "zone": "chasm"
+  },
+  "20": {
+   "name": "Chasm Link",
+   "zone": "chasm"
+  },
+  "21": {
+   "name": "Skum's Pool",
+   "zone": "chasm"
+  },
+  "22": {
+   "name": "Sandy Tunnel",
+   "zone": "pythas"
+  }
+ },
+ "sources": [
+  {
+   "label": "Method: Wailing Caverns (WoW: Forever)",
+   "url": "https://www.method.gg/wow-forever/dungeons/wailing-caverns"
+  },
+  {
+   "label": "ExpCarry: Wailing Caverns guide",
+   "url": "https://expcarry.com/wow-forever-wailing-caverns-guide"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    163.5,
+    -73.7,
+    132.9
+   ],
+   "notes": []
+  },
+  {
+   "id": "disciple",
+   "name": "Disciple of Naralex",
+   "kind": "npc",
+   "pos": [
+    135,
+    -78.1,
+    125.4
+   ],
+   "notes": [
+    "Starts the escort once Anacondra, Cobrahn, Pythas and Serpentis are dead."
+   ]
+  },
+  {
+   "id": "anacondra",
+   "name": "Lady Anacondra",
+   "kind": "boss",
+   "pos": [
+    -15.3,
+    -87.7,
+    297.2
+   ],
+   "notes": [
+    "Interrupt Sleep first, then Healing Touch.",
+    "Thorns Aura reflects melee damage."
+   ]
+  },
+  {
+   "id": "kresh",
+   "name": "Kresh",
+   "kind": "boss",
+   "pos": [
+    64.4,
+    -106.7,
+    319.1
+   ],
+   "notes": [
+    "High armour and Bite, no tricks.",
+    "Patrols the water, so the marker is only a typical position."
+   ]
+  },
+  {
+   "id": "cobrahn",
+   "name": "Lord Cobrahn",
+   "kind": "boss",
+   "pos": [
+    151.1,
+    -72.6,
+    414.4
+   ],
+   "notes": [
+    "Interrupt Druid's Slumber, then Healing Touch.",
+    "Serpent Form near death: expect harder melee hits."
+   ]
+  },
+  {
+   "id": "faerie",
+   "name": "Deviate Faerie Dragon",
+   "kind": "rare",
+   "pos": [
+    0,
+    -67,
+    -55.9
+   ],
+   "notes": [
+    "Rare spawn.",
+    "Kill the Druid of the Fang adds first."
+   ]
+  },
+  {
+   "id": "pythas",
+   "name": "Lord Pythas",
+   "kind": "boss",
+   "pos": [
+    -36.8,
+    -79.5,
+    -241.1
+   ],
+   "notes": [
+    "Kill the Druid and Deviate Shambler adds first.",
+    "Interrupt Druid's Slumber and Healing Touch.",
+    "Thunderclap damages and slows everyone close."
+   ]
+  },
+  {
+   "id": "skum",
+   "name": "Skum",
+   "kind": "boss",
+   "pos": [
+    285.6,
+    -69.2,
+    -313
+   ],
+   "notes": [
+    "Chained Bolt jumps between players: spread out."
+   ]
+  },
+  {
+   "id": "serpentis",
+   "name": "Lord Serpentis",
+   "kind": "boss",
+   "pos": [
+    120.2,
+    -28.6,
+    -24.6
+   ],
+   "notes": [
+    "Kill the two Druid adds first.",
+    "Interrupt Druid's Slumber and Healing Touch."
+   ]
+  },
+  {
+   "id": "verdan",
+   "name": "Verdan the Everliving",
+   "kind": "boss",
+   "pos": [
+    81.9,
+    -31,
+    32.3
+   ],
+   "notes": [
+    "The hardest melee hits in the dungeon.",
+    "Grasping Vines damages and roots."
+   ]
+  },
+  {
+   "id": "mutanus",
+   "name": "Mutanus the Devourer",
+   "kind": "boss",
+   "pos": [
+    -115.4,
+    -94,
+    240
+   ],
+   "notes": [
+    "Two waves of adds come first.",
+    "Thundercrack stuns nearby players for 2 s; Terrify fears for 4 s."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "All eight bosses, in the order both guides list them.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. The Disciple of Naralex stands just ahead; you come back to him for the escort."
+    },
+    {
+     "at": "anacondra",
+     "text": "Down through the Pit of Fangs. She patrols, so clear around her and pull her away from the other mobs."
+    },
+    {
+     "at": "kresh",
+     "text": "Back down to the water. Optional, and close to the path."
+    },
+    {
+     "at": "cobrahn",
+     "text": "Follow the long tunnel to its dead end."
+    },
+    {
+     "at": "pythas",
+     "text": "Long run back: out of Cobrahn's Branch, past the Pit of Fangs and along the Screaming Gully. Watch for the rare Faerie Dragon in the side passage."
+    },
+    {
+     "at": "skum",
+     "text": "On to the pool at the far end of the Winding Chasm."
+    },
+    {
+     "title": "The Jump",
+     "pos": [
+      291,
+      -58.2,
+      -3
+     ],
+     "drop": [
+      287,
+      -64,
+      3
+     ],
+     "text": "The path breaks here: about 7 yards across and 6 down. There is no way back up, so let everyone gather before you go."
+    },
+    {
+     "at": "serpentis",
+     "text": "Along the upper level of the Screaming Gully. The drop at the edge is 45 yards, so keep fights away from it."
+    },
+    {
+     "at": "verdan",
+     "text": "Same ledge, a short walk further on."
+    },
+    {
+     "title": "Verdan's Drop",
+     "pos": [
+      51,
+      -31,
+      43
+     ],
+     "drop": [
+      43,
+      -105.9,
+      46
+     ],
+     "text": "Shortcut: jump off the west end of the ledge into the pool, 75 yards below. The water is 13 yards deep there and too shallow or missing everywhere else."
+    },
+    {
+     "at": "disciple",
+     "text": "Swim ashore and head back up to the entrance. Clear leftover mobs, then start the escort."
+    },
+    {
+     "at": "mutanus",
+     "text": "Escort the Disciple to Naralex and defend the ritual. If the Disciple dies, the instance has to be reset."
+    }
+   ]
+  },
+  {
+   "id": "fangs",
+   "name": "Fang leaders",
+   "note": "Only the four bosses the escort needs, then Mutanus.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. The Disciple of Naralex stands just ahead; you come back to him for the escort."
+    },
+    {
+     "at": "anacondra",
+     "text": "Down through the Pit of Fangs. She patrols, so clear around her and pull her away from the other mobs."
+    },
+    {
+     "at": "cobrahn",
+     "text": "Follow the long tunnel to its dead end."
+    },
+    {
+     "at": "pythas",
+     "text": "Long run back: out of Cobrahn's Branch, past the Pit of Fangs and along the Screaming Gully. Watch for the rare Faerie Dragon in the side passage."
+    },
+    {
+     "title": "The Jump",
+     "pos": [
+      291,
+      -58.2,
+      -3
+     ],
+     "drop": [
+      287,
+      -64,
+      3
+     ],
+     "text": "The path breaks here: about 7 yards across and 6 down. There is no way back up, so let everyone gather before you go."
+    },
+    {
+     "at": "serpentis",
+     "text": "Along the upper level of the Screaming Gully. The drop at the edge is 45 yards, so keep fights away from it."
+    },
+    {
+     "title": "Verdan's Drop",
+     "pos": [
+      51,
+      -31,
+      43
+     ],
+     "drop": [
+      43,
+      -105.9,
+      46
+     ],
+     "text": "Shortcut: jump off the west end of the ledge into the pool, 75 yards below. The water is 13 yards deep there and too shallow or missing everywhere else."
+    },
+    {
+     "at": "disciple",
+     "text": "Swim ashore and head back up to the entrance. Clear leftover mobs, then start the escort."
+    },
+    {
+     "at": "mutanus",
+     "text": "Escort the Disciple to Naralex and defend the ritual. If the Disciple dies, the instance has to be reset."
+    }
+   ]
+  }
+ ]
+}

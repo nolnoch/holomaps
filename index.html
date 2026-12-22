@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dungeon hologram</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <canvas id="view" aria-label="3D dungeon map"></canvas>
+  <div id="labels"></div>
+  <header id="head">
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+    <div id="routes" role="group" aria-label="Route"></div>
+    <p id="route-note"></p>
+  </header>
+  <aside id="tools">
+    <div id="compass" title="North"><i></i><b>N</b></div>
+    <button id="t-overview" title="Show the whole dungeon (O)">Overview</button>
+    <button id="t-labels" title="Show or hide labels (L)" aria-pressed="true">Labels</button>
+    <button id="t-ceil" title="Show or hide ceilings (C)" aria-pressed="false">Ceilings</button>
+    <button id="t-edit" title="Draw your own route (E)" aria-pressed="false">Edit route</button>
+  </aside>
+  <section id="editor" hidden></section>
+  <footer id="foot">
+    <button id="prev" aria-label="Previous stop">‹</button>
+    <div id="card" aria-live="polite">
+      <h2 id="stop-title"></h2>
+      <p id="stop-meta"></p>
+      <p id="stop-text"></p>
+      <ul id="stop-notes"></ul>
+    </div>
+    <button id="next" aria-label="Next stop">›</button>
+    <ol id="pips"></ol>
+  </footer>
+  <p id="status" role="status"></p>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
