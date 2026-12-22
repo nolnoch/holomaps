@@ -3,7 +3,7 @@ export type Vec3 = [number, number, number];
 
 export interface Room { id: number; node: string; name: string; zone: string; center: Vec3; outside?: boolean /* behind the instance portal: not playable, left out of bounds */ }
 export interface Zone { id: string; name: string; color: string }
-export interface Marker { id: string; name: string; kind: 'boss' | 'rare' | 'npc' | 'entrance'; pos: Vec3; notes: string[] }
+export interface Marker { id: string; name: string; kind: 'boss' | 'rare' | 'npc' | 'entrance'; pos: Vec3; notes: string[]; approx?: boolean /* estimated: no game data gives the position */ }
 export interface Stop {
   title: string; text: string; marker?: string; pos: Vec3; room: number;
   /** The leg that ends at this stop: indices into `points`, inclusive. */
@@ -14,7 +14,7 @@ export interface Stop {
 }
 export interface Route { id: string; name: string; note: string; points: Vec3[]; stops: Stop[] }
 export interface Dungeon {
-  id: string; name: string; subtitle: string; gameBuild: string; wmo: number; bounds: [Vec3, Vec3];
+  id: string; name: string; subtitle: string; gameBuild: string; bounds: [Vec3, Vec3];
   zones: Zone[]; rooms: Room[]; water: Vec3[] /* min corners of game water tiles */; portals: { a: number; b: number; center: Vec3 }[]; markers: Marker[]; routes: Route[];
   sources: { label: string; url: string }[];
 }

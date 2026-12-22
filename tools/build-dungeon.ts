@@ -5,11 +5,15 @@ import { Document, NodeIO } from '@gltf-transform/core';
 import { prune, weld } from '@gltf-transform/functions';
 import type { Dungeon, Marker, Room, Vec3, Zone } from '../src/shared/format.ts';
 import { buildRoute, dist, Floor, LIQUID_CELL, type RouteConfig, type WaterTile } from '../src/shared/paths.ts';
-import { buildNav, collidable } from './lib/navmesh.ts';
+import { loadAdt, type TerrainRoom } from './lib/adt.ts';
+import { buildNav, collidable, nearWalkable } from './lib/navmesh.ts';
 import { loadWmo } from './lib/wmo.ts';
 
 interface Config {
-  name: string; subtitle: string; gameBuild: string; wmo: number; navRadius: number;
+  name: string; subtitle: string; gameBuild: string; navRadius: number;
+  /** One of the two: a building model whose groups are the rooms, or a terrain map whose rooms are picked by area id. */
+  wmo?: number;
+  terrain?: { wdt: number; rooms: TerrainRoom[]; margin: number /* yards of scenery kept around the ground you can reach from the entrance */ };
   zones: Zone[]; rooms: Record<string, { name: string; zone: string; outside?: boolean }>; markers: Marker[]; sources: Dungeon['sources'];
   routes: RouteConfig[];
 }
@@ -20,7 +24,21 @@ const out = new URL(`../public/dungeons/${id}/`, import.meta.url);
 const problems: string[] = [];
 const r2 = (p: ArrayLike<number>): Vec3 => [0, 1, 2].map((k) => Math.round(p[k] * 100) / 100) as Vec3;
 
-const w = await loadWmo(cfg.wmo);
+if (!cfg.wmo === !cfg.terrain) throw new Error(`${id}: the config needs either "wmo" or "terrain"`);
+const land = cfg.terrain && await loadAdt(cfg.terrain.wdt, cfg.terrain.rooms), w = land ?? await loadWmo(cfg.wmo!);
+const water: WaterTile[] = land?.water ?? w.groups.flatMap((g) => {
+  const L = g.liquid; if (!L || cfg.rooms[g.index]?.outside) return [];
+  return Array.from(L.tiles).flatMap((t, i): WaterTile[] => {
+    if ((t & 15) === 15) return [];
+    const tx = i % (L.nx - 1), ty = Math.floor(i / (L.nx - 1));
+    return [{ x: L.corner[0] + tx * LIQUID_CELL, z: L.corner[2] - (ty + 1) * LIQUID_CELL, y: L.heights[tx + ty * L.nx] }];
+  });
+});
+// Terrain runs on far behind the hills: keep only what stands near ground a player can reach from the entrance.
+const entrance = cfg.markers.find((m) => m.kind === 'entrance');
+if (!entrance) throw new Error(`${id}: the config has no entrance marker`);
+const nav = await buildNav(w, water, cfg.navRadius, land && entrance.pos);
+const kept = cfg.terrain ? nearWalkable(nav.mesh, cfg.terrain.margin) : () => true;
 const doc = new Document(), buf = doc.createBuffer(), scene = doc.createScene(id), floor = new Floor();
 const lo: Vec3 = [1e9, 1e9, 1e9], hi: Vec3 = [-1e9, -1e9, -1e9];
 const addMesh = (name: string, pos: Float32Array<ArrayBuffer>, idx: Uint32Array<ArrayBuffer>) => {
@@ -30,11 +48,14 @@ const addMesh = (name: string, pos: Float32Array<ArrayBuffer>, idx: Uint32Array<
   scene.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(prim)));
 };
 
-const rooms: Room[] = [], water: WaterTile[] = [];
+const rooms: Room[] = [];
 let tris = 0;
 for (const g of w.groups) {
   const keep: number[] = [];
-  for (let t = 0; t < g.triMat.length; t++) if (collidable(g.triFlags[t])) keep.push(g.indices[t * 3], g.indices[t * 3 + 1], g.indices[t * 3 + 2]);
+  for (let t = 0; t < g.triMat.length; t++) {
+    const [a, b, c] = [0, 1, 2].map((k) => g.indices[t * 3 + k]), mid = (k: number) => (g.positions[a * 3 + k] + g.positions[b * 3 + k] + g.positions[c * 3 + k]) / 3;
+    if (collidable(g.triFlags[t]) && kept(mid(0), mid(1), mid(2))) keep.push(a, b, c);
+  }
   const map = new Map<number, number>(), pos: number[] = [];
   const idx = Uint32Array.from(keep, (i) => {
     let n = map.get(i);
@@ -50,12 +71,6 @@ for (const g of w.groups) {
   if (!rc) problems.push(`room ${g.index} (${g.name}) has no entry in the config`);
   addMesh(node, new Float32Array(pos), idx);
   rooms.push({ id: g.index, node, name: rc?.name ?? g.name, zone: rc?.zone ?? cfg.zones[0].id, outside: rc?.outside, center: r2(c) });
-  const L = g.liquid;
-  if (L && !rc?.outside) L.tiles.forEach((t, i) => {
-    if ((t & 15) === 15) return;
-    const tx = i % (L.nx - 1), ty = Math.floor(i / (L.nx - 1));
-    water.push({ x: L.corner[0] + tx * LIQUID_CELL, z: L.corner[2] - (ty + 1) * LIQUID_CELL, y: L.heights[tx + ty * L.nx] });
-  });
 }
 for (const id of Object.keys(cfg.rooms)) if (!w.groups[+id]) problems.push(`config names room ${id}, which does not exist`);
 water.forEach((t) => floor.addWater(t));
@@ -68,7 +83,6 @@ if (quads.length) {
     Uint32Array.from(quads.flatMap((_, i) => [0, 1, 2, 0, 2, 3].map((k) => i * 4 + k))));
 }
 
-const nav = await buildNav(w, cfg.wmo, water, cfg.navRadius);
 for (const m of cfg.markers) { const f = floor.at(...m.pos); if (!f || Math.abs(f.y - m.pos[1]) > 2) problems.push(`${m.name} is not on a floor (${f ? `nearest is ${(m.pos[1] - f.y).toFixed(1)} yd away` : 'none here'})`); }
 
 /** First collidable triangle crossed by a-b, as a fraction of the way. Drops must have clear air. */
@@ -105,7 +119,7 @@ const routes = cfg.routes.map((rc) => {
 });
 
 const portals = w.portals.map((p) => ({ a: p.a, b: p.b, center: r2([0, 1, 2].map((k) => p.verts.reduce((s, v) => s + v[k], 0) / p.verts.length)) }));
-const data: Dungeon = { id, name: cfg.name, subtitle: cfg.subtitle, gameBuild: cfg.gameBuild, wmo: cfg.wmo, bounds: [r2(lo), r2(hi)], zones: cfg.zones, rooms, water: water.map((t) => r2([t.x, t.y, t.z])), portals, markers: cfg.markers, routes, sources: cfg.sources };
+const data: Dungeon = { id, name: cfg.name, subtitle: cfg.subtitle, gameBuild: cfg.gameBuild, bounds: [r2(lo), r2(hi)], zones: cfg.zones, rooms, water: water.map((t) => r2([t.x, t.y, t.z])), portals, markers: cfg.markers, routes, sources: cfg.sources };
 await doc.transform(weld(), prune());
 const glb = await new NodeIO().writeBinary(doc);
 mkdirSync(out, { recursive: true });

@@ -11,6 +11,13 @@ const status = (text: string) => { $('status').textContent = text; };
 const id = new URLSearchParams(location.search).get('d') ?? 'wailing-caverns';
 const base = `${import.meta.env.BASE_URL}dungeons/${id}/`;
 
+// Every config in dungeons/ is on the menu. Only the names end up in the bundle.
+const names = import.meta.glob<string>('../dungeons/*.json', { eager: true, import: 'name' });
+const menu = $<HTMLSelectElement>('dungeon');
+for (const [path, name] of Object.entries(names).sort((a, b) => a[1].localeCompare(b[1]))) menu.add(new Option(name, path.slice(path.lastIndexOf('/') + 1, -5)));
+menu.value = id;
+menu.onchange = () => { location.href = `?d=${menu.value}`; };
+
 start().catch((e) => { console.error(e); status(`Could not load "${id}": ${e.message}`); });
 
 async function start() {
@@ -40,8 +47,10 @@ async function start() {
     const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize(), up = new THREE.Vector3().crossVectors(dir, right);
     const ty = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), tx = ty * camera.aspect;
     const box = new THREE.Box3().setFromPoints(pts.map((p) => new THREE.Vector3(...p))), t1 = box.getCenter(new THREE.Vector3()), v = new THREE.Vector3();
+    // The view centre sits at 38.5% of the height (see resize): keep the points above the stop card, whatever its height.
+    const tall = Math.max(0.2, Math.min(0.54, 1.8 * ($('foot').getBoundingClientRect().top / innerHeight - 0.385)));
     let dist = 70;
-    for (const p of pts) { v.set(...p).sub(t1); dist = Math.max(dist, v.dot(dir) + Math.max(Math.abs(v.dot(right)) / (tx * 0.8), Math.abs(v.dot(up)) / (ty * 0.54))); }
+    for (const p of pts) { v.set(...p).sub(t1); dist = Math.max(dist, v.dot(dir) + Math.max(Math.abs(v.dot(right)) / (tx * 0.8), Math.abs(v.dot(up)) / (ty * tall))); }
     const p1 = t1.clone().addScaledVector(dir, dist);
     if (instant || matchMedia('(prefers-reduced-motion: reduce)').matches) { camera.position.copy(p1); controls.target.copy(t1); fly = undefined; } else fly = { p0: camera.position.clone(), p1, t0: controls.target.clone(), t1, at: performance.now() };
   }
@@ -80,10 +89,17 @@ async function start() {
       let hide = !showLabels || v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || (!!l.zone && step !== 0);
       if (!hide) {
         l.el.hidden = false;
-        const w = l.el.offsetWidth, h = l.el.offsetHeight, x = ((v.x + 1) / 2) * W - w / 2; let y = ((1 - v.y) / 2) * H - h, tries = 0;
+        const w = l.el.offsetWidth, h = l.el.offsetHeight, ax = ((v.x + 1) / 2) * W; let x = ax - w / 2, y = ((1 - v.y) / 2) * H - h, tries = 0;
+        const now = l.stop === step && step > 0; // the current stop's label always shows, whole
+        if (now) { x = Math.max(0, Math.min(W - w, x)); y = Math.max(0, y); }
+        // Step out of a panel by the shortest way that stays on screen: always moving up could end on its far side.
+        for (const t of taken.slice(0, hud)) if (x < t[2] && x + w > t[0] && y < t[3] && y + h > t[1]) {
+          const to = [[t[2] + 4, y], [t[0] - w - 4, y], [x, t[3] + 4], [x, t[1] - h - 4]].filter(([p, q]) => p >= 0 && q >= 0 && p + w <= W && q + h <= H);
+          if (to.length) [x, y] = to.reduce((m, n) => (Math.hypot(n[0] - x, n[1] - y) < Math.hypot(m[0] - x, m[1] - y) ? n : m));
+        }
         const hit = () => taken.find((t) => x < t[2] && x + w > t[0] && y < t[3] && y + h > t[1]);
-        for (let t = hit(); t && tries < 6; t = hit(), tries++) y = t[1] - h - 2;
-        if (tries === 6 || taken.slice(0, hud).some((t) => ((v.x + 1) / 2) * W < t[2] && ((v.x + 1) / 2) * W > t[0] && ((1 - v.y) / 2) * H < t[3] && ((1 - v.y) / 2) * H > t[1]) || (l.zone && tries > 0)) hide = true;
+        for (let t = hit(); t && tries < 6; t = hit(), tries++) { if (taken.indexOf(t) < hud) { tries = 6; break; } y = t[1] - h - 2; }
+        if (tries === 6 || (!now && taken.slice(0, hud).some((t) => ax < t[2] && ax > t[0] && ((1 - v.y) / 2) * H < t[3] && ((1 - v.y) / 2) * H > t[1])) || (l.zone && tries > 0)) hide = true;
         else { taken.push([x, y, x + w, y + h]); l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; }
       }
       l.el.hidden = hide;
@@ -113,7 +129,7 @@ async function start() {
     $('foot').style.setProperty('--zone', colorAt(s));
     $('stop-title').textContent = s.title;
     const total = route.stops.reduce((n, k) => n + k.length, 0), room = roomOf.get(s.room);
-    $('stop-meta').textContent = i ? [`Stop ${i} of ${route.stops.length - 1}`, room?.name, prev?.drop ? `${Math.round(prev.pos[1] - prev.drop[1])} yd fall, then ${s.length} yd` : `${s.length} yd`, s.swim ? `${s.swim} yd swimming` : ''].filter(Boolean).join(' · ') : `${route.stops.length - 1} stops · ${total.toLocaleString('en')} yd in all`;
+    $('stop-meta').textContent = i ? [`Stop ${i} of ${route.stops.length - 1}`, room?.name, prev?.drop ? `${Math.round(prev.pos[1] - prev.drop[1])} yd fall, then ${s.length} yd` : `${s.length} yd`, s.swim ? `${s.swim} yd swimming` : '', m?.approx ? 'estimated spot' : ''].filter(Boolean).join(' · ') : `${route.stops.length - 1} stops · ${total.toLocaleString('en')} yd in all`;
     $('stop-text').textContent = s.text;
     $('stop-notes').replaceChildren(...(m?.notes ?? []).map((n) => { const li = document.createElement('li'); li.textContent = n; return li; }));
     $<HTMLButtonElement>('prev').disabled = i === 0; $<HTMLButtonElement>('next').disabled = i === route.stops.length - 1;
@@ -135,7 +151,7 @@ async function start() {
     c: () => { const on = !shell.rooms[0].ceiling.visible; shell.rooms.forEach((r) => (r.ceiling.visible = on)); toggle($('t-ceil'), on); },
     e: () => void toggleEditor(),
   };
-  addEventListener('keydown', (e) => { if (e.target instanceof HTMLInputElement || e.ctrlKey || e.metaKey || e.altKey) return; const a = actions[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (a) { e.preventDefault(); a(); } });
+  addEventListener('keydown', (e) => { if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.ctrlKey || e.metaKey || e.altKey) return; const a = actions[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (a) { e.preventDefault(); a(); } });
   $('prev').onclick = actions.ArrowLeft; $('next').onclick = actions.ArrowRight;
   $('t-overview').onclick = actions.o; $('t-labels').onclick = actions.l; $('t-ceil').onclick = actions.c; $('t-edit').onclick = actions.e;
 

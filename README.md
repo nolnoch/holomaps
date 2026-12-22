@@ -2,7 +2,7 @@
 
 Second-monitor dungeon maps for World of Warcraft: Forever tanks. Each dungeon is a translucent 3D hologram seen from outside, with coloured areas, boss markers and a glowing route line that you step through stop by stop.
 
-So far: **Wailing Caverns**. More dungeons are on the way.
+So far: **Wailing Caverns** and **Excavation Site: Wetlands**. More dungeons are on the way.
 
 ## Run it
 
@@ -14,7 +14,7 @@ npm run dev      # dev server
 npm run build    # type check, then static site in dist/
 ```
 
-`?d=<dungeon-id>` picks a dungeon and `#<route>/<stop>` links to a stop.
+The menu at the top left switches dungeon. `?d=<dungeon-id>` links to one and `#<route>/<stop>` links to a stop.
 
 **Edit route** in the viewer lets you draw your own route: shift-click the floor to add a stop. The line follows walkable ground, and Export downloads it as JSON to add to the dungeon's config.
 
@@ -26,17 +26,22 @@ npm run dungeon wailing-caverns
 
 This reads `dungeons/<id>.json` (room names, colours, markers, routes), downloads the game files it needs from [wago.tools](https://wago.tools) into `raw/`, and writes `public/dungeons/<id>/`:
 
-- `mesh.glb`: the simplified cave shell, one node per room
+- `mesh.glb`: the simplified shell, one node per room
 - `navmesh.bin`: the walkable surface that routes are traced on
 - `dungeon.json`: rooms, markers and finished routes
 
 It exits with an error and a list of problems if a route leg doesn't connect, a jump is blocked by rock, or a marker is not on a floor.
 
-Only dungeons stored as a single building model (WMO) work today. Dungeons built on terrain maps, such as Shadowfang Keep and the Deadmines, need a terrain loader first.
+The config names one of two sources:
+
+- `"wmo": <file id>` for a dungeon stored as a single building model. Its groups are the rooms.
+- `"terrain": { "wdt": <file id>, "rooms": [...], "margin": 25 }` for a dungeon built on a terrain map. Each room is an area id, with an optional box `[min x, min z, max x, max z]` when one area id covers several rooms. Chunks that have a listed area id but fall outside every box go to the nearest room. Only what stands within `margin` yards of ground you can reach from the entrance marker is kept.
+
+Mark a marker with `"approx": true` when no game data gives its position. The page then says "estimated spot".
 
 ## Accuracy
 
-Room shapes come from the game files of the build named in each `dungeons/<id>.json`. Boss positions come from [AzerothCore](https://www.azerothcore.org) spawn data for game version 3.3.5, so they may differ in Forever. Boss order and notes come from the guides listed under `sources` in the same file.
+Room shapes come from the game files of the build named in each `dungeons/<id>.json`. Boss positions in Wailing Caverns come from [AzerothCore](https://www.azerothcore.org) spawn data for game version 3.3.5, so they may differ in Forever. Excavation Site: Wetlands is new in Forever and has no such data: its entrance and boss positions are estimates from the guides and the terrain. Boss order and notes come from the guides listed under `sources` in the same file.
 
 ## Notice
 

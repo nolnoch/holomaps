@@ -1,0 +1,258 @@
+{
+ "name": "Excavation Site: Wetlands",
+ "subtitle": "Wetlands · levels 26–33",
+ "gameBuild": "1.60.1.71542",
+ "navRadius": 1.2,
+ "terrain": {
+  "wdt": 7252920,
+  "margin": 25,
+  "rooms": [
+   {
+    "area": 16732,
+    "box": [
+     3000,
+     -3000,
+     3800,
+     -2233
+    ]
+   },
+   {
+    "area": 16732,
+    "box": [
+     3800,
+     -3000,
+     4300,
+     -2233
+    ]
+   },
+   {
+    "area": 16877
+   },
+   {
+    "area": 16878
+   },
+   {
+    "area": 16880
+   },
+   {
+    "area": 16879
+   }
+  ]
+ },
+ "zones": [
+  {
+   "id": "camp",
+   "name": "Expedition Camp",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "marsh",
+   "name": "Lost Marsh",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "thicket",
+   "name": "Stalker's Thicket",
+   "color": "#34d399"
+  },
+  {
+   "id": "dig",
+   "name": "Lost Dig Site",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "guardian",
+   "name": "Site of the Guardian",
+   "color": "#c084fc"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Expedition Camp",
+   "zone": "camp"
+  },
+  "1": {
+   "name": "Upper Pool",
+   "zone": "marsh"
+  },
+  "2": {
+   "name": "Lost Marsh",
+   "zone": "marsh"
+  },
+  "3": {
+   "name": "Stalker's Thicket",
+   "zone": "thicket"
+  },
+  "4": {
+   "name": "Lost Dig Site",
+   "zone": "dig"
+  },
+  "5": {
+   "name": "Site of the Guardian",
+   "zone": "guardian"
+  }
+ },
+ "sources": [
+  {
+   "label": "Method: Excavation Site: Wetlands (WoW: Forever)",
+   "url": "https://www.method.gg/wow-forever/dungeons/excavation-site-wetlands"
+  },
+  {
+   "label": "wow.gg: Excavation Site: Wetlands guide",
+   "url": "https://wow.gg/guides/excavation-site-wetlands"
+  },
+  {
+   "label": "ExpCarry: Excavation Site guide",
+   "url": "https://expcarry.com/wow-forever-excavation-site-guide"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    3765,
+    165.6,
+    -2485
+   ],
+   "approx": true,
+   "notes": []
+  },
+  {
+   "id": "saltspine",
+   "name": "Saltspine",
+   "kind": "boss",
+   "pos": [
+    3765,
+    145.1,
+    -2165
+   ],
+   "approx": true,
+   "notes": [
+    "Patrols the edge of the lake, so the marker is only a typical position.",
+    "Dust Storm (10 yd): you miss 25% more for 5 s, so your threat drops.",
+    "Tendon Rip slows you heavily. Fatal Bite hits hard."
+   ]
+  },
+  {
+   "id": "shadetooth",
+   "name": "Shadetooth",
+   "kind": "boss",
+   "pos": [
+    3860,
+    137.4,
+    -1850
+   ],
+   "approx": true,
+   "notes": [
+    "Patrols the whole thicket path with two raptors.",
+    "Terrifying Roar fears for 5 s and can send you into more raptors: Tremor Totem, or Fear Ward on you.",
+    "Enrages near the end (20–30% health): attacks 30% faster.",
+    "Don't pull him back across the water: he can reset."
+   ]
+  },
+  {
+   "id": "horror",
+   "name": "Highland Horror",
+   "kind": "boss",
+   "pos": [
+    3780,
+    134,
+    -1635
+   ],
+   "approx": true,
+   "notes": [
+    "Optional: only for an Alliance quest, no loot.",
+    "Interrupt Wild Regeneration.",
+    "Entangling Roots holds you in place."
+   ]
+  },
+  {
+   "id": "guardian",
+   "name": "Relic Guardian",
+   "kind": "boss",
+   "pos": [
+    4000,
+    163.6,
+    -1910
+   ],
+   "approx": true,
+   "notes": [
+    "Back to a wall: Knockaway throws you and lowers your threat.",
+    "Face it away from the group: Arcing Smash hits in front.",
+    "Thunderclap reaches 10 yd, so ranged stay further out. War Stomp stuns and knocks back everyone close."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "The three bosses with loot. The game files don't hold boss positions, so every marker here is an estimate from guides and terrain.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in at the expedition camp and follow the path west, down to the lake."
+    },
+    {
+     "at": "saltspine",
+     "text": "Clear the crocolisks along the shore first and pick your spot before he comes past. Fight him there; don't drag him around."
+    },
+    {
+     "at": "shadetooth",
+     "text": "Cross the lake to the west shore and follow the path through the thicket. Raptors hide in the tall grass: clear it on both sides before you pull him."
+    },
+    {
+     "title": "Dig Site",
+     "pos": [
+      3862,
+      130.8,
+      -1637
+     ],
+     "text": "The Dragonmaw camp. Dodge the Saboteur's bombs. The Warder has Mortal Strike and a net. With a Thaumaturgist, kill its fire elemental first."
+    },
+    {
+     "at": "guardian",
+     "text": "Take the long south exit out of the dig, then east past the spiders to the ruins. It stays inactive until someone uses the Archival Panel, on the right, so set up first."
+    }
+   ]
+  },
+  {
+   "id": "horror",
+   "name": "With Highland Horror",
+   "note": "Adds the Alliance quest boss. The game files don't hold boss positions, so every marker here is an estimate from guides and terrain.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in at the expedition camp and follow the path west, down to the lake."
+    },
+    {
+     "at": "saltspine",
+     "text": "Clear the crocolisks along the shore first and pick your spot before he comes past. Fight him there; don't drag him around."
+    },
+    {
+     "at": "shadetooth",
+     "text": "Cross the lake to the west shore and follow the path through the thicket. Raptors hide in the tall grass: clear it on both sides before you pull him."
+    },
+    {
+     "title": "Dig Site",
+     "pos": [
+      3862,
+      130.8,
+      -1637
+     ],
+     "text": "The Dragonmaw camp. Dodge the Saboteur's bombs. The Warder has Mortal Strike and a net. With a Thaumaturgist, kill its fire elemental first."
+    },
+    {
+     "at": "horror",
+     "text": "Short detour into the dead end on the north side of the dig. Slimes surround him: clear those first."
+    },
+    {
+     "at": "guardian",
+     "text": "Take the long south exit out of the dig, then east past the spiders to the ruins. It stays inactive until someone uses the Archival Panel, on the right, so set up first."
+    }
+   ]
+  }
+ ]
+}

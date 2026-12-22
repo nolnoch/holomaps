@@ -6,12 +6,14 @@ body { height: 100vh; overflow: hidden; background: radial-gradient(ellipse at 5
 [hidden] { display: none !important; }
 button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: .45rem .8rem; cursor: pointer; }
 button:hover { border-color: var(--route); }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--route); outline-offset: 2px; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--route); outline-offset: 2px; }
 button[aria-pressed=true] { border-color: var(--route); color: var(--route); }
 button:disabled { opacity: .35; cursor: default; }
 
 #head { position: fixed; top: 1.4rem; left: 1.6rem; max-width: 22rem; pointer-events: none; }
 #head h1 { font-size: 2rem; font-weight: 600; line-height: 1.1; text-wrap: balance; }
+#dungeon { font: inherit; color: var(--dim); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: .35rem .5rem; margin-bottom: .7rem; max-width: 100%; cursor: pointer; pointer-events: auto; }
+#dungeon:hover { border-color: var(--route); color: var(--ink); }
 #subtitle, #route-note { color: var(--dim); }
 #routes { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 .5rem; pointer-events: auto; }
 
@@ -50,4 +52,9 @@ button:disabled { opacity: .35; cursor: default; }
 #editor input { font: inherit; color: var(--ink); background: #04090f; border: 1px solid var(--line); border-radius: 3px; padding: .3rem .45rem; width: 100%; min-width: 0; }
 #editor .row { display: flex; flex-wrap: wrap; gap: .4rem; }
 #status { position: fixed; left: 1.6rem; bottom: 1.4rem; max-width: 18rem; color: var(--drop); }
+/* The centred stop card would lie over the open editor and take its clicks: move it to the left edge. */
+@media (max-width: 1540px) {
+  #editor:not([hidden]) ~ #foot { left: 1.6rem; transform: none; width: min(46rem, calc(100vw - 25.8rem)); }
+  #editor:not([hidden]) ~ #status { left: 25rem; top: 1.4rem; bottom: auto; }
+}
 @media (max-width: 760px) { #head h1 { font-size: 1.4rem; } #tools { top: auto; bottom: 17rem; } #route-note { display: none; } }
