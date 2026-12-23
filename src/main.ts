@@ -62,17 +62,20 @@ async function start() {
   let labels: Label[] = [];
   const poles = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthTest: false, blending: THREE.AdditiveBlending }));
   poles.renderOrder = 9; poles.frustumCulled = false; scene.add(poles);
+  const ENTRANCE = '#4ade80';
+  const stopClass = (i: number) => (i === step && i ? 'stop on' : `stop${i ? '' : ' entrance'}${step && Math.abs(i - step) > 1 ? ' far' : ''}`);
   function buildLabels() {
     labels = []; $('labels').textContent = '';
     const pos: number[] = [], col: number[] = [];
     const add = (text: string, p: Vec3, color: string, cls: string, stop?: number, height = 12) => {
       const el = document.createElement('div'); el.textContent = text; el.className = cls;
-      if (stop) { const name = document.createElement('span'); name.textContent = text.slice(String(stop).length); el.replaceChildren(String(stop), name); } el.style.setProperty('--c', color); $('labels').append(el);
+      if (stop) { const n = document.createElement('b'), name = document.createElement('span'); n.textContent = String(stop); name.textContent = text; el.replaceChildren(n, name); }
+      el.style.setProperty('--c', color); $('labels').append(el);
       labels.push({ el, pos: new THREE.Vector3(p[0], p[1] + height, p[2]), stop, zone: cls === 'zone', sizes: new Map() });
       if (cls === 'zone') return;
       const c = new THREE.Color(color); pos.push(p[0], p[1], p[2], p[0], p[1] + height, p[2]); col.push(c.r, c.g, c.b, c.r, c.g, c.b);
     };
-    route.stops.forEach((s, i) => add(i ? `${i} ${s.title}` : s.title, s.pos, colorAt(s), 'stop', i));
+    route.stops.forEach((s, i) => add(s.title, s.pos, i ? colorAt(s) : ENTRANCE, stopClass(i), i));
     for (const m of d.markers) if (!route.stops.some((s) => s.marker === m.id)) add(m.name, m.pos, '#8fb0c0', `far ${m.kind}`);
     for (const z of d.zones) {
       const rs = d.rooms.filter((r) => r.zone === z.id && !r.outside); if (!rs.length) continue;
@@ -143,7 +146,7 @@ async function start() {
     $('stop-notes').replaceChildren(...(m?.notes ?? []).map((n) => { const li = document.createElement('li'); li.textContent = n; return li; }));
     $<HTMLButtonElement>('prev').disabled = i === 0; $<HTMLButtonElement>('next').disabled = i === route.stops.length - 1;
     [...$('pips').querySelectorAll('button')].forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
-    labels.forEach((l) => l.stop !== undefined && (l.el.className = l.stop === i && i ? 'stop on' : i && Math.abs(l.stop - i) > 1 ? 'stop far' : 'stop'));
+    labels.forEach((l) => l.stop !== undefined && (l.el.className = stopClass(l.stop)));
     const pts = i ? legPoints(route, i).pts : everything;
     // On a leg, hide whatever hangs over the highest point of the walk and dim the rooms it does not touch.
     const cut = i ? pts.reduce((h, p) => Math.max(h, p[1]), -1e9) + 14 : 1e6, on = new Set([...s.rooms, s.room, prev?.room]);

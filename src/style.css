@@ -45,8 +45,15 @@ button:disabled { opacity: .35; cursor: default; }
 #labels .zone { background: none; border: 0; color: var(--c); opacity: .8; font-size: 1.05rem; text-shadow: 0 0 6px var(--bg), 0 0 3px var(--bg); }
 #labels .rare { font-style: italic; }
 #labels .far { opacity: .45; }
+/* A stop: its number in a box of the area's colour, then its name. */
+#labels .stop { display: flex; padding: 0; border: 0; overflow: hidden; font-size: 1.05rem; }
+#labels .stop b { min-width: 1.7rem; padding: .1rem .4rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--c); color: #04121a; }
+#labels .stop span { padding: .1rem .55rem; }
 #labels .short span { display: none; }
-#labels .on { background: var(--c); color: #04121a; font-weight: 600; font-size: 1.15rem; opacity: 1; }
+#labels .entrance { padding: .15rem .7rem; font-size: 1.25rem; font-weight: 600; color: var(--c); border: 2px solid var(--c); }
+/* The current stop swaps the two: a dark number on a coloured name. */
+#labels .on { background: var(--c); color: #04121a; font-weight: 600; font-size: 1.2rem; box-shadow: 0 0 0 2px var(--c); }
+#labels .on b { background: #04121a; color: var(--c); }
 
 #editor { position: fixed; top: 5rem; right: 1.6rem; width: 21rem; max-height: calc(100vh - 7rem); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; display: grid; gap: .7rem; }
 #editor p { color: var(--dim); line-height: 1.4; }
