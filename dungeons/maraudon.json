@@ -1,0 +1,667 @@
+{
+ "name": "Maraudon",
+ "subtitle": "Desolace · levels 45–52",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109415,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 25,
+ "skip": [
+  9,
+  20
+ ],
+ "zones": [
+  {
+   "id": "foul",
+   "name": "Foulspore Cavern",
+   "color": "#fb923c"
+  },
+  {
+   "id": "nox",
+   "name": "Noxxion's Cavern",
+   "color": "#a3e635"
+  },
+  {
+   "id": "grotto",
+   "name": "The Wicked Grotto",
+   "color": "#c084fc"
+  },
+  {
+   "id": "vyle",
+   "name": "Vyletongue's Hall",
+   "color": "#f472b6"
+  },
+  {
+   "id": "falls",
+   "name": "Poison Falls",
+   "color": "#34d399"
+  },
+  {
+   "id": "lake",
+   "name": "Earth Song Falls",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "land",
+   "name": "Landslide's Cavern",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "grave",
+   "name": "Zaetar's Grave",
+   "color": "#818cf8"
+  },
+  {
+   "id": "low",
+   "name": "Lower Caverns",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Purple Entrance",
+   "zone": "grotto"
+  },
+  "1": {
+   "name": "Purple Entrance",
+   "zone": "grotto"
+  },
+  "2": {
+   "name": "The Wicked Grotto",
+   "zone": "grotto"
+  },
+  "3": {
+   "name": "The Wicked Grotto",
+   "zone": "grotto"
+  },
+  "4": {
+   "name": "Ruined Hall",
+   "zone": "vyle"
+  },
+  "5": {
+   "name": "Vyletongue's Hall",
+   "zone": "vyle"
+  },
+  "6": {
+   "name": "Back Tunnel",
+   "zone": "vyle"
+  },
+  "7": {
+   "name": "Poison Falls",
+   "zone": "falls"
+  },
+  "8": {
+   "name": "The Wicked Grotto",
+   "zone": "grotto"
+  },
+  "9": {
+   "name": "Outside the Purple Portal",
+   "zone": "grotto"
+  },
+  "10": {
+   "name": "The Wicked Grotto",
+   "zone": "grotto"
+  },
+  "11": {
+   "name": "Foulspore Cavern",
+   "zone": "foul"
+  },
+  "12": {
+   "name": "Foulspore Cavern",
+   "zone": "foul"
+  },
+  "13": {
+   "name": "Foulspore Cavern",
+   "zone": "foul"
+  },
+  "14": {
+   "name": "Foulspore Cavern",
+   "zone": "foul"
+  },
+  "15": {
+   "name": "Tunnel to Razorlash",
+   "zone": "nox"
+  },
+  "16": {
+   "name": "Razorlash's Cave",
+   "zone": "nox"
+  },
+  "17": {
+   "name": "Foulspore Cavern",
+   "zone": "foul"
+  },
+  "18": {
+   "name": "Foulspore Cavern",
+   "zone": "foul"
+  },
+  "19": {
+   "name": "Orange Entrance",
+   "zone": "foul"
+  },
+  "20": {
+   "name": "Outside the Orange Portal",
+   "zone": "foul"
+  },
+  "21": {
+   "name": "Lake and Valley",
+   "zone": "lake"
+  },
+  "22": {
+   "name": "Side Path to the Valley",
+   "zone": "lake"
+  },
+  "23": {
+   "name": "Side Path to the Valley",
+   "zone": "lake"
+  },
+  "24": {
+   "name": "Side Path to the Valley",
+   "zone": "lake"
+  },
+  "25": {
+   "name": "Side Path to the Valley",
+   "zone": "lake"
+  },
+  "26": {
+   "name": "Side Path to the Valley",
+   "zone": "lake"
+  },
+  "27": {
+   "name": "Tunnels",
+   "zone": "land"
+  },
+  "28": {
+   "name": "Tunnels",
+   "zone": "land"
+  },
+  "29": {
+   "name": "Lower Caverns",
+   "zone": "low"
+  },
+  "30": {
+   "name": "Lower Caverns",
+   "zone": "low"
+  },
+  "31": {
+   "name": "Lower Caverns",
+   "zone": "low"
+  },
+  "32": {
+   "name": "Lower Caverns",
+   "zone": "low"
+  },
+  "33": {
+   "name": "Lower Caverns",
+   "zone": "low"
+  },
+  "34": {
+   "name": "Tunnel to the Grave",
+   "zone": "grave"
+  },
+  "35": {
+   "name": "Tunnels",
+   "zone": "land"
+  },
+  "36": {
+   "name": "Celebras's Grotto",
+   "zone": "falls"
+  },
+  "37": {
+   "name": "Upper Pool",
+   "zone": "falls"
+  },
+  "38": {
+   "name": "Landslide's Cavern",
+   "zone": "land"
+  },
+  "39": {
+   "name": "Zaetar's Grave and the River",
+   "zone": "grave"
+  },
+  "40": {
+   "name": "Lower Caverns",
+   "zone": "low"
+  },
+  "41": {
+   "name": "Lower Caverns",
+   "zone": "low"
+  },
+  "42": {
+   "name": "Noxxion's Cavern",
+   "zone": "nox"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Maraudon",
+   "url": "https://wow.gg/guides/maraudon"
+  },
+  {
+   "label": "BlazingBoost: Maraudon guide",
+   "url": "https://blazingboost.com/wow-forever-classic/wow-forever-maraudon-guide"
+  },
+  {
+   "label": "Warcraft Wiki: Maraudon",
+   "url": "https://warcraft.wiki.gg/wiki/Maraudon"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Orange entrance",
+   "kind": "entrance",
+   "pos": [
+    -1019.7,
+    -43.4,
+    -458.3
+   ],
+   "notes": []
+  },
+  {
+   "id": "purple",
+   "name": "Purple entrance",
+   "kind": "entrance",
+   "pos": [
+    -752.9,
+    -33.1,
+    -616.5
+   ],
+   "notes": []
+  },
+  {
+   "id": "scepter",
+   "name": "Scepter portal",
+   "kind": "entrance",
+   "pos": [
+    -386.3,
+    -130.9,
+    33.4
+   ],
+   "notes": [
+    "Needs the Scepter of Celebras. The portal outside the dungeon puts you here, below the waterfall.",
+    "To get the Scepter, take the two pieces from the bosses of the outer wings and bring them to Celebras after you beat him."
+   ]
+  },
+  {
+   "id": "noxxion",
+   "name": "Noxxion",
+   "kind": "boss",
+   "pos": [
+    -1130.4,
+    -80,
+    -191.3
+   ],
+   "notes": [
+    "He splits into small elementals. Kill them all quickly, and he forms again.",
+    "Uppercut knocks you back: keep safe ground behind you."
+   ]
+  },
+  {
+   "id": "razorlash",
+   "name": "Razorlash",
+   "kind": "boss",
+   "pos": [
+    -978.9,
+    -62.5,
+    -10.2
+   ],
+   "notes": [
+    "Cleave: face him away from the group.",
+    "Puncture makes you bleed. Tell your healer."
+   ]
+  },
+  {
+   "id": "vyletongue",
+   "name": "Lord Vyletongue",
+   "kind": "boss",
+   "pos": [
+    -748.9,
+    -47.7,
+    -219.6
+   ],
+   "notes": [
+    "Stealthed guards stand with him: pick them up when they appear.",
+    "He blinks around the room. Follow him, but do not run through packs you have not pulled."
+   ]
+  },
+  {
+   "id": "meshlok",
+   "name": "Meshlok the Harvester",
+   "kind": "rare",
+   "pos": [
+    -769.6,
+    -56.2,
+    -74.3
+   ],
+   "notes": [
+    "Rare spawn. Type /target Meshlok to see if he is up.",
+    "War Stomp stuns everyone near him: casters stay back. Pull him away from the other packs."
+   ]
+  },
+  {
+   "id": "celebras",
+   "name": "Celebras the Cursed",
+   "kind": "boss",
+   "pos": [
+    -726.1,
+    -86.6,
+    78
+   ],
+   "notes": [
+    "He keeps calling treants. Hold them while the group kills him.",
+    "Interrupt his casts and dispel the roots."
+   ]
+  },
+  {
+   "id": "landslide",
+   "name": "Landslide",
+   "kind": "boss",
+   "pos": [
+    -356.7,
+    -59.8,
+    -185.5
+   ],
+   "notes": [
+    "Knocks you back and stuns: put your back to a wall.",
+    "He calls adds. Keep them off the healer; they go away when he dies."
+   ]
+  },
+  {
+   "id": "theradras",
+   "name": "Princess Theradras",
+   "kind": "boss",
+   "pos": [
+    -27.9,
+    -124.5,
+    83.2
+   ],
+   "notes": [
+    "She fears the whole group: clear everything near her first.",
+    "She throws you back 20–30 yards. Put your back to a wall, away from the edge.",
+    "Healer and ranged stay as far away as they can. Area attacks also wake the turtles."
+   ]
+  },
+  {
+   "id": "rotgrip",
+   "name": "Rotgrip",
+   "kind": "boss",
+   "pos": [
+    -42.1,
+    -199.6,
+    -66
+   ],
+   "notes": [
+    "He hits hard and makes you bleed. You go in first.",
+    "Clear the hydras near him. Fight at the surface so nobody runs out of air."
+   ]
+  },
+  {
+   "id": "gizlock",
+   "name": "Tinkerer Gizlock",
+   "kind": "boss",
+   "pos": [
+    -134.9,
+    -173.6,
+    -313.7
+   ],
+   "notes": [
+    "Goblin Dragon Gun is a cone of fire: face him away from the group.",
+    "Stay close to him, or he shoots and throws bombs at the others."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss, from the orange entrance. You reach Lord Vyletongue by his back door.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the orange crystals. Creeping Sludges are slow, but they hit very hard and hurt everyone near them: let ranged players kill them.",
+     "title": "Orange Entrance"
+    },
+    {
+     "at": "noxxion",
+     "text": "Into the first cave, then turn right and go back up the slope, over the way you came in. Go on through the caves and down into the big cavern. Keep left all the way round it. The path goes under the one you came by and into his cave."
+    },
+    {
+     "at": "razorlash",
+     "text": "Leave by the south-west corner of his cave. The tunnel bends right. At the fork go straight on. One guide calls him optional."
+    },
+    {
+     "at": "vyletongue",
+     "text": "Back to the fork and right. Follow the ledge round the poison water, with the water on your right. On the far side take the tunnel on the left. It bends left into his hall by the back door, so you skip the purple wing. His seat is on the left."
+    },
+    {
+     "at": "meshlok",
+     "text": "Back through the tunnel. It bends right and comes out on the ledge. He walks here. If he is not up, go on."
+    },
+    {
+     "at": "celebras",
+     "text": "Right along the ledge until you find the ramp on the left. It takes you down to the lower floor. Turn back along the poison water and follow the wide tunnel round to the left."
+    },
+    {
+     "title": "The Waterfall",
+     "pos": [
+      -476,
+      -96.2,
+      15
+     ],
+     "text": "Go straight on past the portal stone to the upper pool, then left across it to the edge. Jump: the lake below is deep. If someone dies or stays behind, a side path on the west side also leads down.",
+     "drop": [
+      -459,
+      -130.6,
+      15
+     ]
+    },
+    {
+     "at": "landslide",
+     "text": "Swim to the shore and go on down the valley. At the far end the tunnel goes up into a big cavern full of ramps. Bend left, double back up the first ramp, then keep right and go up and around to his ledge. Patrols walk here: wait for them and fight one group at a time."
+    },
+    {
+     "at": "theradras",
+     "text": "Back down the ramp. At the bottom go straight on into the tunnel. It bends right, then right again, and leads down to the big round cave. Clear the stone guards on the way one at a time."
+    },
+    {
+     "title": "Jump to the River",
+     "pos": [
+      -62,
+      -130.5,
+      -34
+     ],
+     "text": "Go back to the edge of the water, on the left of the path you came by. Heal up, then jump together. It is 66 yards down, but the river is deep. Do not land on the rocks below the path.",
+     "drop": [
+      -62,
+      -196.5,
+      -52
+     ]
+    },
+    {
+     "at": "rotgrip",
+     "text": "He swims close to where you land."
+    },
+    {
+     "at": "gizlock",
+     "text": "Swim along the river, away from the Princess, under the stone bridge and to the far end. Walk out there. The path bends right, then right again through the caves, and takes you over that bridge. Follow the tunnel on the other side to its end.",
+     "via": [
+      [
+       -46,
+       -196.5,
+       -95
+      ],
+      [
+       -44,
+       -196.5,
+       -150
+      ],
+      [
+       4,
+       -196.5,
+       -222
+      ],
+      [
+       4,
+       -196.5,
+       -266
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "purple",
+   "name": "Purple side",
+   "note": "From the purple entrance. Skips Noxxion and Razorlash.",
+   "stops": [
+    {
+     "at": "purple",
+     "text": "Zone in and follow the purple crystals. Satyrs can gouge you, and then their target is the next player on the threat list.",
+     "title": "Purple Entrance"
+    },
+    {
+     "at": "vyletongue",
+     "text": "The tunnel bends left into the first cave. Keep left along the ledge, wind down to the lower floor, and leave by the tunnel on the far side. It bends left into a long grotto. Go through it into the ruined hall, then right into his hall. His seat is on the right."
+    },
+    {
+     "at": "meshlok",
+     "text": "Leave by the passage at the far end of the hall. The tunnel bends right and comes out on a ledge above the poison water. He walks here. If he is not up, go on."
+    },
+    {
+     "at": "celebras",
+     "text": "Right along the ledge until you find the ramp on the left. It takes you down to the lower floor. Turn back along the poison water and follow the wide tunnel round to the left."
+    },
+    {
+     "title": "The Waterfall",
+     "pos": [
+      -476,
+      -96.2,
+      15
+     ],
+     "text": "Go straight on past the portal stone to the upper pool, then left across it to the edge. Jump: the lake below is deep. If someone dies or stays behind, a side path on the west side also leads down.",
+     "drop": [
+      -459,
+      -130.6,
+      15
+     ]
+    },
+    {
+     "at": "landslide",
+     "text": "Swim to the shore and go on down the valley. At the far end the tunnel goes up into a big cavern full of ramps. Bend left, double back up the first ramp, then keep right and go up and around to his ledge. Patrols walk here: wait for them and fight one group at a time."
+    },
+    {
+     "at": "theradras",
+     "text": "Back down the ramp. At the bottom go straight on into the tunnel. It bends right, then right again, and leads down to the big round cave. Clear the stone guards on the way one at a time."
+    },
+    {
+     "title": "Jump to the River",
+     "pos": [
+      -62,
+      -130.5,
+      -34
+     ],
+     "text": "Go back to the edge of the water, on the left of the path you came by. Heal up, then jump together. It is 66 yards down, but the river is deep. Do not land on the rocks below the path.",
+     "drop": [
+      -62,
+      -196.5,
+      -52
+     ]
+    },
+    {
+     "at": "rotgrip",
+     "text": "He swims close to where you land."
+    },
+    {
+     "at": "gizlock",
+     "text": "Swim along the river, away from the Princess, under the stone bridge and to the far end. Walk out there. The path bends right, then right again through the caves, and takes you over that bridge. Follow the tunnel on the other side to its end.",
+     "via": [
+      [
+       -46,
+       -196.5,
+       -95
+      ],
+      [
+       -44,
+       -196.5,
+       -150
+      ],
+      [
+       4,
+       -196.5,
+       -222
+      ],
+      [
+       4,
+       -196.5,
+       -266
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scepter",
+   "name": "With the Scepter",
+   "note": "Only the inner caverns. Needs the Scepter of Celebras.",
+   "stops": [
+    {
+     "at": "scepter",
+     "text": "Use the Scepter at the portal outside the dungeon. You land below the waterfall.",
+     "title": "Below the Waterfall"
+    },
+    {
+     "at": "landslide",
+     "text": "Go on down the valley, away from the waterfall. At the far end the tunnel goes up into a big cavern full of ramps. Bend left, double back up the first ramp, then keep right and go up and around to his ledge. Patrols walk here: wait for them and fight one group at a time."
+    },
+    {
+     "at": "theradras",
+     "text": "Back down the ramp. At the bottom go straight on into the tunnel. It bends right, then right again, and leads down to the big round cave. Clear the stone guards on the way one at a time."
+    },
+    {
+     "title": "Jump to the River",
+     "pos": [
+      -62,
+      -130.5,
+      -34
+     ],
+     "text": "Go back to the edge of the water, on the left of the path you came by. Heal up, then jump together. It is 66 yards down, but the river is deep. Do not land on the rocks below the path.",
+     "drop": [
+      -62,
+      -196.5,
+      -52
+     ]
+    },
+    {
+     "at": "rotgrip",
+     "text": "He swims close to where you land."
+    },
+    {
+     "at": "gizlock",
+     "text": "Swim along the river, away from the Princess, under the stone bridge and to the far end. Walk out there. The path bends right, then right again through the caves, and takes you over that bridge. Follow the tunnel on the other side to its end.",
+     "via": [
+      [
+       -46,
+       -196.5,
+       -95
+      ],
+      [
+       -44,
+       -196.5,
+       -150
+      ],
+      [
+       4,
+       -196.5,
+       -222
+      ],
+      [
+       4,
+       -196.5,
+       -266
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
