@@ -1,0 +1,240 @@
+{
+ "name": "Scarlet Monastery: Library",
+ "subtitle": "Tirisfal Glades · levels 32–36",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7958653,
+ "placedOn": 788662,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 20,
+ "top": 50,
+ "skip": [
+  20,
+  22,
+  23,
+  24,
+  25
+ ],
+ "zones": [
+  {
+   "id": "front",
+   "name": "Entrance Halls",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "cloister",
+   "name": "Huntsman's Cloister",
+   "color": "#a3e635"
+  },
+  {
+   "id": "gallery",
+   "name": "Gallery of Treasures",
+   "color": "#f472b6"
+  },
+  {
+   "id": "athenaeum",
+   "name": "Athenaeum",
+   "color": "#c084fc"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Side Room",
+   "zone": "gallery"
+  },
+  "1": {
+   "name": "Hall to the Gallery",
+   "zone": "gallery"
+  },
+  "2": {
+   "name": "Hall to the Gallery",
+   "zone": "gallery"
+  },
+  "3": {
+   "name": "Hall to the Gallery",
+   "zone": "gallery"
+  },
+  "4": {
+   "name": "Hall to the Gallery",
+   "zone": "gallery"
+  },
+  "5": {
+   "name": "Gallery of Treasures",
+   "zone": "gallery"
+  },
+  "6": {
+   "name": "Athenaeum",
+   "zone": "athenaeum"
+  },
+  "7": {
+   "name": "Side Room",
+   "zone": "gallery"
+  },
+  "8": {
+   "name": "Entrance Hall",
+   "zone": "front"
+  },
+  "9": {
+   "name": "Entrance Hall",
+   "zone": "front"
+  },
+  "10": {
+   "name": "Entrance Hall",
+   "zone": "front"
+  },
+  "11": {
+   "name": "Entrance Hall",
+   "zone": "front"
+  },
+  "12": {
+   "name": "Entrance",
+   "zone": "front"
+  },
+  "13": {
+   "name": "Side Room",
+   "zone": "gallery"
+  },
+  "14": {
+   "name": "Doan's Study",
+   "zone": "athenaeum"
+  },
+  "15": {
+   "name": "Library Halls",
+   "zone": "gallery"
+  },
+  "16": {
+   "name": "Library Halls",
+   "zone": "gallery"
+  },
+  "17": {
+   "name": "Athenaeum",
+   "zone": "athenaeum"
+  },
+  "18": {
+   "name": "Passage to Loksey",
+   "zone": "cloister"
+  },
+  "19": {
+   "name": "Loksey's Yard",
+   "zone": "cloister"
+  },
+  "21": {
+   "name": "Huntsman's Cloister",
+   "zone": "cloister"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Scarlet Monastery Library",
+   "url": "https://wow.gg/guides/scarlet-monastery-library"
+  },
+  {
+   "label": "Gamer Guides: Scarlet Monastery",
+   "url": "https://gamer-guides.com/warcraft-forever/scarlet-monastery-guide/"
+  },
+  {
+   "label": "Warcraft Wiki: Scarlet Monastery Library",
+   "url": "https://warcraft.wiki.gg/wiki/Scarlet_Monastery_Library"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -255.35,
+    18.7,
+    -209.1
+   ],
+   "notes": []
+  },
+  {
+   "id": "loksey",
+   "name": "Houndmaster Loksey",
+   "kind": "boss",
+   "pos": [
+    -119.9,
+    18.6,
+    -260.9
+   ],
+   "notes": [
+    "Three hounds fight with him: kill them first, or control them.",
+    "Dispel Bloodlust."
+   ]
+  },
+  {
+   "id": "doan",
+   "name": "Arcanist Doan",
+   "kind": "boss",
+   "pos": [
+    -148.3,
+    18.5,
+    -428.7
+   ],
+   "notes": [
+    "He silences everyone near him: do not be low on health when it comes.",
+    "At half health he puts up a bubble, then casts Detonation. Run 30 yards away from him.",
+    "Interrupt or dispel Polymorph.",
+    "He can be pulled alone."
+   ]
+  },
+  {
+   "id": "strongbox",
+   "name": "Doan's Strongbox",
+   "kind": "npc",
+   "pos": [
+    -131.8,
+    18.5,
+    -432.6
+   ],
+   "notes": [
+    "Holds the Scarlet Key, which opens the Armory and the Cathedral."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Both bosses and the Scarlet Key.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the passage.",
+     "title": "Entrance"
+    },
+    {
+     "at": "loksey",
+     "text": "The passage turns right into a long hall. Turn right and follow it to the far end, then take the door on the left into the cloister. The door in the middle of the right-hand wall leads to his small yard."
+    },
+    {
+     "title": "Gallery of Treasures",
+     "pos": [
+      -264,
+      20.4,
+      -335
+     ],
+     "text": "Back into the cloister and out by the door on the right. Turn left and follow the hall to its end, then take the door on the right into the gallery. Turn left to its far end. Fight casters round a corner, so that they come to you."
+    },
+    {
+     "title": "Athenaeum",
+     "pos": [
+      -264,
+      19.5,
+      -424
+     ],
+     "text": "Turn right and go straight on through two book halls. Interrupt the Chaplains, who heal, and watch for enemies who run for help."
+    },
+    {
+     "at": "doan",
+     "text": "Turn right and go straight on through the next hall. He stands in the middle of the round room at the end. Clear the way first: you need room to run from Detonation, and he can be pulled alone."
+    },
+    {
+     "at": "strongbox",
+     "text": "The box stands behind him. Take the key before you leave."
+    }
+   ]
+  }
+ ]
+}
