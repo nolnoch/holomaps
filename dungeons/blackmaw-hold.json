@@ -1,0 +1,516 @@
+{
+ "name": "Blackmaw Hold",
+ "subtitle": "Azshara · levels 55–60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7212893,
+ "placedOn": 7011642,
+ "more": [
+  7216078
+ ],
+ "ground": [
+  {
+   "area": 17311
+  },
+  {
+   "area": 17312
+  },
+  {
+   "area": 17313
+  },
+  {
+   "area": 17309
+  },
+  {
+   "area": 16554,
+   "box": [
+    -3505,
+    3266,
+    -3430,
+    3302
+   ]
+  }
+ ],
+ "navRadius": 0.4,
+ "navCell": 0.4,
+ "margin": 45,
+ "reach": [
+  [
+   -3481,
+   -62.5,
+   2988
+  ]
+ ],
+ "skip": [],
+ "zones": [
+  {
+   "id": "grove",
+   "name": "Blackmaw Grove",
+   "color": "#a3e635"
+  },
+  {
+   "id": "still",
+   "name": "Blackmaw Stillwater",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "grotto",
+   "name": "Festering Grotto",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "peak",
+   "name": "Defiled Peak",
+   "color": "#fb923c"
+  },
+  {
+   "id": "thicket",
+   "name": "Bonesnout's Thicket",
+   "color": "#4ade80"
+  },
+  {
+   "id": "fallen",
+   "name": "Depths of the Fallen Grove",
+   "color": "#2dd4bf"
+  },
+  {
+   "id": "elders",
+   "name": "Depths of the Elders",
+   "color": "#c084fc"
+  },
+  {
+   "id": "burrow",
+   "name": "Depths of the Burrow",
+   "color": "#f472b6"
+  },
+  {
+   "id": "magic",
+   "name": "Depths of Forbidden Magic",
+   "color": "#f87171"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Depths of the Fallen Grove",
+   "zone": "fallen"
+  },
+  "1": {
+   "name": "Depths of the Burrow",
+   "zone": "burrow"
+  },
+  "2": {
+   "name": "Depths of the Fallen Grove",
+   "zone": "fallen"
+  },
+  "3": {
+   "name": "Depths of the Fallen Grove",
+   "zone": "fallen"
+  },
+  "4": {
+   "name": "Depths of the Fallen Grove",
+   "zone": "fallen"
+  },
+  "5": {
+   "name": "Depths of the Elders",
+   "zone": "elders"
+  },
+  "6": {
+   "name": "Depths of the Fallen Grove",
+   "zone": "fallen"
+  },
+  "7": {
+   "name": "Depths of the Elders",
+   "zone": "elders"
+  },
+  "8": {
+   "name": "Depths of the Burrow",
+   "zone": "burrow"
+  },
+  "9": {
+   "name": "Depths of the Elders",
+   "zone": "elders"
+  },
+  "10": {
+   "name": "Depths of the Elders",
+   "zone": "elders"
+  },
+  "11": {
+   "name": "Depths of the Burrow",
+   "zone": "burrow"
+  },
+  "12": {
+   "name": "Depths of Forbidden Magic",
+   "zone": "magic"
+  },
+  "13": {
+   "name": "Depths of the Fallen Grove",
+   "zone": "fallen"
+  },
+  "14": {
+   "name": "Depths of the Fallen Grove",
+   "zone": "fallen"
+  },
+  "15": {
+   "name": "Depths of the Fallen Grove",
+   "zone": "fallen"
+  },
+  "16": {
+   "name": "Depths of the Fallen Grove",
+   "zone": "fallen"
+  },
+  "17": {
+   "name": "Depths of the Fallen Grove",
+   "zone": "fallen"
+  },
+  "18": {
+   "name": "Depths of Forbidden Magic",
+   "zone": "magic"
+  },
+  "19": {
+   "name": "Festering Grotto",
+   "zone": "grotto"
+  },
+  "20": {
+   "name": "Festering Grotto",
+   "zone": "grotto"
+  },
+  "21": {
+   "name": "Festering Grotto",
+   "zone": "grotto"
+  },
+  "22": {
+   "name": "Festering Grotto",
+   "zone": "grotto"
+  },
+  "23": {
+   "name": "Festering Grotto",
+   "zone": "grotto"
+  },
+  "24": {
+   "name": "Festering Grotto",
+   "zone": "grotto"
+  },
+  "25": {
+   "name": "Festering Grotto",
+   "zone": "grotto"
+  },
+  "26": {
+   "name": "Festering Grotto",
+   "zone": "grotto"
+  },
+  "27": {
+   "name": "Festering Grotto",
+   "zone": "grotto"
+  },
+  "28": {
+   "name": "Festering Grotto",
+   "zone": "grotto"
+  },
+  "29": {
+   "name": "Blackmaw Grove",
+   "zone": "grove"
+  },
+  "30": {
+   "name": "Blackmaw Stillwater",
+   "zone": "still"
+  },
+  "31": {
+   "name": "Bonesnout's Thicket",
+   "zone": "thicket"
+  },
+  "32": {
+   "name": "Defiled Peak",
+   "zone": "peak"
+  },
+  "33": {
+   "name": "Bonesnout's Thicket",
+   "zone": "thicket"
+  }
+ },
+ "sources": [
+  {
+   "label": "ForG: Blackmaw Hold",
+   "url": "https://forg.gg/en/forever/dungeons/blackmaw-hold"
+  },
+  {
+   "label": "Wow-Pro: Blackmaw Hold",
+   "url": "https://www.wow-pro.com/blackmaw-hold-guide-wow-forever/"
+  },
+  {
+   "label": "WoW Forever Tour: Blackmaw Hold",
+   "url": "https://www.wowforevertour.com/dungeons/blackmaw-hold/"
+  },
+  {
+   "label": "InstanceGPS: Blackmaw Hold",
+   "url": "https://instancegps.app/r/blackmaw_hold"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -3377,
+    307.6,
+    3763
+   ],
+   "notes": []
+  },
+  {
+   "id": "withermaw",
+   "name": "Withermaw",
+   "kind": "boss",
+   "pos": [
+    -3661,
+    293,
+    3575
+   ],
+   "notes": [
+    "Pick up the maggots when they come out.",
+    "Save a big cooldown for Maul.",
+    "Intimidating Roar fears everyone for 8 seconds. Clear the packs nearby first."
+   ],
+   "approx": true
+  },
+  {
+   "id": "impaan",
+   "name": "Impaan the Imprisoner",
+   "kind": "boss",
+   "pos": [
+    -3331,
+    358,
+    3568
+   ],
+   "notes": [
+    "He walks around the hilltop.",
+    "He takes almost no damage while his three imps live. Kill the imps first.",
+    "Interrupt Shadow Bolt."
+   ],
+   "approx": true
+  },
+  {
+   "id": "bonesnout",
+   "name": "Bonesnout the Unbroken",
+   "kind": "boss",
+   "pos": [
+    -3410,
+    251.4,
+    3380
+   ],
+   "notes": [
+    "Kill the four Legashi Ritualists first: each one makes him easier to hurt.",
+    "Stomp stuns you for 2 seconds."
+   ],
+   "approx": true
+  },
+  {
+   "id": "spirit",
+   "name": "Unbound Spirit",
+   "kind": "boss",
+   "pos": [
+    -3264,
+    204.6,
+    2908
+   ],
+   "notes": [
+    "Talk to Elder Bramblesnap to start the fight.",
+    "Break the three Profane Totems, one at a time. Pick up the beasts that come.",
+    "Interrupt Fireball."
+   ],
+   "approx": true
+  },
+  {
+   "id": "bloodmane",
+   "name": "Elder Shaman Bloodmane",
+   "kind": "boss",
+   "pos": [
+    -3683,
+    172.1,
+    2885
+   ],
+   "notes": [
+    "Clear the Devotees in the room first.",
+    "Hold his two spirit wolves. The group kills him first.",
+    "Interrupt Chain Lightning."
+   ],
+   "approx": true
+  },
+  {
+   "id": "behemoth",
+   "name": "Clawbert and Blackmaw Behemoth",
+   "kind": "boss",
+   "pos": [
+    -3475,
+    135.7,
+    2947
+   ],
+   "notes": [
+    "Clawbert dies first, then the Behemoth joins in.",
+    "Interrupt Bestial Roar and later Thunder Roar.",
+    "Walk out of the whirlwind."
+   ],
+   "approx": true
+  },
+  {
+   "id": "varrox",
+   "name": "Varrox Bleakhoof",
+   "kind": "boss",
+   "pos": [
+    -3481,
+    -62.5,
+    2988
+   ],
+   "notes": [
+    "Interrupt Fear and Shadow Bolt Volley.",
+    "Fight him near the edge of the room. Move him out of the dark pools."
+   ],
+   "approx": true
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "All seven fights. The game files do not hold boss positions: the places come from guides, the exact spots are estimates.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "You come out of a tunnel at the south-west end of the grove, a furbolg village under open sky. You can use your mount here."
+    },
+    {
+     "at": "withermaw",
+     "text": "Go north-east across the village to the cave mouth in the hills on its north side. Follow the tunnel round to the left. At the wide place keep right, then turn left twice around the rock. Follow the long tunnel west to its end by the pond.",
+     "via": [
+      [
+       -3565,
+       296.2,
+       3463
+      ]
+     ]
+    },
+    {
+     "at": "impaan",
+     "text": "Optional: you can skip him. Go back out of the cave the same way. Cross the village south to the big hill, take the path up its east side and turn right at the top.",
+     "via": [
+      [
+       -3565,
+       296.2,
+       3463
+      ]
+     ]
+    },
+    {
+     "at": "bonesnout",
+     "text": "Go back down the hill path. Before the bridge turn right, down the slope into the low ground under the hill. Turn left at the bottom."
+    },
+    {
+     "at": "spirit",
+     "text": "Go back up the slope and cross the bridge east into the cave. Follow the tunnel left and down to the north, around the hole in the floor, and back south. Do not jump in: you can land in a pack. At the fork at the bottom keep right, out into the open to the big wooden hut."
+    },
+    {
+     "at": "bloodmane",
+     "text": "Go back up to the fork and turn right into the east tunnel. Follow it down. In the big cave bend left, then follow the tunnel north into the wide round room.",
+     "via": [
+      [
+       -3424,
+       240,
+       3025
+      ]
+     ]
+    },
+    {
+     "at": "behemoth",
+     "text": "Leave the room the way you came in and take the tunnel on the right. It goes down to the west, then south into the big hall."
+    },
+    {
+     "title": "The hole",
+     "pos": [
+      -3427,
+      134.4,
+      2940
+     ],
+     "text": "The sparkling hole is behind the Behemoth, at the south end of the hall. Jump in once the fight is over: you land in deep water.",
+     "drop": [
+      -3418,
+      -64,
+      2935
+     ]
+    },
+    {
+     "at": "varrox",
+     "text": "Swim north-west and climb out onto the stone floor. Varrox waits straight ahead. To leave after the fight, jump into the sparkling water: the current lifts you up."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "name": "Quick run",
+   "note": "Without Impaan on the hill, who can be skipped.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "You come out of a tunnel at the south-west end of the grove, a furbolg village under open sky. You can use your mount here."
+    },
+    {
+     "at": "withermaw",
+     "text": "Go north-east across the village to the cave mouth in the hills on its north side. Follow the tunnel round to the left. At the wide place keep right, then turn left twice around the rock. Follow the long tunnel west to its end by the pond.",
+     "via": [
+      [
+       -3565,
+       296.2,
+       3463
+      ]
+     ]
+    },
+    {
+     "at": "bonesnout",
+     "text": "Go back out of the cave the same way and cross the village to the south-east. Before the bridge turn right, down the slope into the low ground under the hill. Turn left at the bottom.",
+     "via": [
+      [
+       -3565,
+       296.2,
+       3463
+      ]
+     ]
+    },
+    {
+     "at": "spirit",
+     "text": "Go back up the slope and cross the bridge east into the cave. Follow the tunnel left and down to the north, around the hole in the floor, and back south. Do not jump in: you can land in a pack. At the fork at the bottom keep right, out into the open to the big wooden hut."
+    },
+    {
+     "at": "bloodmane",
+     "text": "Go back up to the fork and turn right into the east tunnel. Follow it down. In the big cave bend left, then follow the tunnel north into the wide round room.",
+     "via": [
+      [
+       -3424,
+       240,
+       3025
+      ]
+     ]
+    },
+    {
+     "at": "behemoth",
+     "text": "Leave the room the way you came in and take the tunnel on the right. It goes down to the west, then south into the big hall."
+    },
+    {
+     "title": "The hole",
+     "pos": [
+      -3427,
+      134.4,
+      2940
+     ],
+     "text": "The sparkling hole is behind the Behemoth, at the south end of the hall. Jump in once the fight is over: you land in deep water.",
+     "drop": [
+      -3418,
+      -64,
+      2935
+     ]
+    },
+    {
+     "at": "varrox",
+     "text": "Swim north-west and climb out onto the stone floor. Varrox waits straight ahead. To leave after the fight, jump into the sparkling water: the current lifts you up."
+    }
+   ]
+  }
+ ]
+}
