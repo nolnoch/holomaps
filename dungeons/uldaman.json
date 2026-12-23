@@ -1,0 +1,540 @@
+{
+ "name": "Uldaman",
+ "subtitle": "Badlands · levels 41–51",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109782,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 25,
+ "skip": [
+  6,
+  42,
+  43,
+  47,
+  48,
+  49,
+  50
+ ],
+ "zones": [
+  {
+   "id": "keepers",
+   "name": "Hall of the Keepers",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "dig2",
+   "name": "Dig Two",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "map",
+   "name": "Map Chamber",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "tunnels",
+   "name": "Scorpid Tunnels",
+   "color": "#a3e635"
+  },
+  {
+   "id": "echomok",
+   "name": "Echomok Cavern",
+   "color": "#f472b6"
+  },
+  {
+   "id": "temple",
+   "name": "Temple Hall",
+   "color": "#c084fc"
+  },
+  {
+   "id": "dig3",
+   "name": "Dig Three",
+   "color": "#fb923c"
+  },
+  {
+   "id": "vault",
+   "name": "The Stone Vault",
+   "color": "#34d399"
+  },
+  {
+   "id": "crafters",
+   "name": "Hall of the Crafters",
+   "color": "#818cf8"
+  },
+  {
+   "id": "seat",
+   "name": "Khaz'goroth's Seat",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Hall of the Keepers",
+   "zone": "keepers"
+  },
+  "1": {
+   "name": "Dig Two Tunnel",
+   "zone": "dig2"
+  },
+  "2": {
+   "name": "Altar of the Keepers",
+   "zone": "crafters"
+  },
+  "3": {
+   "name": "Upper Tunnel",
+   "zone": "dig3"
+  },
+  "4": {
+   "name": "Dig Three Tunnel",
+   "zone": "dig3"
+  },
+  "5": {
+   "name": "Crafters' Cavern",
+   "zone": "crafters"
+  },
+  "7": {
+   "name": "North Passage",
+   "zone": "temple"
+  },
+  "8": {
+   "name": "Khaz'goroth's Seat",
+   "zone": "seat"
+  },
+  "9": {
+   "name": "Upper Trogg Cave",
+   "zone": "vault"
+  },
+  "10": {
+   "name": "Ramp Landing",
+   "zone": "crafters"
+  },
+  "11": {
+   "name": "Upper Door",
+   "zone": "crafters"
+  },
+  "12": {
+   "name": "Tunnel Fork",
+   "zone": "tunnels"
+  },
+  "13": {
+   "name": "East Cave",
+   "zone": "tunnels"
+  },
+  "14": {
+   "name": "Echomok Fork",
+   "zone": "tunnels"
+  },
+  "15": {
+   "name": "Temple Approach",
+   "zone": "tunnels"
+  },
+  "16": {
+   "name": "Galgann's Tunnel",
+   "zone": "dig3"
+  },
+  "17": {
+   "name": "Scorpid Cave",
+   "zone": "tunnels"
+  },
+  "18": {
+   "name": "Annora's Cave",
+   "zone": "tunnels"
+  },
+  "19": {
+   "name": "Bat Cave",
+   "zone": "tunnels"
+  },
+  "20": {
+   "name": "Dig Three",
+   "zone": "dig3"
+  },
+  "21": {
+   "name": "Rising Tunnel",
+   "zone": "crafters"
+  },
+  "22": {
+   "name": "Entrance Hall",
+   "zone": "keepers"
+  },
+  "23": {
+   "name": "Revelosh's Room",
+   "zone": "keepers"
+  },
+  "24": {
+   "name": "Pillar Hall",
+   "zone": "temple"
+  },
+  "25": {
+   "name": "Vault of the Discs",
+   "zone": "seat"
+  },
+  "26": {
+   "name": "North Passage",
+   "zone": "keepers"
+  },
+  "27": {
+   "name": "The Stone Vault",
+   "zone": "vault"
+  },
+  "28": {
+   "name": "Ramp Down",
+   "zone": "crafters"
+  },
+  "29": {
+   "name": "Lower Passage",
+   "zone": "crafters"
+  },
+  "30": {
+   "name": "South Side Hall",
+   "zone": "keepers"
+  },
+  "31": {
+   "name": "Lower Door",
+   "zone": "seat"
+  },
+  "32": {
+   "name": "South Passage",
+   "zone": "keepers"
+  },
+  "33": {
+   "name": "North Side Hall",
+   "zone": "keepers"
+  },
+  "34": {
+   "name": "Temple Hall",
+   "zone": "temple"
+  },
+  "35": {
+   "name": "Grimlok's Hall",
+   "zone": "vault"
+  },
+  "36": {
+   "name": "Galgann's Camp",
+   "zone": "dig3"
+  },
+  "37": {
+   "name": "Echomok Cavern",
+   "zone": "echomok"
+  },
+  "38": {
+   "name": "Trogg Cave",
+   "zone": "vault"
+  },
+  "39": {
+   "name": "East Tunnel",
+   "zone": "tunnels"
+  },
+  "40": {
+   "name": "Far Landing",
+   "zone": "crafters"
+  },
+  "41": {
+   "name": "Map Chamber",
+   "zone": "map"
+  },
+  "44": {
+   "name": "Dig Two",
+   "zone": "dig2"
+  },
+  "45": {
+   "name": "Ironaya's Vault",
+   "zone": "map"
+  },
+  "46": {
+   "name": "Back Entrance",
+   "zone": "echomok"
+  }
+ },
+ "sources": [
+  {
+   "label": "Method: Uldaman (WoW: Forever)",
+   "url": "https://www.method.gg/wow-forever/dungeons/uldaman"
+  },
+  {
+   "label": "WoW.gg: Uldaman",
+   "url": "https://wow.gg/guides/uldaman"
+  },
+  {
+   "label": "ExpCarry: Uldaman guide",
+   "url": "https://expcarry.com/wow-forever-uldaman-dungeon-guide"
+  },
+  {
+   "label": "LFCarry: Uldaman guide",
+   "url": "https://lfcarry.com/guides/wow-forever-uldaman-guide"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    226.8,
+    -46,
+    49.1
+   ],
+   "notes": []
+  },
+  {
+   "id": "back",
+   "name": "Back entrance",
+   "kind": "entrance",
+   "pos": [
+    214,
+    -38.8,
+    383.6
+   ],
+   "notes": []
+  },
+  {
+   "id": "revelosh",
+   "name": "Revelosh",
+   "kind": "boss",
+   "pos": [
+    225.6,
+    -44.5,
+    161.2
+   ],
+   "notes": [
+    "Interrupt Chain Lightning and spread the group.",
+    "Two Rockchewers come with him: have one crowd-controlled, or hold all three.",
+    "Drops the Shaft of Tsol, half of the staff for Ironaya."
+   ]
+  },
+  {
+   "id": "dwarves",
+   "name": "Baelog, Eric and Olaf",
+   "kind": "boss",
+   "pos": [
+    356,
+    -44.5,
+    121
+   ],
+   "notes": [
+    "Hostile to the Horde only.",
+    "Drag Eric and Olaf onto Baelog, who shoots from range.",
+    "Olaf's Shield Slam stuns you for 2 s. Eric charges players who stand away from you.",
+    "The chest by them holds the Gni'kiv Medallion, the other half of the staff."
+   ]
+  },
+  {
+   "id": "ironaya",
+   "name": "Ironaya",
+   "kind": "boss",
+   "pos": [
+    235.7,
+    -47.6,
+    309.6
+   ],
+   "notes": [
+    "Knock Away throws you back and drops threat: stand with your back to a wall and keep Taunt ready.",
+    "Arcing Smash hits in front of her: face her away from the group."
+   ]
+  },
+  {
+   "id": "annora",
+   "name": "Annora",
+   "kind": "npc",
+   "pos": [
+    159.8,
+    -49.6,
+    196.2
+   ],
+   "notes": [
+    "Enchanting trainer."
+   ]
+  },
+  {
+   "id": "sentinel",
+   "name": "Obsidian Sentinel",
+   "kind": "boss",
+   "pos": [
+    163.8,
+    -36.4,
+    388
+   ],
+   "notes": [
+    "Summons shards: pick them up and kill them first, then the boss.",
+    "Immune to damage over time."
+   ]
+  },
+  {
+   "id": "keeper",
+   "name": "Ancient Stone Keeper",
+   "kind": "boss",
+   "pos": [
+    38.4,
+    -48.4,
+    221.3
+   ],
+   "notes": [
+    "Patrols, so the marker is only where he starts.",
+    "His sand storms silence and slow.",
+    "Immune to damage over time."
+   ]
+  },
+  {
+   "id": "galgann",
+   "name": "Galgann Firehammer",
+   "kind": "boss",
+   "pos": [
+    10.4,
+    -46.9,
+    414.7
+   ],
+   "notes": [
+    "Two Geologists stand with him: control or kill them first.",
+    "Dispel Amplify Flames. Stay near full health, because his fire hits in bursts."
+   ]
+  },
+  {
+   "id": "grimlok",
+   "name": "Grimlok",
+   "kind": "boss",
+   "pos": [
+    -56.7,
+    -41,
+    455.3
+   ],
+   "notes": [
+    "Pick up the Basilisk, Geomancer and Brawler with him. The Basilisk can stun for 15 s: kill it first.",
+    "Save a defensive cooldown for his Bloodlust."
+   ]
+  },
+  {
+   "id": "altar",
+   "name": "Altar of the Keepers",
+   "kind": "npc",
+   "pos": [
+    -104.8,
+    -26.5,
+    272.5
+   ],
+   "notes": [
+    "The guides for Forever do not describe this room. In older versions of the game the altar wakes the four Stone Keepers, and the far door opens when they are dead."
+   ]
+  },
+  {
+   "id": "archaedas",
+   "name": "Archaedas",
+   "kind": "boss",
+   "pos": [
+    -104.3,
+    -51.7,
+    272.3
+   ],
+   "notes": [
+    "The altar in the room starts the fight. One guide says three living players must click it together.",
+    "The statues along the walls wake as adds: pick them up before they reach the healer.",
+    "Ground Tremor stuns everyone close to him for 2 s.",
+    "Stronger adds come late in the fight, but the guides disagree on when: save your cooldowns."
+   ]
+  },
+  {
+   "id": "discs",
+   "name": "The Discs of Norgannon",
+   "kind": "npc",
+   "pos": [
+    -161.8,
+    -52.2,
+    298.3
+   ],
+   "notes": [
+    "For the quest The Platinum Discs. The vault is behind Archaedas."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss, from the main entrance. One guide advises this way for a first run.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. The way on is through the side halls."
+    },
+    {
+     "at": "revelosh",
+     "text": "Left through the side hall into the big hall, then left again through the next one."
+    },
+    {
+     "at": "dwarves",
+     "text": "Back into the side hall you came by and into the tunnel in its corner. Alliance: they do not attack you, so only take the medallion from the chest. Clear the pack near them first."
+    },
+    {
+     "title": "The Keystone",
+     "pos": [
+      234.7,
+      -50.5,
+      239.6
+     ],
+     "text": "Back to Revelosh's room and out its far side to the model city. Combine the shaft and the medallion, and use the staff on the keystone. That opens Ironaya's vault."
+    },
+    {
+     "at": "ironaya",
+     "text": "Through the door at the far end of the city."
+    },
+    {
+     "at": "sentinel",
+     "text": "Out of the vault and left, into the cave. Follow it past the scorpids and keep left at the forks."
+    },
+    {
+     "at": "keeper",
+     "text": "Back to the tunnels and right, then left into the pillar hall and on into Temple Hall. Clear the hall before you pull him."
+    },
+    {
+     "at": "galgann",
+     "text": "Out by the passage at the north end of the hall and up the tunnel into Dig Three. Cross the camp to the cave on its far side."
+    },
+    {
+     "at": "grimlok",
+     "text": "Back into the tunnel, then left through the trogg cave and the pillared hall. Kill Stonevault Oracles first, because they heal."
+    },
+    {
+     "at": "altar",
+     "text": "Back to the trogg cave, across it and along the rising tunnel. In the big cavern go left, up to the temple door."
+    },
+    {
+     "at": "archaedas",
+     "text": "Out by the far door, right, and follow the ramp down and around. His door is right below the one you came in by."
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "name": "Back entrance",
+   "note": "Skips the staff, Revelosh, the dwarves and Ironaya.",
+   "stops": [
+    {
+     "at": "back",
+     "text": "Zone in by the back door and follow the hall round to Echomok Cavern."
+    },
+    {
+     "at": "sentinel",
+     "text": "Straight through into the cavern."
+    },
+    {
+     "at": "keeper",
+     "text": "Back to the tunnels and right, then left into the pillar hall and on into Temple Hall. Clear the hall before you pull him."
+    },
+    {
+     "at": "galgann",
+     "text": "Out by the passage at the north end of the hall and up the tunnel into Dig Three. Cross the camp to the cave on its far side."
+    },
+    {
+     "at": "grimlok",
+     "text": "Back into the tunnel, then left through the trogg cave and the pillared hall. Kill Stonevault Oracles first, because they heal."
+    },
+    {
+     "at": "altar",
+     "text": "Back to the trogg cave, across it and along the rising tunnel. In the big cavern go left, up to the temple door."
+    },
+    {
+     "at": "archaedas",
+     "text": "Out by the far door, right, and follow the ramp down and around. His door is right below the one you came in by."
+    }
+   ]
+  }
+ ]
+}

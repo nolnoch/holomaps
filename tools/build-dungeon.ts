@@ -19,6 +19,8 @@ interface Config {
   margin?: number;
   /** For a `wmo`: leave out whatever is higher than this, such as bare rock far above the rooms. */
   top?: number;
+  /** For a `wmo`: groups to leave out, such as a copy of the land outside that players in the dungeon cannot reach. */
+  skip?: number[];
   terrain?: { wdt: number; rooms: TerrainRoom[]; margin: number /* yards of scenery kept around the ground you can reach from the entrance */ };
   zones: Zone[]; rooms: Record<string, { name: string; zone: string; outside?: boolean }>; markers: Marker[]; sources: Dungeon['sources'];
   routes: RouteConfig[];
@@ -60,6 +62,7 @@ const addMesh = (name: string, pos: Float32Array<ArrayBuffer>, idx: Uint32Array<
 const rooms: Room[] = [];
 let tris = 0;
 for (const g of w.groups) {
+  if (cfg.skip?.includes(g.index)) continue;
   const keep: number[] = [];
   for (let t = 0; t < g.triMat.length; t++) {
     const [a, b, c] = [0, 1, 2].map((k) => g.indices[t * 3 + k]), mid = (k: number) => (g.positions[a * 3 + k] + g.positions[b * 3 + k] + g.positions[c * 3 + k]) / 3;
@@ -82,7 +85,7 @@ for (const g of w.groups) {
   addMesh(node, new Float32Array(pos), idx);
   rooms.push({ id: g.index, node, name: rc?.name ?? g.name, zone: rc?.zone ?? cfg.zones[0].id, outside: rc?.outside, center: r2(c) });
 }
-for (const id of Object.keys(cfg.rooms)) if (!w.groups[+id]) problems.push(`config names room ${id}, which does not exist`);
+for (const id of [...Object.keys(cfg.rooms), ...cfg.skip ?? []]) if (!w.groups[+id]) problems.push(`config names room ${id}, which does not exist`);
 water.forEach((t) => floor.addWater(t));
 // Game water runs on under the rock. Draw only the parts with a floor below, in thirds of a tile.
 const drawQuads = (name: string, corners: Vec3[][]) => { if (corners.length) addMesh(name, Float32Array.from(corners.flat(2)), Uint32Array.from(corners.flatMap((_, i) => [0, 1, 2, 0, 2, 3].map((k) => i * 4 + k)))); };
