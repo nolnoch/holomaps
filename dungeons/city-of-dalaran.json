@@ -1,0 +1,651 @@
+{
+ "name": "City of Dalaran",
+ "subtitle": "Alterac Mountains · levels 28–33",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7116370,
+ "placedOn": 6982267,
+ "navRadius": 0.6,
+ "navCell": 0.5,
+ "margin": 25,
+ "top": 170,
+ "waterTop": {
+  "61": 58.6,
+  "62": 58.6,
+  "63": 58.6
+ },
+ "skip": [
+  54,
+  55,
+  56,
+  57,
+  60,
+  67,
+  73,
+  74,
+  75
+ ],
+ "zones": [
+  {
+   "id": "sewer",
+   "name": "The Underbelly",
+   "color": "#4ade80"
+  },
+  {
+   "id": "landing",
+   "name": "Krasus' Landing",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "hold",
+   "name": "Violet Hold Garden",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "square",
+   "name": "Runeweaver Square",
+   "color": "#a3e635"
+  },
+  {
+   "id": "market",
+   "name": "Magus Commerce Exchange",
+   "color": "#fb923c"
+  },
+  {
+   "id": "citadel",
+   "name": "The Violet Citadel",
+   "color": "#c084fc"
+  },
+  {
+   "id": "city",
+   "name": "Dalaran",
+   "color": "#94a3b8"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Eclipse with Shears",
+   "zone": "city"
+  },
+  "1": {
+   "name": "Magical Menagerie",
+   "zone": "city"
+  },
+  "2": {
+   "name": "The Silver Enclave",
+   "zone": "city"
+  },
+  "3": {
+   "name": "Dalaran",
+   "zone": "city"
+  },
+  "4": {
+   "name": "Dalaran Orphanage",
+   "zone": "city"
+  },
+  "5": {
+   "name": "Curiosities & Moore",
+   "zone": "square"
+  },
+  "6": {
+   "name": "Runeweaver Lounge",
+   "zone": "square"
+  },
+  "7": {
+   "name": "Dalaran Visitor's Center",
+   "zone": "square"
+  },
+  "8": {
+   "name": "Curiosities & Moore",
+   "zone": "square"
+  },
+  "9": {
+   "name": "The Threads of Fate",
+   "zone": "square"
+  },
+  "10": {
+   "name": "Runeweaver Lounge",
+   "zone": "square"
+  },
+  "11": {
+   "name": "The Wonder Works",
+   "zone": "square"
+  },
+  "12": {
+   "name": "The Threads of Fate",
+   "zone": "square"
+  },
+  "13": {
+   "name": "The Violet Gate",
+   "zone": "square"
+  },
+  "14": {
+   "name": "Dalaran Merchant's Bank",
+   "zone": "city"
+  },
+  "15": {
+   "name": "One More Glass",
+   "zone": "city"
+  },
+  "16": {
+   "name": "The Violet Citadel",
+   "zone": "citadel"
+  },
+  "17": {
+   "name": "The Agronomical Apothecary",
+   "zone": "market"
+  },
+  "18": {
+   "name": "Cartier & Co. Fine Jewelry",
+   "zone": "market"
+  },
+  "19": {
+   "name": "First to Your Aid",
+   "zone": "market"
+  },
+  "20": {
+   "name": "Violet Plates and Framing",
+   "zone": "market"
+  },
+  "21": {
+   "name": "Magus Commerce Exchange",
+   "zone": "market"
+  },
+  "22": {
+   "name": "The Scribes' Sacellum",
+   "zone": "market"
+  },
+  "23": {
+   "name": "Archival Exhibit",
+   "zone": "city"
+  },
+  "24": {
+   "name": "Talismanic Textiles",
+   "zone": "market"
+  },
+  "25": {
+   "name": "Trade District",
+   "zone": "market"
+  },
+  "26": {
+   "name": "Glorious Goods",
+   "zone": "city"
+  },
+  "27": {
+   "name": "The Militant Mystic",
+   "zone": "city"
+  },
+  "28": {
+   "name": "Langrom's Leather",
+   "zone": "city"
+  },
+  "29": {
+   "name": "Sisters Sorcerous",
+   "zone": "city"
+  },
+  "30": {
+   "name": "The Arsenal Absolute",
+   "zone": "city"
+  },
+  "31": {
+   "name": "The Dalaran Charter",
+   "zone": "city"
+  },
+  "32": {
+   "name": "A Hero's Welcome",
+   "zone": "city"
+  },
+  "33": {
+   "name": "A Hero's Welcome",
+   "zone": "city"
+  },
+  "34": {
+   "name": "The Silver Enclave",
+   "zone": "city"
+  },
+  "35": {
+   "name": "A Hero's Welcome",
+   "zone": "city"
+  },
+  "36": {
+   "name": "A Hero's Welcome",
+   "zone": "city"
+  },
+  "37": {
+   "name": "Antonidas' Antiquities",
+   "zone": "city"
+  },
+  "38": {
+   "name": "Antonidas' Antiquities",
+   "zone": "city"
+  },
+  "39": {
+   "name": "Antonidas' Antiquities",
+   "zone": "city"
+  },
+  "40": {
+   "name": "Dalaran Orphanage",
+   "zone": "city"
+  },
+  "41": {
+   "name": "Runeweaver Square",
+   "zone": "square"
+  },
+  "42": {
+   "name": "Path of Renewal",
+   "zone": "market"
+  },
+  "43": {
+   "name": "The Eventide",
+   "zone": "city"
+  },
+  "44": {
+   "name": "Krasus' Landing",
+   "zone": "landing"
+  },
+  "45": {
+   "name": "Krasus' Landing",
+   "zone": "landing"
+  },
+  "46": {
+   "name": "The Violet Gate",
+   "zone": "square"
+  },
+  "47": {
+   "name": "The Violet Gate",
+   "zone": "square"
+  },
+  "48": {
+   "name": "The Violet Gate",
+   "zone": "square"
+  },
+  "49": {
+   "name": "The Violet Gate",
+   "zone": "square"
+  },
+  "50": {
+   "name": "Runeweaver Lounge",
+   "zone": "square"
+  },
+  "51": {
+   "name": "Runeweaver Lounge",
+   "zone": "square"
+  },
+  "52": {
+   "name": "Runeweaver Lounge",
+   "zone": "square"
+  },
+  "53": {
+   "name": "Runeweaver Lounge",
+   "zone": "square"
+  },
+  "58": {
+   "name": "A Hero's Welcome",
+   "zone": "city"
+  },
+  "59": {
+   "name": "The Dalaran Charter",
+   "zone": "city"
+  },
+  "61": {
+   "name": "Cantrips & Crows",
+   "zone": "sewer"
+  },
+  "62": {
+   "name": "The Underbelly",
+   "zone": "sewer"
+  },
+  "63": {
+   "name": "The Underbelly",
+   "zone": "sewer"
+  },
+  "64": {
+   "name": "The Underbelly",
+   "zone": "sewer"
+  },
+  "65": {
+   "name": "The Underbelly",
+   "zone": "sewer"
+  },
+  "66": {
+   "name": "The Underbelly",
+   "zone": "sewer"
+  },
+  "68": {
+   "name": "The Silver Enclave",
+   "zone": "city"
+  },
+  "69": {
+   "name": "Dalaran",
+   "zone": "city"
+  },
+  "70": {
+   "name": "Dalaran",
+   "zone": "city"
+  },
+  "71": {
+   "name": "The Silver Enclave",
+   "zone": "city"
+  },
+  "72": {
+   "name": "The Violet Citadel",
+   "zone": "citadel"
+  },
+  "76": {
+   "name": "Krasus' Landing",
+   "zone": "landing"
+  },
+  "77": {
+   "name": "Sewer Pipe",
+   "zone": "sewer"
+  },
+  "78": {
+   "name": "Sewer Pipe",
+   "zone": "sewer"
+  },
+  "79": {
+   "name": "Tempered Tomes",
+   "zone": "city"
+  },
+  "80": {
+   "name": "The Atrium of Fortune",
+   "zone": "city"
+  },
+  "81": {
+   "name": "Presage Plaza",
+   "zone": "city"
+  },
+  "82": {
+   "name": "The Violet Citadel",
+   "zone": "citadel"
+  },
+  "83": {
+   "name": "The Sky Enclave",
+   "zone": "citadel"
+  },
+  "84": {
+   "name": "The Violet Citadel",
+   "zone": "citadel"
+  },
+  "85": {
+   "name": "The Violet Citadel",
+   "zone": "citadel"
+  },
+  "86": {
+   "name": "The Sky Enclave",
+   "zone": "citadel"
+  },
+  "87": {
+   "name": "The Violet Citadel",
+   "zone": "citadel"
+  },
+  "88": {
+   "name": "The Sky Enclave",
+   "zone": "citadel"
+  },
+  "89": {
+   "name": "The Sky Enclave",
+   "zone": "citadel"
+  },
+  "90": {
+   "name": "The Sky Enclave",
+   "zone": "citadel"
+  },
+  "91": {
+   "name": "Forge of Fate",
+   "zone": "market"
+  },
+  "92": {
+   "name": "Violet Hold Garden",
+   "zone": "hold"
+  }
+ },
+ "sources": [
+  {
+   "label": "ForG: City of Dalaran",
+   "url": "https://forg.gg/en/forever/dungeons/city-of-dalaran"
+  },
+  {
+   "label": "InstanceGPS: City of Dalaran",
+   "url": "https://instancegps.app/r/city_of_dalaran"
+  },
+  {
+   "label": "Wow-Pro: City of Dalaran",
+   "url": "https://www.wow-pro.com/city-of-dalaran-guide-wow-forever/"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -386,
+    42.5,
+    536.5
+   ],
+   "notes": [],
+   "approx": true
+  },
+  {
+   "id": "atrexis",
+   "name": "Atrexis the Grave Knight",
+   "kind": "boss",
+   "pos": [
+    -201,
+    58.6,
+    322
+   ],
+   "notes": [
+    "Wear a shield: he disarms you for about 6 seconds.",
+    "The Necromancers die first. Pick up the skeletons that keep rising."
+   ],
+   "approx": true
+  },
+  {
+   "id": "lyn",
+   "name": "Lyn the Ignored",
+   "kind": "boss",
+   "pos": [
+    -227,
+    60,
+    173
+   ],
+   "notes": [
+    "Optional. Pick up her skeletons.",
+    "Shadow Bolt Volley hits the whole group. Ranged players stay 30 yards away.",
+    "Curse of Thorns hurts everyone who hits her: remove it."
+   ],
+   "approx": true
+  },
+  {
+   "id": "anomaly",
+   "name": "Arcane Anomaly",
+   "kind": "boss",
+   "pos": [
+    -71,
+    107,
+    225
+   ],
+   "notes": [
+    "Stay inside the circle. The edge brings more enemies.",
+    "Focal Blast is a beam that sweeps round for 6 seconds. Stay close to him and walk around him, ahead of it."
+   ],
+   "approx": true
+  },
+  {
+   "id": "devourer",
+   "name": "Mana Devourer",
+   "kind": "boss",
+   "pos": [
+    -97.6,
+    95,
+    332
+   ],
+   "notes": [
+    "Anything left alive in the garden joins the fight.",
+    "Drain Vitality lands on you: ask for a dispel.",
+    "It drains the mana of everyone within 45 yards, so kill it fast."
+   ],
+   "approx": true
+  },
+  {
+   "id": "fel",
+   "name": "Fel Ancient",
+   "kind": "boss",
+   "pos": [
+    -254,
+    95,
+    301
+   ],
+   "notes": [
+    "Move him out of the green pools.",
+    "Free players who are held by roots.",
+    "Trample hits everyone next to him."
+   ],
+   "approx": true
+  },
+  {
+   "id": "enigma",
+   "name": "Arcanic Enigma",
+   "kind": "boss",
+   "pos": [
+    -338,
+    91,
+    233
+   ],
+   "notes": [
+    "Two Mana Phantoms come with it. They die first: interrupt Mana Burn.",
+    "Ask for a dispel when someone is turned into a small creature."
+   ],
+   "approx": true
+  },
+  {
+   "id": "sentinel",
+   "name": "Unstable Sentinel",
+   "kind": "boss",
+   "pos": [
+    -356,
+    87.4,
+    288
+   ],
+   "notes": [
+    "Turn it away from the group: Arcing Smash hits everyone in front.",
+    "Malfunction takes 2 seconds to cast. Stop it with a stun."
+   ],
+   "approx": true
+  },
+  {
+   "id": "shade",
+   "name": "Shade of the Archmage",
+   "kind": "boss",
+   "pos": [
+    -404,
+    114.7,
+    385.8
+   ],
+   "notes": [
+    "The marker is on the steps where the portal opens. The Shade's own room is not on this map.",
+    "Arcane Explosion hits everyone within 20 yards.",
+    "When his mana is gone he turns the whole group into sheep and refills it.",
+    "Nobody leaves the room, or the fight starts over."
+   ],
+   "approx": true
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "All eight bosses. Lyn is optional: she needs the Tome of Dalaran. The game files do not hold boss positions: the places come from guides, the exact spots are estimates.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "You start at the end of a long pipe. Follow it down to the big sewer hall."
+    },
+    {
+     "at": "atrexis",
+     "text": "Go down into the wide basin. The circles on its floor show the way: he stands on the third one, at the far end."
+    },
+    {
+     "at": "lyn",
+     "text": "Optional. She only comes if someone in the group has the Tome of Dalaran. Take the ramp out of the basin, go straight on through the tunnel and clear the room with the market stalls. Then click the small purple circle on the floor.",
+     "via": [
+      [
+       -271.6,
+       58.9,
+       279
+      ],
+      [
+       -268,
+       62.6,
+       269
+      ]
+     ]
+    },
+    {
+     "at": "anomaly",
+     "text": "Go back through the tunnel, then turn left and follow the raised walk to the stairs at its end. They bring you out in the city. Turn right at the top, to the big round landing."
+    },
+    {
+     "at": "devourer",
+     "text": "Go back past the stairs and follow the street round to the left, to the garden with the pools in front of the Violet Hold. Clear the whole garden first."
+    },
+    {
+     "at": "fel",
+     "text": "Leave by the gate where you came in and turn right, up the street to the garden in the middle of the city. Kill the treants, then talk to the mage at the east side of the barrier to open it."
+    },
+    {
+     "at": "enigma",
+     "text": "Go on past the garden and turn right, into the market. The Enigma walks around there, so look for it before you pull anything else."
+    },
+    {
+     "at": "sentinel",
+     "text": "Go west along the shops. Books fly at you on the way: kill them before you pull the Sentinel."
+    },
+    {
+     "at": "shade",
+     "text": "Go back to the main street and follow it to the right, over the bridge to the Violet Citadel. Archmage Modera stands on the steps inside. Talk to her when all the bosses you want are dead: she opens a portal to the Shade's room."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "name": "Quick run",
+   "note": "Only the bosses on the way to the Shade. One report says the last portal may stay closed while other bosses live, so the full clear is safer.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "You start at the end of a long pipe. Follow it down to the big sewer hall."
+    },
+    {
+     "at": "atrexis",
+     "text": "Go down into the wide basin. The circles on its floor show the way: he stands on the third one, at the far end."
+    },
+    {
+     "at": "devourer",
+     "text": "Take the ramp out of the basin, then turn right and follow the raised walk to the stairs at its end. They bring you out in the city. Turn left at the top and follow the street round to the garden with the pools, in front of the Violet Hold. Clear the whole garden first.",
+     "via": [
+      [
+       -271.6,
+       58.9,
+       279
+      ],
+      [
+       -268,
+       62.6,
+       269
+      ]
+     ]
+    },
+    {
+     "at": "sentinel",
+     "text": "Leave the garden and turn right, up the street. Go past the garden in the middle of the city to the shops behind it. Books fly at you on the way: kill them before you pull the Sentinel."
+    },
+    {
+     "at": "shade",
+     "text": "Go back to the main street and follow it to the right, over the bridge to the Violet Citadel. Archmage Modera stands on the steps inside. Talk to her when all the bosses you want are dead: she opens a portal to the Shade's room."
+    }
+   ]
+  }
+ ]
+}

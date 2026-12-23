@@ -10,7 +10,7 @@ import { buildNav, collidable, nearWalkable } from './lib/navmesh.ts';
 import { loadWmo } from './lib/wmo.ts';
 
 interface Config {
-  name: string; subtitle: string; gameBuild: string; navRadius: number; waterTop?: number /* water above this height is a stray tile in the game file */; navCell?: number /* yards; narrow doors need a finer grid than the usual 0.4 */;
+  name: string; subtitle: string; gameBuild: string; navRadius: number; waterTop?: number | Record<string, number> /* water above this height, everywhere or per room, is a stray tile in the game file */; navCell?: number /* yards; narrow doors need a finer grid than the usual 0.4 */;
   /** One of the two: a building model whose groups are the rooms, or a terrain map whose rooms are picked by area id. */
   wmo?: number;
   /** The terrain map (WDT) that `wmo` stands on, if it is not a map of its own. */
@@ -42,6 +42,7 @@ const r2 = (p: ArrayLike<number>): Vec3 => [0, 1, 2].map((k) => Math.round(p[k] 
 
 if (!cfg.wmo === !cfg.terrain) throw new Error(`${id}: the config needs either "wmo" or "terrain"`);
 const land = cfg.terrain && await loadAdt(cfg.terrain.wdt, cfg.terrain.rooms, cfg.terrain.boxed ? { without: [] } : undefined), placed = cfg.placedOn ? await loadPlacedWmo(cfg.placedOn, cfg.wmo!, cfg.more, cfg.ground) : undefined, w = land ?? placed ?? await loadWmo(cfg.wmo!);
+const waterTop = (room: number) => (typeof cfg.waterTop === 'object' ? cfg.waterTop[room] : cfg.waterTop) ?? Infinity;
 // Lava is liquid type 7, or a tile whose own low bits say so (Ragefire Chasm).
 const isLava = (type: number, tile: number) => type === 7 || (tile & 3) === 2;
 const liquid = (lava: boolean) => w.groups.flatMap((g) => {
@@ -49,11 +50,11 @@ const liquid = (lava: boolean) => w.groups.flatMap((g) => {
   return Array.from(L.tiles).flatMap((t, i): (WaterTile & { corners: number[] })[] => {
     if ((t & 15) === 15 || isLava(L.type, t) !== lava) return [];
     const tx = i % (L.nx - 1), ty = Math.floor(i / (L.nx - 1)), crop = cfg.crop?.[g.index], h = L.heights[tx + ty * L.nx];
-    if (crop && (h < crop[0] || h > crop[1])) return [];
+    if ((!lava && h > waterTop(g.index)) || (crop && (h < crop[0] || h > crop[1]))) return [];
     return [{ x: L.corner[0] + tx * LIQUID_CELL, z: L.corner[2] - (ty + 1) * LIQUID_CELL, y: L.heights[tx + ty * L.nx], corners: [[0, 1], [0, 0], [1, 0], [1, 1]].map(([i, j]) => L.heights[tx + i + (ty + j) * L.nx]) }];
   });
 });
-const water: WaterTile[] = (land?.water ?? [...liquid(false), ...placed?.water ?? []]).filter((t) => t.y <= (cfg.waterTop ?? Infinity)), lava = land ? [] : liquid(true);
+const water: WaterTile[] = (land?.water ?? [...liquid(false), ...placed?.water ?? []]).filter((t) => t.y <= waterTop(-1)), lava = land ? [] : liquid(true);
 // Terrain runs on far behind the hills: keep only what stands near ground a player can reach from the entrance.
 const entrance = cfg.markers.find((m) => m.kind === 'entrance');
 if (!entrance) throw new Error(`${id}: the config has no entrance marker`);
