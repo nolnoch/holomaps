@@ -1,0 +1,722 @@
+{
+ "name": "Blackfathom Deeps",
+ "subtitle": "Ashenvale · levels 24–32",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109197,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "zones": [
+  {
+   "id": "caves",
+   "name": "Entrance Caves",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "sacellum",
+   "name": "The Drowned Sacellum",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "askar",
+   "name": "The Pool of Ask'ar",
+   "color": "#34d399"
+  },
+  {
+   "id": "sarevess",
+   "name": "Sarevess's Cave",
+   "color": "#f472b6"
+  },
+  {
+   "id": "south",
+   "name": "South Tunnel",
+   "color": "#a3e635"
+  },
+  {
+   "id": "gelihast",
+   "name": "Gelihast's Cave",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "lorgus",
+   "name": "Twilight Tunnels",
+   "color": "#fb923c"
+  },
+  {
+   "id": "ruins",
+   "name": "Moonshrine Ruins",
+   "color": "#2dd4bf"
+  },
+  {
+   "id": "forgotten",
+   "name": "The Forgotten Pool",
+   "color": "#818cf8"
+  },
+  {
+   "id": "sanctum",
+   "name": "Moonshrine Sanctum",
+   "color": "#c084fc"
+  },
+  {
+   "id": "akumai",
+   "name": "Aku'mai's Lair",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "North Branch",
+   "zone": "caves"
+  },
+  "1": {
+   "name": "Entrance Cave",
+   "zone": "caves"
+  },
+  "2": {
+   "name": "Lower Descent",
+   "zone": "caves"
+  },
+  "3": {
+   "name": "Upper Descent",
+   "zone": "caves"
+  },
+  "4": {
+   "name": "Ledge Tunnel",
+   "zone": "sacellum"
+  },
+  "5": {
+   "name": "The Drowned Sacellum",
+   "zone": "sacellum"
+  },
+  "6": {
+   "name": "Sarevess's Cave",
+   "zone": "sarevess"
+  },
+  "7": {
+   "name": "Pool Exit",
+   "zone": "south"
+  },
+  "8": {
+   "name": "Crate Tunnel",
+   "zone": "south"
+  },
+  "9": {
+   "name": "Lower Bend",
+   "zone": "south"
+  },
+  "10": {
+   "name": "Murloc Tunnel",
+   "zone": "south"
+  },
+  "11": {
+   "name": "Gelihast's Cave",
+   "zone": "gelihast"
+  },
+  "12": {
+   "name": "Cave Fork",
+   "zone": "lorgus"
+  },
+  "13": {
+   "name": "Rising Tunnel",
+   "zone": "lorgus"
+  },
+  "14": {
+   "name": "Lorgus's Camp",
+   "zone": "lorgus"
+  },
+  "15": {
+   "name": "Ruins Descent",
+   "zone": "lorgus"
+  },
+  "16": {
+   "name": "Moonshrine Ruins",
+   "zone": "ruins"
+  },
+  "17": {
+   "name": "Sanctum Approach",
+   "zone": "ruins"
+  },
+  "18": {
+   "name": "Moonshrine Sanctum",
+   "zone": "sanctum"
+  },
+  "19": {
+   "name": "The Forgotten Pool",
+   "zone": "forgotten"
+  },
+  "20": {
+   "name": "Aku'mai's Lair",
+   "zone": "akumai"
+  },
+  "21": {
+   "name": "West Pool",
+   "zone": "caves"
+  },
+  "22": {
+   "name": "The Pool of Ask'ar",
+   "zone": "askar"
+  }
+ },
+ "sources": [
+  {
+   "label": "Method: Blackfathom Deeps (WoW: Forever)",
+   "url": "https://www.method.gg/wow-forever/dungeons/blackfathom-deeps"
+  },
+  {
+   "label": "Gamer Guides: Blackfathom Deeps guide",
+   "url": "https://www.gamer-guides.com/warcraft-forever/blackfathom-deeps-guide/"
+  },
+  {
+   "label": "AllThings.How: Blackfathom Deeps",
+   "url": "https://allthings.how/wow-forever-blackfathom-deeps/"
+  },
+  {
+   "label": "WoW.gg: Blackfathom Deeps",
+   "url": "https://wow.gg/guides/blackfathom-deeps"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    151.9,
+    -39.9,
+    107
+   ],
+   "notes": []
+  },
+  {
+   "id": "ghamoora",
+   "name": "Ghamoo-ra",
+   "kind": "boss",
+   "pos": [
+    442.4,
+    -52.6,
+    211.8
+   ],
+   "notes": [
+    "Trample hits everyone close to him: hold him in one spot so the group can stay out.",
+    "High armour, so expect a long fight."
+   ]
+  },
+  {
+   "id": "sarevess",
+   "name": "Lady Sarevess",
+   "kind": "boss",
+   "pos": [
+    299.9,
+    -57.1,
+    413.8
+   ],
+   "notes": [
+    "Two naga adds come with her: pick them up at once.",
+    "Forked Lightning hits in front of her: face her away from the group.",
+    "After Frost Nova she steps back and shoots. Dispel Slow."
+   ]
+  },
+  {
+   "id": "thaelrid",
+   "name": "Argent Guard Thaelrid",
+   "kind": "npc",
+   "pos": [
+    531.6,
+    -50,
+    319
+   ],
+   "notes": [
+    "For the quest Blackfathom Villainy."
+   ]
+  },
+  {
+   "id": "gelihast",
+   "name": "Gelihast",
+   "kind": "boss",
+   "pos": [
+    412.7,
+    -48.1,
+    40.9
+   ],
+   "notes": [
+    "Pull the murlocs around him in small packs first.",
+    "Net roots you for 10 s."
+   ]
+  },
+  {
+   "id": "lorgus",
+   "name": "Lorgus Jett",
+   "kind": "boss",
+   "pos": [
+    622.4,
+    -22.8,
+    -10.4
+   ],
+   "notes": [
+    "Patrols with cultists, so the marker is only where he starts.",
+    "Interrupt Lightning Bolt, purge Lightning Shield."
+   ]
+  },
+  {
+   "id": "serrakis",
+   "name": "Old Serra'kis",
+   "kind": "boss",
+   "pos": [
+    746.7,
+    -50.6,
+    -169.4
+   ],
+   "notes": [
+    "No special abilities. The danger is drowning: everyone takes a breath at the surface before the pull."
+   ]
+  },
+  {
+   "id": "aquanis",
+   "name": "Baron Aquanis",
+   "kind": "boss",
+   "pos": [
+    782,
+    -44,
+    -63.6
+   ],
+   "notes": [
+    "Comes when someone uses the Fathom Stone on the pool floor. The quests for him are Horde only.",
+    "Interrupt Frostbolt. Spread out for Frost Nova."
+   ]
+  },
+  {
+   "id": "kelris",
+   "name": "Twilight Lord Kelris",
+   "kind": "boss",
+   "pos": [
+    818.8,
+    -25.8,
+    -155.6
+   ],
+   "notes": [
+    "Interrupt Mind Blast.",
+    "Sleep lasts up to 10 s and can hit the healer: keep yourself topped up."
+   ]
+  },
+  {
+   "id": "akumai",
+   "name": "Aku'mai",
+   "kind": "boss",
+   "pos": [
+    848.4,
+    -33.9,
+    -453.9
+   ],
+   "notes": [
+    "Poison Cloud stays for 45 s: move him out of it.",
+    "Frenzied Rage makes him attack 75% faster near the end: save your cooldowns for it."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss, with the dives. Water breathing helps a lot.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the cave down to the flooded hall."
+    },
+    {
+     "title": "Pillar Steps",
+     "pos": [
+      359.4,
+      -53.1,
+      34.6
+     ],
+     "text": "Swim to the far side and climb the steps. From here you cross the hall on top of the broken pillars."
+    },
+    {
+     "at": "ghamoora",
+     "text": "Jump from pillar to pillar to the ledge, then take the tunnel to the big pool. He stands on the island. If you fall, swim back to the steps.",
+     "via": [
+      [
+       359.4,
+       -53.1,
+       34.6
+      ],
+      [
+       354,
+       -53.1,
+       35
+      ],
+      [
+       336.8,
+       -53.1,
+       43.6
+      ],
+      [
+       334.5,
+       -53.1,
+       48.5
+      ],
+      [
+       329.8,
+       -53.1,
+       48.5
+      ],
+      [
+       323,
+       -53.1,
+       49
+      ],
+      [
+       317,
+       -53.1,
+       61.5
+      ],
+      [
+       316.2,
+       -53.9,
+       67.3
+      ]
+     ]
+    },
+    {
+     "at": "sarevess",
+     "text": "Optional. Dive under the rock at the north-west side of the pool and come up in her cave.",
+     "via": [
+      [
+       430.5,
+       -56,
+       251.5
+      ],
+      [
+       365.5,
+       -63.5,
+       289.5
+      ],
+      [
+       361.5,
+       -63.5,
+       291.5
+      ],
+      [
+       335,
+       -56,
+       316
+      ]
+     ]
+    },
+    {
+     "at": "thaelrid",
+     "text": "Optional quest stop. Back through the same dive, then into the alcove at the south-west side of the pool.",
+     "via": [
+      [
+       335,
+       -56,
+       316
+      ],
+      [
+       361.5,
+       -63.5,
+       291.5
+      ],
+      [
+       365.5,
+       -63.5,
+       289.5
+      ],
+      [
+       378.5,
+       -57,
+       281
+      ],
+      [
+       503.5,
+       -57,
+       271
+      ],
+      [
+       504.5,
+       -58,
+       270
+      ],
+      [
+       507.5,
+       -58.5,
+       269.5
+      ],
+      [
+       511.5,
+       -59.5,
+       273.5
+      ],
+      [
+       518.5,
+       -56,
+       288.5
+      ]
+     ]
+    },
+    {
+     "at": "gelihast",
+     "text": "Back into the pool and out by its south end, round the bend and into the murloc cave. The shrine behind him gives a buff once he is dead.",
+     "via": [
+      [
+       518.5,
+       -56,
+       288.5
+      ],
+      [
+       511.5,
+       -59.5,
+       273.5
+      ],
+      [
+       507.5,
+       -58.5,
+       269.5
+      ],
+      [
+       480.5,
+       -56.5,
+       250.5
+      ]
+     ]
+    },
+    {
+     "at": "lorgus",
+     "text": "Out of the cave and left at the fork, then up the tunnel. Kill Twilight Shadowmages first, because they mind-control, and interrupt the Acolytes' heals."
+    },
+    {
+     "at": "serrakis",
+     "text": "Optional. Down into the Moonshrine Ruins, into the water, and swim to the pool behind the south-east wall.",
+     "via": [
+      [
+       748,
+       -32,
+       -108
+      ],
+      [
+       789.2,
+       -33.1,
+       -102.9
+      ],
+      [
+       791.2,
+       -33.1,
+       -104.9
+      ],
+      [
+       795.2,
+       -33.1,
+       -115.9
+      ],
+      [
+       796.2,
+       -33.1,
+       -133.9
+      ],
+      [
+       793.2,
+       -33.1,
+       -137.9
+      ],
+      [
+       783.2,
+       -34.1,
+       -148.9
+      ],
+      [
+       774.2,
+       -41.1,
+       -155.9
+      ],
+      [
+       746.7,
+       -50.6,
+       -169.4
+      ]
+     ]
+    },
+    {
+     "at": "aquanis",
+     "text": "Optional. Back to the ruins and down to the stone on the pool floor.",
+     "via": [
+      [
+       746.7,
+       -50.6,
+       -169.4
+      ],
+      [
+       774.2,
+       -41.1,
+       -155.9
+      ],
+      [
+       783.2,
+       -34.1,
+       -148.9
+      ],
+      [
+       793.2,
+       -33.1,
+       -137.9
+      ],
+      [
+       796.2,
+       -33.1,
+       -133.9
+      ],
+      [
+       795.2,
+       -33.1,
+       -115.9
+      ],
+      [
+       791.2,
+       -33.1,
+       -104.9
+      ],
+      [
+       789.2,
+       -33.1,
+       -102.9
+      ],
+      [
+       766.5,
+       -37.5,
+       -73.5
+      ],
+      [
+       782,
+       -44,
+       -63.6
+      ]
+     ]
+    },
+    {
+     "at": "kelris",
+     "text": "Swim back to where you got in, then down through the sunken path in the ruins, up the other side and left into the sanctum. Clear the room before you pull him, and use the wall by the entrance to break line of sight.",
+     "via": [
+      [
+       782,
+       -44,
+       -63.6
+      ],
+      [
+       766.5,
+       -37.5,
+       -73.5
+      ],
+      [
+       760.5,
+       -32,
+       -79.5
+      ]
+     ]
+    },
+    {
+     "title": "The Four Fires",
+     "pos": [
+      814,
+      -24.9,
+      -165
+     ],
+     "text": "Light one fire at a time, kill its wave and recover. The waves are servants, turtles that hit hard, a swarm of ten softshells, and crustaceans. All four done opens the door."
+    },
+    {
+     "at": "akumai",
+     "text": "Through the door behind the fires and down the long cave to its end."
+    }
+   ]
+  },
+  {
+   "id": "dry",
+   "name": "Skip the dives",
+   "note": "The bosses you can reach without diving. Leaves out Sarevess, Serra'kis and Aquanis.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the cave down to the flooded hall."
+    },
+    {
+     "title": "Pillar Steps",
+     "pos": [
+      359.4,
+      -53.1,
+      34.6
+     ],
+     "text": "Swim to the far side and climb the steps. From here you cross the hall on top of the broken pillars."
+    },
+    {
+     "at": "ghamoora",
+     "text": "Jump from pillar to pillar to the ledge, then take the tunnel to the big pool. He stands on the island. If you fall, swim back to the steps.",
+     "via": [
+      [
+       359.4,
+       -53.1,
+       34.6
+      ],
+      [
+       354,
+       -53.1,
+       35
+      ],
+      [
+       336.8,
+       -53.1,
+       43.6
+      ],
+      [
+       334.5,
+       -53.1,
+       48.5
+      ],
+      [
+       329.8,
+       -53.1,
+       48.5
+      ],
+      [
+       323,
+       -53.1,
+       49
+      ],
+      [
+       317,
+       -53.1,
+       61.5
+      ],
+      [
+       316.2,
+       -53.9,
+       67.3
+      ]
+     ]
+    },
+    {
+     "at": "gelihast",
+     "text": "Leave the pool by its south end, round the bend and into the murloc cave. The shrine behind him gives a buff once he is dead."
+    },
+    {
+     "at": "lorgus",
+     "text": "Out of the cave and left at the fork, then up the tunnel. Kill Twilight Shadowmages first, because they mind-control, and interrupt the Acolytes' heals."
+    },
+    {
+     "at": "kelris",
+     "text": "On through the tunnel, down through the sunken path in the ruins, up the other side and left into the sanctum. Clear the room before you pull him, and use the wall by the entrance to break line of sight."
+    },
+    {
+     "title": "The Four Fires",
+     "pos": [
+      814,
+      -24.9,
+      -165
+     ],
+     "text": "Light one fire at a time, kill its wave and recover. The waves are servants, turtles that hit hard, a swarm of ten softshells, and crustaceans. All four done opens the door."
+    },
+    {
+     "at": "akumai",
+     "text": "Through the door behind the fires and down the long cave to its end."
+    }
+   ]
+  }
+ ]
+}

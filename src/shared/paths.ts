@@ -35,15 +35,29 @@ export class Floor {
   at(x: number, y: number, z: number, toward?: number): { y: number; room: number; depth: number } | undefined {
     let best: { y: number; room: number; depth: number } | undefined, least = Infinity;
     for (const id of this.cells.get(`${Math.floor(x / this.size)},${Math.floor(z / this.size)}`) ?? []) {
-      const p = this.tris[id], d = (p[5] - p[8]) * (p[0] - p[6]) + (p[6] - p[3]) * (p[2] - p[8]);
-      if (Math.abs(d) < 1e-9) continue;
-      const u = ((p[5] - p[8]) * (x - p[6]) + (p[6] - p[3]) * (z - p[8])) / d, v = ((p[8] - p[2]) * (x - p[6]) + (p[0] - p[6]) * (z - p[8])) / d;
-      if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) continue;
-      const h = u * p[1] + v * p[4] + (1 - u - v) * p[7], s = this.surface(x, h, z) ?? h;
+      const p = this.tris[id], h = this.height(p, x, z);
+      if (h === undefined) continue;
+      const s = this.surface(x, h, z) ?? h;
       const off = Math.abs(s - y), score = toward === undefined ? off : off < 3 ? Math.abs(s - toward) : 1e6 + off;
       if (score < least) { least = score; best = { y: s, room: p[9], depth: s - h }; }
     }
     return best;
+  }
+  /** The highest floor at or just under y. */
+  under(x: number, y: number, z: number): { y: number; room: number } | undefined {
+    let best: { y: number; room: number } | undefined;
+    for (const id of this.cells.get(`${Math.floor(x / this.size)},${Math.floor(z / this.size)}`) ?? []) {
+      const h = this.height(this.tris[id], x, z);
+      if (h !== undefined && h <= y + 0.5 && (!best || h > best.y)) best = { y: h, room: this.tris[id][9] };
+    }
+    return best;
+  }
+  private height(p: Float64Array, x: number, z: number): number | undefined {
+    const d = (p[5] - p[8]) * (p[0] - p[6]) + (p[6] - p[3]) * (p[2] - p[8]);
+    if (Math.abs(d) < 1e-9) return;
+    const u = ((p[5] - p[8]) * (x - p[6]) + (p[6] - p[3]) * (z - p[8])) / d, v = ((p[8] - p[2]) * (x - p[6]) + (p[0] - p[6]) * (z - p[8])) / d;
+    if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) return;
+    return u * p[1] + v * p[4] + (1 - u - v) * p[7];
   }
   /** Water surface over a floor at y, if any. */
   surface(x: number, y: number, z: number): number | undefined {
@@ -116,7 +130,28 @@ export function traceLine(q: NavMeshQuery, floor: Floor, a: Vec3, b: Vec3, step 
 }
 
 /** A route as written in dungeons/<id>.json and exported by the route editor. */
-export interface RouteConfig { id: string; name: string; note: string; stops: { at?: string; pos?: Vec3; title?: string; text: string; drop?: Vec3 }[] }
+export interface RouteConfig { id: string; name: string; note: string; stops: { at?: string; pos?: Vec3; title?: string; text: string; drop?: Vec3; via?: Vec3[] }[] }
+
+/** The leg from a to b through `via`: walk to its first point, go straight from point to point (swimming or hopping), walk on from its last. */
+export function traceVia(q: NavMeshQuery, floor: Floor, a: Vec3, via: Vec3[], b: Vec3, step = 1.5): Line | { error: string } {
+  const out: Line = { points: [], rooms: [], length: 0, swim: 0, hole: 0 };
+  const add = (l: Line) => { out.points.push(...l.points); out.rooms.push(...l.rooms); out.length += l.length; out.swim += l.swim; out.hole = Math.max(out.hole, l.hole); };
+  const walk = (from: Vec3, to: Vec3) => { if (dist(from, to) < 0.5) return; const l = traceLine(q, floor, from, to, step); if ('error' in l) return l; add(l); };
+  const before = walk(a, via[0]); if (before) return before;
+  for (let i = 1; i < via.length; i++) {
+    const p = via[i - 1], n = via[i], c = Math.max(1, Math.ceil(dist(p, n) / step));
+    for (let k = i === 1 ? 0 : 1; k <= c; k++) {
+      const pt = [0, 1, 2].map((m) => p[m] + ((n[m] - p[m]) * k) / c) as Vec3;
+      out.points.push(pt); out.rooms.push(floor.under(...pt)?.room ?? out.rooms[out.rooms.length - 1] ?? -1);
+      if (k && underWater(floor, pt)) out.swim += dist(p, n) / c;
+    }
+    out.length += dist(p, n);
+  }
+  return walk(via[via.length - 1], b) ?? out;
+}
+
+/** Tells whether a point is under water: over a floor and no higher than the surface above that floor. */
+export const underWater = (floor: Floor, p: Vec3) => { const f = floor.under(...p), s = f && floor.surface(p[0], f.y, p[2]); return s !== undefined && p[1] < s + 0.5; };
 
 const r2 = (p: Vec3) => p.map((v) => Math.round(v * 100) / 100) as Vec3;
 
@@ -128,9 +163,9 @@ export function buildRoute(rc: RouteConfig, markers: Marker[], q: NavMeshQuery, 
     if (!pos) throw new Error(`route ${rc.id}: stop has neither a position nor a known marker (${s.at})`);
     const title = s.title ?? m?.name ?? 'Waypoint', start = points.length;
     const under = floor.at(...pos);
-    if (!under || Math.abs(under.y - pos[1]) > 2) problems.push(`"${title}" is not on a floor`);
+    if ((!under || Math.abs(under.y - pos[1]) > 2) && !underWater(floor, pos)) problems.push(`"${title}" is not on a floor`);
     let length = 0, swim = 0, rooms: number[] = [];
-    const line = from && traceLine(q, floor, from, pos);
+    const line = from && (s.via?.length ? traceVia(q, floor, from, s.via, pos) : traceLine(q, floor, from, pos));
     if (!line) points.push(r2(pos));
     else if ('error' in line) { problems.push(`leg to "${title}": ${line.error}`); points.push(r2(from!), r2(pos)); }
     else {
@@ -139,7 +174,7 @@ export function buildRoute(rc: RouteConfig, markers: Marker[], q: NavMeshQuery, 
       if (line.hole > 3) problems.push(`leg to "${title}": ${line.hole} yd with no floor under the line`);
     }
     if (s.drop) { const land = floor.at(...s.drop); if (!land || Math.abs(land.y - s.drop[1]) > 1) problems.push(`the drop at "${title}" does not land on a floor or water`); }
-    stops.push({ title, text: s.text, marker: s.at, pos: r2(pos), room: under?.room ?? -1, leg: [start, points.length - 1], length: Math.round(length), swim: Math.round(swim), rooms, drop: s.drop });
+    stops.push({ title, text: s.text, marker: s.at, pos: r2(pos), room: under?.room ?? -1, leg: [start, points.length - 1], length: Math.round(length), swim: Math.round(swim), rooms, drop: s.drop, via: s.via });
     from = s.drop ?? pos;
   }
   return { route: { id: rc.id, name: rc.name, note: rc.note, points, stops }, problems };

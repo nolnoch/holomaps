@@ -2,7 +2,7 @@
 
 Second-monitor dungeon maps for World of Warcraft: Forever tanks. Each dungeon is a translucent 3D hologram seen from outside, with coloured areas, boss markers and a glowing route line that you step through stop by stop.
 
-So far: **Wailing Caverns**, **Shadowfang Keep**, **Excavation Site: Wetlands** and **Blackrock Depths**. More dungeons are on the way.
+So far: **Wailing Caverns**, **Shadowfang Keep**, **Blackfathom Deeps**, **Excavation Site: Wetlands** and **Blackrock Depths**. More dungeons are on the way.
 
 `/` is a landing page that explains the site and lists the dungeons, lowest level first. It is plain HTML: `vite.config.ts` writes the list into `index.html` from `dungeons/*.json` at build time, and the 3D code loads only for a map.
 
@@ -18,7 +18,7 @@ npm run build    # type check, then static site in dist/
 
 The menu at the top left of a map switches dungeon. `?d=<dungeon-id>` links to a map and `#<route>/<stop>` after it links to a stop.
 
-**Edit route** in the viewer lets you draw your own route: shift-click the floor to add a stop. The line follows walkable ground, and Export downloads it as JSON to add to the dungeon's config.
+**Edit route** in the viewer lets you draw your own route: shift-click the floor to add a stop. The line follows walkable ground, and crosses a gap only where a built-in route hops or dives. Export downloads it as JSON to add to the dungeon's config.
 
 ## Add or change a dungeon
 
@@ -32,7 +32,7 @@ This reads `dungeons/<id>.json` (room names, colours, markers, routes), download
 - `navmesh.bin`: the walkable surface that routes are traced on
 - `dungeon.json`: rooms, markers and finished routes
 
-It exits with an error and a list of problems if a route leg doesn't connect, a jump is blocked by rock, or a marker is not on a floor.
+It exits with an error and a list of problems if a route leg doesn't connect, a jump or swim is blocked by rock, or a marker is not on a floor.
 
 Then render its picture for the landing page:
 
@@ -50,11 +50,13 @@ The config names one of two sources:
 
 `navRadius` is the clearance in yards that routes keep from walls. If narrow doors cut a dungeon into pieces, lower it and set `navCell`, the grid size of the walkable map (0.4 yards by default), as Shadowfang Keep does.
 
+A stop's leg follows walkable ground and the water's surface. Where players dive or hop from ledge to ledge instead, give the stop `"via": [[x, y, z], ...]`: the line walks to the first point, goes straight from point to point, and walks on from the last. `"drop": [x, y, z]` is where players land after jumping down from a stop.
+
 Mark a marker with `"approx": true` when no game data gives its position. The page then says "estimated spot".
 
 ## Accuracy
 
-Room shapes come from the game files of the build named in each `dungeons/<id>.json`. Boss positions in Wailing Caverns, Shadowfang Keep and Blackrock Depths, and the doors of the last two, come from [AzerothCore](https://www.azerothcore.org) spawn data for game version 3.3.5, so they may differ in Forever. In Shadowfang Keep the bosses' old positions stand within 0.13 yards of the floors in Forever's files. Its "Courtyard ramp" route is open in those files, but no guide for Forever confirms it. In Blackrock Depths the old spawns also stand on Forever's floors, half of them within 0.08 yards; no guide we found gives turn-by-turn directions checked in Forever, so its legs follow the walkable ground in the game files between the stops the guides name. Lord Roccor and Fineous Darkvire patrol, so their markers are where they start. Excavation Site: Wetlands is new in Forever and has no such data: its entrance and boss positions are estimates from the guides and the terrain. Boss order and notes come from the guides listed under `sources` in the same file.
+Room shapes come from the game files of the build named in each `dungeons/<id>.json`. Boss positions in Wailing Caverns, Shadowfang Keep, Blackfathom Deeps and Blackrock Depths, and the doors of the last three, come from [AzerothCore](https://www.azerothcore.org) spawn data for game version 3.3.5, so they may differ in Forever. In Shadowfang Keep the bosses' old positions stand within 0.13 yards of the floors in Forever's files. Its "Courtyard ramp" route is open in those files, but no guide for Forever confirms it. In Blackrock Depths the old spawns also stand on Forever's floors, half of them within 0.08 yards; no guide we found gives turn-by-turn directions checked in Forever, so its legs follow the walkable ground in the game files between the stops the guides name. Lord Roccor and Fineous Darkvire patrol, so their markers are where they start. In Blackfathom Deeps the old spawns stand within 0.08 yards of Forever's floors (median); the guides name the stops but give no turn-by-turn directions, so the walking legs, the pillar hops and the dives are worked out from the game files. Lorgus Jett patrols there too. Excavation Site: Wetlands is new in Forever and has no such data: its entrance and boss positions are estimates from the guides and the terrain. Boss order and notes come from the guides listed under `sources` in the same file.
 
 ## Notice
 

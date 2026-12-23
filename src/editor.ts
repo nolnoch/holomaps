@@ -3,7 +3,7 @@ import { importNavMesh, init, NavMeshQuery } from 'recast-navigation';
 import type { Mesh } from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import type { Dungeon, Route, Vec3 } from './shared/format.ts';
-import { buildRoute, dist, Floor, nearest, type RouteConfig } from './shared/paths.ts';
+import { buildRoute, dist, Floor, nearest, traceLine, traceVia, type RouteConfig } from './shared/paths.ts';
 
 export interface Editor { route?: Route; open(): void; add(p: Vec3): void; walkable(p: Vec3): boolean }
 interface Host { d: Dungeon; base: string; gltf: GLTF; panel: HTMLElement; status(t: string): void; show(r: Route): void; current(): Route }
@@ -20,6 +20,19 @@ export async function createEditor({ d, base, gltf, panel, status, show, current
   const key = `route:${d.id}`, blank = (): RouteConfig => ({ id: 'custom', name: 'My route', note: 'Drawn in the route editor.', stops: [{ at: d.markers.find((m) => m.kind === 'entrance')!.id, text: '' }] });
   let draft: RouteConfig = blank(), landing = false; // landing: the next click is where a jump lands
   try { draft = JSON.parse(localStorage.getItem(key) ?? 'null') ?? draft; } catch { /* unreadable draft: start again */ }
+  const place = (s: RouteConfig['stops'][number]) => s.pos ?? d.markers.find((m) => m.id === s.at)?.pos;
+  /** If nobody can walk to stop i, take the shortest way over a hop or dive that a built-in route uses, in either direction. */
+  function link(i: number) {
+    const s = draft.stops[i], before = draft.stops[i - 1], from = before && (before.drop ?? place(before)), to = s && place(s);
+    if (!s) return;
+    delete s.via;
+    if (!from || !to || !('error' in traceLine(query, floor, from, to))) return;
+    let least = Infinity;
+    for (const v of d.routes.flatMap((r) => r.stops.flatMap((k) => k.via ? [k.via, [...k.via].reverse()] : []))) {
+      const l = traceVia(query, floor, from, v, to);
+      if (!('error' in l) && l.length < least) { least = l.length; s.via = v; }
+    }
+  }
   const self: Editor = {
     open: () => refresh(),
     walkable: (p) => !!nearest(query, p, 1.5),
@@ -29,6 +42,7 @@ export async function createEditor({ d, base, gltf, panel, status, show, current
       else {
         const m = d.markers.find((k) => dist(k.pos, at) < 8);
         draft.stops.push(m ? { at: m.id, text: '' } : { title: `Waypoint ${draft.stops.length}`, pos: at.map((v) => Math.round(v * 100) / 100) as Vec3, text: '' });
+        link(draft.stops.length - 1);
       }
       refresh();
     },
@@ -45,7 +59,7 @@ export async function createEditor({ d, base, gltf, panel, status, show, current
     draft.stops.forEach((s, i) => {
       const name = el('input', { value: route.stops[i].title, ariaLabel: `Name of stop ${i}`, onchange: () => { s.title = name.value; refresh(); } });
       const jump = el('button', { textContent: s.drop ? 'Walk' : 'Jump', title: s.drop ? 'Remove the jump here' : 'Jump down from this stop', disabled: !s.drop && i !== draft.stops.length - 1, onclick: () => { if (s.drop) delete s.drop; else landing = !landing; refresh(); } });
-      const del = el('button', { textContent: '×', title: 'Remove this stop', disabled: i === 0, onclick: () => { draft.stops.splice(i, 1); landing = false; refresh(); } });
+      const del = el('button', { textContent: '×', title: 'Remove this stop', disabled: i === 0, onclick: () => { draft.stops.splice(i, 1); link(i); landing = false; refresh(); } });
       const row = el('li', {}, el('span', { textContent: i ? String(i) : '' }), name, jump, del);
       const text = el('input', { value: s.text, placeholder: 'Note for the tank', ariaLabel: `Note for stop ${i}`, onchange: () => { s.text = text.value; refresh(); } });
       text.style.gridColumn = '2 / -1'; row.append(text);
@@ -57,7 +71,7 @@ export async function createEditor({ d, base, gltf, panel, status, show, current
       el('p', { textContent: 'Shift-click the floor to add a stop. The line follows walkable ground. Click near a boss to use it as the stop.' }), list,
       el('div', { className: 'row' },
         button('Undo', 'Remove the last jump or stop', () => { const l = draft.stops[draft.stops.length - 1]; if (landing) landing = false; else if (l.drop) delete l.drop; else if (draft.stops.length > 1) draft.stops.pop(); refresh(); }),
-        button(`Copy “${current().name}”`, 'Start from this route', () => { const r = current(); draft = { ...blank(), stops: r.stops.map((s) => ({ ...(s.marker ? { at: s.marker } : { pos: s.pos }), title: s.title, text: s.text, ...(s.drop ? { drop: s.drop } : {}) })) }; landing = false; refresh(); }),
+        button(`Copy “${current().name}”`, 'Start from this route', () => { const r = current(); draft = { ...blank(), stops: r.stops.map((s) => ({ ...(s.marker ? { at: s.marker } : { pos: s.pos }), title: s.title, text: s.text, ...(s.drop ? { drop: s.drop } : {}), ...(s.via ? { via: s.via } : {}) })) }; landing = false; refresh(); }),
         button('Clear', 'Start again from the entrance', () => { draft = blank(); landing = false; refresh(); }),
         button('Export', 'Download the route as JSON', () => { const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(draft, null, 1)], { type: 'application/json' })), download: `${d.id}-route.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); })),
       el('p', { textContent: `To keep an exported route, add it to "routes" in dungeons/${d.id}.json and rebuild.` }));

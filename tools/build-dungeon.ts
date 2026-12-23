@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Document, NodeIO } from '@gltf-transform/core';
 import { prune, weld } from '@gltf-transform/functions';
 import type { Dungeon, Marker, Room, Vec3, Zone } from '../src/shared/format.ts';
-import { buildRoute, dist, Floor, LIQUID_CELL, type RouteConfig, type WaterTile } from '../src/shared/paths.ts';
+import { buildRoute, dist, Floor, LIQUID_CELL, underWater, type RouteConfig, type WaterTile } from '../src/shared/paths.ts';
 import { loadAdt, loadPlacedWmo, type TerrainRoom } from './lib/adt.ts';
 import { buildNav, collidable, nearWalkable } from './lib/navmesh.ts';
 import { loadWmo } from './lib/wmo.ts';
@@ -93,7 +93,7 @@ drawQuads('water', water.flatMap((t) => Array.from({ length: 9 }, (_, i) => ({ x
 // Lava is only a colour: nobody walks or swims there. It flows downhill, so every corner has its own height.
 drawQuads('lava', lava.filter((t) => kept(t.x + LIQUID_CELL / 2, t.y, t.z + LIQUID_CELL / 2)).map((t) => square(t.x, t.z, LIQUID_CELL, t.corners)));
 
-for (const m of cfg.markers) { const f = floor.at(...m.pos); if (!f || Math.abs(f.y - m.pos[1]) > 2) problems.push(`${m.name} is not on a floor (${f ? `nearest is ${(m.pos[1] - f.y).toFixed(1)} yd away` : 'none here'})`); }
+for (const m of cfg.markers) { const f = floor.at(...m.pos); if (!f || Math.abs(f.y - m.pos[1]) > 2 && !underWater(floor, m.pos)) problems.push(`${m.name} is not on a floor (${f ? `nearest is ${(m.pos[1] - f.y).toFixed(1)} yd away` : 'none here'})`); }
 
 /** First collidable triangle crossed by a-b, as a fraction of the way. Drops must have clear air. */
 function blocked(a: Vec3, b: Vec3): number | undefined {
@@ -118,6 +118,17 @@ const routes = cfg.routes.map((rc) => {
   console.log(`route ${rc.id}`);
   for (const s of route.stops) {
     console.log(`  ${s.title}: ${s.length} yd, ${s.swim} swimming, rooms ${s.rooms.join(' > ')}`);
+    // A leg through `via` leaves the walkable map: no rock in the way, and out of the water only short hops.
+    let hop = 0;
+    for (let i = 1; i < (s.via?.length ?? 0); i++) {
+      const [a, b] = [s.via![i - 1], s.via![i]].map((p): Vec3 => underWater(floor, p) ? p : [p[0], p[1] + 1, p[2]]), hit = blocked(a, b), n = Math.max(1, Math.ceil(dist(a, b) * 4));
+      if (hit !== undefined) problems.push(`route ${rc.id}: the way to "${s.title}" hits rock ${(hit * dist(a, b)).toFixed(1)} yd after ${s.via![i - 1]}`);
+      for (let k = 0; k <= n; k++) {
+        const p = [0, 1, 2].map((m) => s.via![i - 1][m] + ((s.via![i][m] - s.via![i - 1][m]) * k) / n) as Vec3, f = floor.at(...p);
+        hop = underWater(floor, p) || (f && Math.abs(f.y - p[1]) < 1.5) ? 0 : hop + dist(s.via![i - 1], s.via![i]) / n;
+        if (hop > 6) { problems.push(`route ${rc.id}: the way to "${s.title}" has more than 6 yd of air after ${s.via![i - 1]}`); break; }
+      }
+    }
     if (!s.drop) continue;
     const edge: Vec3 = [s.drop[0], s.pos[1] + 1.5, s.drop[2]], over = blocked([s.pos[0], edge[1], s.pos[2]], edge), down = blocked(edge, [s.drop[0], s.drop[1] + 0.5, s.drop[2]]);
     if (over !== undefined) problems.push(`route ${rc.id}: the drop at "${s.title}" hits a wall before the edge`);

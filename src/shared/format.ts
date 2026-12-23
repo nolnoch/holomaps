@@ -11,6 +11,8 @@ export interface Stop {
   length: number; swim: number; rooms: number[];
   /** Where the player lands after jumping from this stop. The next leg starts there. */
   drop?: Vec3;
+  /** Points of the leg to this stop that lie off the walkable map: a swim under water or hops between ledges. */
+  via?: Vec3[];
 }
 export interface Route { id: string; name: string; note: string; points: Vec3[]; stops: Stop[] }
 export interface Dungeon {
