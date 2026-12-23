@@ -1,0 +1,517 @@
+{
+ "name": "The Barrow Deeps",
+ "subtitle": "Mount Hyjal · 10 players, level 60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7556031,
+ "placedOn": 7642759,
+ "navRadius": 0.6,
+ "navCell": 0.4,
+ "margin": 30,
+ "skip": [
+  27,
+  28
+ ],
+ "zones": [
+  {
+   "id": "snow",
+   "name": "Shimmering Cavern",
+   "color": "#7dd3fc"
+  },
+  {
+   "id": "den",
+   "name": "Blackmaw Den",
+   "color": "#fb923c"
+  },
+  {
+   "id": "crystal",
+   "name": "Lucent Grotto",
+   "color": "#c084fc"
+  },
+  {
+   "id": "fungi",
+   "name": "Fungi Forest",
+   "color": "#a3e635"
+  },
+  {
+   "id": "hollow",
+   "name": "Silken Hollow",
+   "color": "#f87171"
+  },
+  {
+   "id": "elf",
+   "name": "The Barrow Deeps",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "prison",
+   "name": "Vor'danaar Prison",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "raven",
+   "name": "The Shadow Expanse",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "vault",
+   "name": "Vault of Chains",
+   "color": "#22c55e"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Vault of Chains",
+   "zone": "vault"
+  },
+  "1": {
+   "name": "Prison Stairs",
+   "zone": "prison"
+  },
+  "2": {
+   "name": "Fungi Forest",
+   "zone": "fungi"
+  },
+  "3": {
+   "name": "Fungi Forest",
+   "zone": "fungi"
+  },
+  "4": {
+   "name": "The Barrow Deeps",
+   "zone": "elf"
+  },
+  "5": {
+   "name": "Fungi Forest",
+   "zone": "fungi"
+  },
+  "6": {
+   "name": "Silken Hollow",
+   "zone": "hollow"
+  },
+  "7": {
+   "name": "Seat of the Raven",
+   "zone": "raven"
+  },
+  "8": {
+   "name": "Vor'danaar Prison",
+   "zone": "prison"
+  },
+  "9": {
+   "name": "The Shadow Expanse",
+   "zone": "raven"
+  },
+  "10": {
+   "name": "The Barrow Deeps",
+   "zone": "elf"
+  },
+  "11": {
+   "name": "Vor'danaar Prison",
+   "zone": "prison"
+  },
+  "12": {
+   "name": "Vor'danaar Prison",
+   "zone": "prison"
+  },
+  "13": {
+   "name": "Lucent Grotto",
+   "zone": "crystal"
+  },
+  "14": {
+   "name": "Lucent Grotto",
+   "zone": "crystal"
+  },
+  "15": {
+   "name": "Lucent Grotto",
+   "zone": "crystal"
+  },
+  "16": {
+   "name": "Shimmering Cavern",
+   "zone": "snow"
+  },
+  "17": {
+   "name": "Shimmering Cavern",
+   "zone": "snow"
+  },
+  "18": {
+   "name": "Shimmering Cavern",
+   "zone": "snow"
+  },
+  "19": {
+   "name": "Blackmaw Den",
+   "zone": "den"
+  },
+  "20": {
+   "name": "Blackmaw Den",
+   "zone": "den"
+  },
+  "21": {
+   "name": "Blackmaw Den",
+   "zone": "den"
+  },
+  "22": {
+   "name": "Blackmaw Den",
+   "zone": "den"
+  },
+  "23": {
+   "name": "Lair of the Seer",
+   "zone": "den"
+  },
+  "24": {
+   "name": "Blackmaw Den",
+   "zone": "den"
+  },
+  "25": {
+   "name": "Shimmering Cavern",
+   "zone": "snow"
+  },
+  "26": {
+   "name": "Fungi Forest",
+   "zone": "fungi"
+  },
+  "29": {
+   "name": "Blackmaw Den",
+   "zone": "den"
+  },
+  "30": {
+   "name": "Blackmaw Den",
+   "zone": "den"
+  },
+  "31": {
+   "name": "Vor'danaar Prison",
+   "zone": "prison"
+  },
+  "32": {
+   "name": "Prison of Desire",
+   "zone": "prison"
+  },
+  "33": {
+   "name": "Enfeeblement Chamber",
+   "zone": "prison"
+  },
+  "34": {
+   "name": "Vor'danaar Prison",
+   "zone": "prison"
+  },
+  "35": {
+   "name": "Vor'danaar Prison",
+   "zone": "prison"
+  },
+  "36": {
+   "name": "Vor'danaar Prison",
+   "zone": "prison"
+  },
+  "37": {
+   "name": "Vor'danaar Prison",
+   "zone": "prison"
+  },
+  "38": {
+   "name": "Vor'danaar Prison",
+   "zone": "prison"
+  },
+  "39": {
+   "name": "Broken Gate",
+   "zone": "vault"
+  },
+  "40": {
+   "name": "Blackmaw Den",
+   "zone": "den"
+  }
+ },
+ "sources": [
+  {
+   "label": "Umbral Market: Barrow Deeps",
+   "url": "https://umbralmarket.com/forever/guides/barrow-deeps"
+  },
+  {
+   "label": "Timesaver: Barrow Deeps",
+   "url": "https://timesaver.gg/guides/wow-forever/barrow-deeps"
+  },
+  {
+   "label": "BuyBoost: Barrow Deeps raid guide",
+   "url": "https://buyboost.com/news/wow-forever/wow-forever-barrow-deeps-raid-guide"
+  },
+  {
+   "label": "FrostyBoost: Barrow Deeps raid guide",
+   "url": "https://frostyboost.com/blog/guides/wow-forever-barrow-deeps-raid-guide"
+  },
+  {
+   "label": "GamerFuzion: Umbrinoth",
+   "url": "https://www.gamerfuzion.com/world-of-warcraft-forever-how-to-unlock-umbrinoth-hidden-boss-barrow-deeps-brooch-of-the-wardens/"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Winterspring entrance",
+   "kind": "entrance",
+   "pos": [
+    -603,
+    642.7,
+    577
+   ],
+   "notes": [],
+   "approx": true
+  },
+  {
+   "id": "hyjal",
+   "name": "Mount Hyjal entrance",
+   "kind": "entrance",
+   "pos": [
+    -1192,
+    692.5,
+    765
+   ],
+   "notes": [],
+   "approx": true
+  },
+  {
+   "id": "blackmaw",
+   "name": "Blackmaw Hold entrance",
+   "kind": "entrance",
+   "pos": [
+    -258,
+    629.1,
+    223
+   ],
+   "notes": [],
+   "approx": true
+  },
+  {
+   "id": "chillhowl",
+   "name": "Chillhowl",
+   "kind": "boss",
+   "pos": [
+    -745,
+    606.5,
+    385
+   ],
+   "notes": [
+    "Hold him near a wall. After each slam, walk him 25 to 30 yards along it to clean floor, always the same way.",
+    "About 40 seconds in he pulls everyone to him, then slams: run at once and be 20 yards away.",
+    "Bitter Cold stacks on you. With a second tank, swap at the first slam."
+   ],
+   "approx": true
+  },
+  {
+   "id": "tangleclaw",
+   "name": "Elder Tangleclaw",
+   "kind": "boss",
+   "pos": [
+    -405,
+    639.5,
+    -22
+   ],
+   "notes": [
+    "Hold him where he stands. When the earth totem drops, pick up the Rumblers and keep them until the totem is dead.",
+    "At 30% all four totems come at once: save your biggest cooldown for this.",
+    "Chain Lightning cannot be interrupted."
+   ],
+   "approx": true
+  },
+  {
+   "id": "amethrax",
+   "name": "Amethrax",
+   "kind": "boss",
+   "pos": [
+    -770,
+    640,
+    5
+   ],
+   "notes": [
+    "Put your back to the outer wall, with him between you and the raid. Only you stand in front of him.",
+    "Crystal Breaker wipes your threat: the other tank taunts right after each one.",
+    "After Attunement and Expulsion, walk him 30 yards along the wall, away from the crystals."
+   ],
+   "approx": true
+  },
+  {
+   "id": "khalith",
+   "name": "Khalith and Arrax",
+   "kind": "boss",
+   "pos": [
+    -1225,
+    530,
+    285
+   ],
+   "notes": [
+    "Tank Broodweaver Arrax where she stands. Nobody tanks Khalith: she picks a new target every 21 seconds.",
+    "Use a block or a small cooldown for Dreadful Pierce, about every 15 seconds.",
+    "Bring both down together: the last one alive gets much stronger."
+   ],
+   "approx": true
+  },
+  {
+   "id": "well",
+   "name": "Well of Sorrow",
+   "kind": "boss",
+   "pos": [
+    -1010,
+    660.5,
+    585
+   ],
+   "notes": [
+    "It never moves. Stand at the edge of the pool and never leave melee range empty.",
+    "Three Corrupted Tears come at 0:30, 1:10 and 1:50: pick up all of them.",
+    "Step into a green puddle to clear your stacks."
+   ],
+   "approx": true
+  },
+  {
+   "id": "dellynar",
+   "name": "Del'lynar Songwood",
+   "kind": "boss",
+   "pos": [
+    -985,
+    524.5,
+    -103
+   ],
+   "notes": [
+    "Hold him near the middle. Swap after every Arcane Orb: taunt while it flies.",
+    "If the orb is yours, walk 15 yards away through the group, so that others share the hit.",
+    "He sends a wave from one wall: go to the wall opposite."
+   ],
+   "approx": true
+  },
+  {
+   "id": "sayaad",
+   "name": "Ravus and Darlissa",
+   "kind": "boss",
+   "pos": [
+    -577,
+    524.5,
+    -117
+   ],
+   "notes": [
+    "One tank each, no swap. Hold them at opposite walls, far more than 30 yards apart: close together they both enrage.",
+    "Ravish hits you every 13 seconds with no cast bar.",
+    "Late in the fight the charm can take a tank: the others stand farther out than you."
+   ],
+   "approx": true
+  },
+  {
+   "id": "sonya",
+   "name": "Sonya Darkhallow",
+   "kind": "boss",
+   "pos": [
+    -1048,
+    542.5,
+    -447
+   ],
+   "notes": [
+    "Hold her near the outer edge with your back to it, and no pools behind you.",
+    "Taunt the moment she kicks the other tank: the next hit removes nearly all armor.",
+    "When her Avatar comes, the second tank takes it. Keep the two within 5 yards of each other."
+   ],
+   "approx": true
+  },
+  {
+   "id": "umbrinoth",
+   "name": "Umbrinoth",
+   "kind": "boss",
+   "pos": [
+    -1335,
+    542.5,
+    -447
+   ],
+   "notes": [
+    "Turn him toward the raid for every Infernal Slash, so that they share the hit.",
+    "Be at the north side before 80% and at the west side before 40%.",
+    "Save your cooldowns for the last 20%, when all the demons come back."
+   ],
+   "approx": true
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "From the Winterspring entrance, all nine fights. The first five can be done in any order. No source gives boss positions: the rooms are matched from guides, the exact spots are estimates.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "This is the Winterspring way in, at the south-west end of the raid. The other two ways in, from Mount Hyjal and Blackmaw Hold, are marked on the map. All three join up inside."
+    },
+    {
+     "at": "chillhowl",
+     "text": "Follow the snow tunnel east, then bear left into the Shimmering Cavern. Chillhowl's place is the big frozen pool."
+    },
+    {
+     "title": "Blackmaw Den",
+     "pos": [
+      -505,
+      624,
+      245
+     ],
+     "text": "Leave the pool on its south side and take the tunnel there. It turns right, loops back to the left and climbs into the Blackmaw Den, the furbolg village."
+    },
+    {
+     "at": "tangleclaw",
+     "text": "Go east past the big hut and over the bridge. The path bends right and climbs past more huts, then turns left into a round room: the Lair of the Seer."
+    },
+    {
+     "title": "Lucent Grotto",
+     "pos": [
+      -560,
+      619,
+      122
+     ],
+     "text": "Go back out and along the path to the north. Do not cross the bridge again: take the slope that curls down to the left beside it. A gap on the right, marked by purple crystals, leads into the Lucent Grotto."
+    },
+    {
+     "at": "amethrax",
+     "text": "Follow the crystals on: right, then left, always uphill, into the big purple cave. Look for the Frost Giant, and for a clean stretch of outer wall."
+    },
+    {
+     "title": "Fungi Forest",
+     "pos": [
+      -1050,
+      585,
+      175
+     ],
+     "text": "Leave by the crystal tunnel at the north-west end. It goes down into the green Fungi Forest, where the spiders start."
+    },
+    {
+     "at": "khalith",
+     "text": "Go down through the first cave and turn left into the next one, with the giant mushrooms. Walk round the big hole in the middle until you find the ramp that winds down into it. The Silken Hollow, full of webs, opens at the bottom on the north side."
+    },
+    {
+     "at": "well",
+     "text": "Climb back out of the hole and go on west through the mushrooms. At the far end a ramp climbs to the left. At its top, turn right and up again to the glowing pool. The tunnel behind the pool is the Mount Hyjal way in."
+    },
+    {
+     "title": "Night Elf Hall",
+     "pos": [
+      -870,
+      632,
+      515
+     ],
+     "text": "Go back down the upper ramp and straight on, away from the mushrooms, into the old night elf hall. It leads back to the Shimmering Cavern."
+    },
+    {
+     "title": "Prison Door",
+     "pos": [
+      -783,
+      594.5,
+      172
+     ],
+     "text": "Go east out of the hall and across the snow, always downhill, with the frozen pool on your right. The big door with the two stone owls is at the bottom, under the purple cave. One Brooch of the Wardens opens it for the whole raid."
+    },
+    {
+     "at": "dellynar",
+     "text": "Go down the stairs and through two cell halls into the big square hall. Take the door on the left (north), go down the ramp and turn left to the square chamber."
+    },
+    {
+     "at": "sayaad",
+     "text": "Go back up to the big hall and take the south door, straight across. Go down the ramp and turn right to the Prison of Desire."
+    },
+    {
+     "at": "sonya",
+     "text": "Go back up to the big hall and take the east door, on your right. Go down the ramp and turn left. A long bridge leads to the round platform."
+    },
+    {
+     "at": "umbrinoth",
+     "text": "Optional hidden boss. After Sonya dies, someone casts a resurrection spell on her body and talks to her. A passage lit in green opens at the back of her room. It leads straight north to the Vault of Chains."
+    }
+   ]
+  }
+ ]
+}
