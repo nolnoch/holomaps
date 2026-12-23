@@ -1,0 +1,276 @@
+{
+ "name": "Hall of Thanes",
+ "subtitle": "Ironforge · levels 13–18",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7732775,
+ "placedOn": 7713294,
+ "navRadius": 0.4,
+ "navCell": 0.2,
+ "margin": 30,
+ "skip": [],
+ "zones": [
+  {
+   "id": "hall",
+   "name": "Entrance Hall",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "west",
+   "name": "West Tombs",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "rest",
+   "name": "Anvilmar's Rest",
+   "color": "#c084fc"
+  },
+  {
+   "id": "east",
+   "name": "East Tombs",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "ingress",
+   "name": "Dark Iron Ingress",
+   "color": "#fb923c"
+  },
+  {
+   "id": "pillar",
+   "name": "Pillar Hall",
+   "color": "#a3e635"
+  },
+  {
+   "id": "bridge",
+   "name": "Bridge",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "reliquary",
+   "name": "Reliquary of Kings",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Entrance Hall",
+   "zone": "hall"
+  },
+  "1": {
+   "name": "East Stairs",
+   "zone": "east"
+  },
+  "2": {
+   "name": "Anvilmar's Rest",
+   "zone": "rest"
+  },
+  "3": {
+   "name": "West Room",
+   "zone": "west"
+  },
+  "4": {
+   "name": "East Stairs",
+   "zone": "east"
+  },
+  "5": {
+   "name": "East Tombs",
+   "zone": "east"
+  },
+  "6": {
+   "name": "West Stairs",
+   "zone": "west"
+  },
+  "7": {
+   "name": "West Tombs",
+   "zone": "west"
+  },
+  "8": {
+   "name": "West Stairs",
+   "zone": "west"
+  },
+  "9": {
+   "name": "West Stairs",
+   "zone": "west"
+  },
+  "10": {
+   "name": "East Stairs",
+   "zone": "east"
+  },
+  "11": {
+   "name": "East Room",
+   "zone": "east"
+  },
+  "12": {
+   "name": "Pillar Hall",
+   "zone": "pillar"
+  },
+  "13": {
+   "name": "Reliquary of Kings",
+   "zone": "reliquary"
+  },
+  "14": {
+   "name": "Bridge",
+   "zone": "bridge"
+  },
+  "15": {
+   "name": "Bridge Hall",
+   "zone": "bridge"
+  },
+  "16": {
+   "name": "Tunnel",
+   "zone": "ingress"
+  },
+  "17": {
+   "name": "East Stairs",
+   "zone": "east"
+  },
+  "18": {
+   "name": "West Stairs",
+   "zone": "west"
+  },
+  "19": {
+   "name": "Dark Iron Ingress",
+   "zone": "ingress"
+  }
+ },
+ "sources": [
+  {
+   "label": "Playhub: Hall of Thanes",
+   "url": "https://playhub.com/blog/wow-forever/hall-of-thanes-dungeon-guide-432414"
+  },
+  {
+   "label": "Skycoach: Hall of Thanes",
+   "url": "https://skycoach.gg/blog/wow-forever/articles/hall-of-thanes-dungeon-guide"
+  },
+  {
+   "label": "Space4Games: Hall of Thanes",
+   "url": "https://space4games.com/en/games-en/wow-forever-hall-of-thanes/"
+  },
+  {
+   "label": "WoW.gg: Hall of Thanes",
+   "url": "https://wow.gg/guides/hall-of-thanes"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    104,
+    510.9,
+    0
+   ],
+   "notes": [],
+   "approx": true
+  },
+  {
+   "id": "faldrim",
+   "name": "Faldrim Anvilmar",
+   "kind": "boss",
+   "pos": [
+    -76,
+    500,
+    3
+   ],
+   "notes": [
+    "He walks around the tomb in the middle. Clear part of the room and let him come to you.",
+    "Interrupt Mind Blast.",
+    "Anvilmar's Curse slows your attacks for 10 minutes: have it removed if someone can."
+   ],
+   "approx": true
+  },
+  {
+   "id": "magmatus",
+   "name": "Magmatus",
+   "kind": "boss",
+   "pos": [
+    -165,
+    486.3,
+    -178
+   ],
+   "notes": [
+    "Kill the Dark Iron Summoner beside him first, and interrupt its spells.",
+    "Turn and hold him away from the group: Fire Nova burns everyone near him."
+   ],
+   "approx": true
+  },
+  {
+   "id": "plunder",
+   "name": "Plunder",
+   "kind": "boss",
+   "pos": [
+    -142,
+    500,
+    0
+   ],
+   "notes": [
+    "A stone golem. Clear the hall first, then pull him into the empty part.",
+    "Fight with your back to a wall: Knock Away throws you back."
+   ],
+   "approx": true
+  },
+  {
+   "id": "durgen",
+   "name": "Durgen Dirgehammer",
+   "kind": "boss",
+   "pos": [
+    -354,
+    501,
+    0
+   ],
+   "notes": [
+    "Clear every looter around the edge of the room first: his fear can send players into them.",
+    "Hold him and both stone golems. The group kills the golems one at a time, then him.",
+    "A lever in one of the vaults opens a short way back to Faldrim's room. Look for the quest tablet and the heirlooms in the vaults too."
+   ],
+   "approx": true
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss, in the order all the guides give. The game files do not hold boss positions: the rooms come from guides, the exact spots are estimates.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in at the top of the stairs. The room below is full of ghosts: pull one pack at a time back to the stairs."
+    },
+    {
+     "title": "West Room",
+     "pos": [
+      -55,
+      489.4,
+      75
+     ],
+     "text": "Go down the stairs and past the pool. At the end of the room, take the door on the left. The stairs go down and turn right into a long room."
+    },
+    {
+     "at": "faldrim",
+     "text": "Both passages on the right lead up into Anvilmar's Rest. The door on the left leads to a side tomb, only for quest objects. Before you pull him, take the quest An Ancient Grudge from the Ghostly Attendant near the tomb."
+    },
+    {
+     "title": "Fallen Coffin",
+     "pos": [
+      -66,
+      487.3,
+      -160
+     ],
+     "text": "Take a passage on the opposite side of his room, down into another long room. The door in the middle of its far wall leads to the tomb with the fallen coffin. The coffin has broken a hole in the wall: it is the third alcove on the left."
+    },
+    {
+     "at": "magmatus",
+     "text": "Go through the hole and along the tunnel into the big cave. The Dark Iron dwarves start here. Clear them on your way in, and keep clear of the dynamite they throw."
+    },
+    {
+     "at": "plunder",
+     "text": "Leave the cave by the tunnel on the left. It goes up into a hall with four pillars. Plunder walks up and down here, so look before you step in."
+    },
+    {
+     "at": "durgen",
+     "text": "The door on the right leads to the bridge. Go straight over it and through the next hall. Pull the stone golems one at a time. The big round room at the end is his."
+    }
+   ]
+  }
+ ]
+}
