@@ -1,9 +1,10 @@
-// Usage: node tools/check-spawns.ts <mapId> <wmoId>
+// Usage: node tools/check-spawns.ts <mapId> <wmoId> [wdtId, if the building stands on a terrain map]
 // Checks AzerothCore (3.3.5) spawn positions against a WMO's walkable triangles; lists named/unique elites.
 import { readFileSync } from 'node:fs';
+import { loadPlacedWmo } from './lib/adt.ts';
 import { fromWow, loadWmo, TRI_COLLISION, TRI_DETAIL, TRI_RENDER } from './lib/wmo.ts';
-const [mapId, wmoId] = process.argv.slice(2);
-const w = await loadWmo(Number(wmoId));
+const [mapId, wmoId, wdtId] = process.argv.slice(2);
+const w = wdtId ? await loadPlacedWmo(Number(wdtId), Number(wmoId)) : await loadWmo(Number(wmoId));
 function* rows(file: string) {
   for (const line of readFileSync(new URL(`../raw/azerothcore/${file}.sql`, import.meta.url), 'utf8').split('\n'))
     if (line.startsWith('(')) yield [...line.slice(1, line.lastIndexOf(')')).matchAll(/'((?:[^'\\]|\\.|'')*)'|([^,]+)/g)].map((m) => m[1] ?? m[2]);

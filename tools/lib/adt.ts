@@ -22,29 +22,48 @@ function* walk(b: Buffer, start = 0): Generator<[string, Buffer]> {
   }
 }
 
+interface Tile { x: number; y: number; root: number; obj: number }
+async function tileList(wdt: number): Promise<Tile[]> {
+  const maid = [...walk(await getFile(wdt))].find(([t]) => t === 'MAID')?.[1], tiles: Tile[] = [];
+  if (!maid) throw new Error(`WDT ${wdt}: no MAID chunk`);
+  for (let i = 0; i < 64 * 64; i++) { const root = maid.readUInt32LE(i * 32); if (root) tiles.push({ x: i % 64, y: Math.floor(i / 64), root, obj: maid.readUInt32LE(i * 32 + 4) }); }
+  return tiles;
+}
+
+async function placements(objs: number[]): Promise<{ wmos: Placement[]; models: Placement[] }> {
+  const wmos = new Map<number, Placement>(), models = new Map<number, Placement>();
+  for (const f of await getFiles(objs)) for (const [t, d] of walk(f)) {
+    // Objects that reach over a tile edge are listed in both tiles, with the same unique id.
+    if (t === 'MODF') for (let o = 0; o < d.length; o += 64) place(wmos, d, o, 0x8, d.readUInt16LE(o + 56), d.readUInt16LE(o + 56) & 0x4 ? d.readUInt16LE(o + 62) / 1024 : 1);
+    if (t === 'MDDF') for (let o = 0; o < d.length; o += 36) place(models, d, o, 0x40, d.readUInt16LE(o + 34), d.readUInt16LE(o + 32) / 1024);
+  }
+  return { wmos: [...wmos.values()], models: [...models.values()] };
+}
+
 /** Every chunk whose area id is in `areas`, and every object placed on one of those tiles. */
 export async function loadTerrain(wdt: number, areas: Set<number>): Promise<Terrain> {
-  const maid = [...walk(await getFile(wdt))].find(([t]) => t === 'MAID')?.[1];
-  if (!maid) throw new Error(`WDT ${wdt}: no MAID chunk`);
-  const tiles: { x: number; y: number; root: number; obj: number }[] = [];
-  for (let i = 0; i < 64 * 64; i++) { const root = maid.readUInt32LE(i * 32); if (root) tiles.push({ x: i % 64, y: Math.floor(i / 64), root, obj: maid.readUInt32LE(i * 32 + 4) }); }
-  const roots = await getFiles(tiles.map((t) => t.root));
-  const chunks: Chunk[] = [], used: number[] = [];
+  const tiles = await tileList(wdt), roots = await getFiles(tiles.map((t) => t.root)), chunks: Chunk[] = [], used: number[] = [];
   roots.forEach((file, i) => {
     const all = [...walk(file)], h2o = all.find(([t]) => t === 'MH2O')?.[1], before = chunks.length;
     for (const [t, d] of all) if (t === 'MCNK' && areas.has(d.readUInt32LE(0x34))) chunks.push(parseChunk(d, tiles[i], h2o));
     if (chunks.length > before) used.push(tiles[i].obj);
   });
   if (!chunks.length) throw new Error(`WDT ${wdt}: no chunk has any of the areas ${[...areas].join(', ')}`);
-
-  const wmos = new Map<number, Placement>(), models = new Map<number, Placement>();
-  for (const f of await getFiles(used)) for (const [t, d] of walk(f)) {
-    // Objects that reach over a tile edge are listed in both tiles, with the same unique id.
-    if (t === 'MODF') for (let o = 0; o < d.length; o += 64) place(wmos, d, o, 0x8, d.readUInt16LE(o + 56), d.readUInt16LE(o + 56) & 0x4 ? d.readUInt16LE(o + 62) / 1024 : 1);
-    if (t === 'MDDF') for (let o = 0; o < d.length; o += 36) place(models, d, o, 0x40, d.readUInt16LE(o + 34), d.readUInt16LE(o + 32) / 1024);
-  }
-  return { chunks, wmos: [...wmos.values()], models: [...models.values()] };
+  return { chunks, ...await placements(used) };
 }
+
+/** One building that stands on a terrain map, moved to its place there. Its groups stay the rooms; the land around it is left out. */
+export async function loadPlacedWmo(wdt: number, wmo: number): Promise<Wmo> {
+  const at = (await placements((await tileList(wdt)).map((t) => t.obj).filter(Boolean))).wmos.filter((p) => p.file === wmo);
+  if (at.length !== 1) throw new Error(`WDT ${wdt}: building ${wmo} is placed ${at.length} times, expected once`);
+  const w = await loadWmo(wmo), wet = w.groups.find((g) => g.liquid);
+  if (wet) throw new Error(`building ${wmo}: group ${wet.index} has water, which is not supported for a placed building`);
+  for (const g of w.groups) for (let i = 0; i < g.positions.length; i += 3) g.positions.set(local(at[0], g.positions, i), i);
+  for (const p of w.portals) p.verts = p.verts.map((v) => local(at[0], v, 0));
+  return w;
+}
+/** loadWmo already turned (x, y, z) into (x, z, -y): turn back to local axes before placing. */
+const local = (p: Placement, v: ArrayLike<number>, i: number) => p.toApp(v[i], -v[i + 2], v[i + 1]);
 
 function place(into: Map<number, Placement>, d: Buffer, o: number, byFileId: number, flags: number, scale: number) {
   const file = d.readUInt32LE(o), uid = d.readUInt32LE(o + 4), f = (n: number) => d.readFloatLE(o + n), rad = (n: number) => (f(n) * Math.PI) / 180;
@@ -138,8 +157,7 @@ export async function loadAdt(wdt: number, rooms: TerrainRoom[]): Promise<Wmo & 
     for (let k = 0; k < s.idx.length; k += 3) put(v[s.idx[k]], v[s.idx[k + 1]], v[s.idx[k + 2]]);
   }
   for (const p of t.wmos.filter((q) => near(q.pos, CHUNK * 4))) for (const g of (await loadWmo(p.file)).groups) {
-    // loadWmo already turned (x, y, z) into (x, z, -y): turn back to local axes before placing.
-    const v = (i: number) => p.toApp(g.positions[i * 3], -g.positions[i * 3 + 2], g.positions[i * 3 + 1]);
+    const v = (i: number) => local(p, g.positions, i * 3);
     for (let k = 0; k < g.triFlags.length; k++) if (collidable(g.triFlags[k])) put(v(g.indices[k * 3]), v(g.indices[k * 3 + 1]), v(g.indices[k * 3 + 2]));
   }
   const groups = build.map((b, index): Group => ({ index, name: `area ${rooms[index].area}`, flags: 0, positions: Float32Array.from(b.pos), indices: Uint32Array.from(b.idx), triFlags: new Uint16Array(b.idx.length / 3).fill(TRI_COLLISION), triMat: new Uint16Array(b.idx.length / 3) }));

@@ -3,9 +3,9 @@ import { importNavMesh, init, NavMeshQuery } from 'recast-navigation';
 import type { Mesh } from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import type { Dungeon, Route, Vec3 } from './shared/format.ts';
-import { buildRoute, dist, Floor, type RouteConfig } from './shared/paths.ts';
+import { buildRoute, dist, Floor, nearest, type RouteConfig } from './shared/paths.ts';
 
-export interface Editor { route?: Route; open(): void; add(p: Vec3): void }
+export interface Editor { route?: Route; open(): void; add(p: Vec3): void; walkable(p: Vec3): boolean }
 interface Host { d: Dungeon; base: string; gltf: GLTF; panel: HTMLElement; status(t: string): void; show(r: Route): void; current(): Route }
 
 export async function createEditor({ d, base, gltf, panel, status, show, current }: Host): Promise<Editor> {
@@ -22,6 +22,7 @@ export async function createEditor({ d, base, gltf, panel, status, show, current
   try { draft = JSON.parse(localStorage.getItem(key) ?? 'null') ?? draft; } catch { /* unreadable draft: start again */ }
   const self: Editor = {
     open: () => refresh(),
+    walkable: (p) => !!nearest(query, p, 1.5),
     add(p) {
       const f = floor.at(...p), at: Vec3 = f ? [p[0], f.y, p[2]] : p, last = draft.stops[draft.stops.length - 1];
       if (landing) { last.drop = at.map((v) => Math.round(v * 100) / 100) as Vec3; landing = false; }

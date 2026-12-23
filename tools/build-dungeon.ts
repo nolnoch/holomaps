@@ -5,14 +5,16 @@ import { Document, NodeIO } from '@gltf-transform/core';
 import { prune, weld } from '@gltf-transform/functions';
 import type { Dungeon, Marker, Room, Vec3, Zone } from '../src/shared/format.ts';
 import { buildRoute, dist, Floor, LIQUID_CELL, type RouteConfig, type WaterTile } from '../src/shared/paths.ts';
-import { loadAdt, type TerrainRoom } from './lib/adt.ts';
+import { loadAdt, loadPlacedWmo, type TerrainRoom } from './lib/adt.ts';
 import { buildNav, collidable, nearWalkable } from './lib/navmesh.ts';
 import { loadWmo } from './lib/wmo.ts';
 
 interface Config {
-  name: string; subtitle: string; gameBuild: string; navRadius: number;
+  name: string; subtitle: string; gameBuild: string; navRadius: number; navCell?: number /* yards; narrow doors need a finer grid than the usual 0.4 */;
   /** One of the two: a building model whose groups are the rooms, or a terrain map whose rooms are picked by area id. */
   wmo?: number;
+  /** The terrain map (WDT) that `wmo` stands on, if it is not a map of its own. */
+  placedOn?: number;
   terrain?: { wdt: number; rooms: TerrainRoom[]; margin: number /* yards of scenery kept around the ground you can reach from the entrance */ };
   zones: Zone[]; rooms: Record<string, { name: string; zone: string; outside?: boolean }>; markers: Marker[]; sources: Dungeon['sources'];
   routes: RouteConfig[];
@@ -25,7 +27,7 @@ const problems: string[] = [];
 const r2 = (p: ArrayLike<number>): Vec3 => [0, 1, 2].map((k) => Math.round(p[k] * 100) / 100) as Vec3;
 
 if (!cfg.wmo === !cfg.terrain) throw new Error(`${id}: the config needs either "wmo" or "terrain"`);
-const land = cfg.terrain && await loadAdt(cfg.terrain.wdt, cfg.terrain.rooms), w = land ?? await loadWmo(cfg.wmo!);
+const land = cfg.terrain && await loadAdt(cfg.terrain.wdt, cfg.terrain.rooms), w = land ?? await (cfg.placedOn ? loadPlacedWmo(cfg.placedOn, cfg.wmo!) : loadWmo(cfg.wmo!));
 const water: WaterTile[] = land?.water ?? w.groups.flatMap((g) => {
   const L = g.liquid; if (!L || cfg.rooms[g.index]?.outside) return [];
   return Array.from(L.tiles).flatMap((t, i): WaterTile[] => {
@@ -37,7 +39,7 @@ const water: WaterTile[] = land?.water ?? w.groups.flatMap((g) => {
 // Terrain runs on far behind the hills: keep only what stands near ground a player can reach from the entrance.
 const entrance = cfg.markers.find((m) => m.kind === 'entrance');
 if (!entrance) throw new Error(`${id}: the config has no entrance marker`);
-const nav = await buildNav(w, water, cfg.navRadius, land && entrance.pos);
+const nav = await buildNav(w, water, cfg.navRadius, land || cfg.placedOn ? entrance.pos : undefined, { cs: cfg.navCell });
 const kept = cfg.terrain ? nearWalkable(nav.mesh, cfg.terrain.margin) : () => true;
 const doc = new Document(), buf = doc.createBuffer(), scene = doc.createScene(id), floor = new Floor();
 const lo: Vec3 = [1e9, 1e9, 1e9], hi: Vec3 = [-1e9, -1e9, -1e9];
@@ -62,6 +64,7 @@ for (const g of w.groups) {
     if (n === undefined) { map.set(i, (n = map.size)); pos.push(g.positions[i * 3], g.positions[i * 3 + 1], g.positions[i * 3 + 2]); }
     return n;
   });
+  if (!idx.length) { if (cfg.rooms[g.index]) problems.push(`config names room ${g.index}, which has nothing solid in it`); continue; }
   floor.add(pos, idx, g.index);
   tris += idx.length / 3;
   const c: Vec3 = [0, 0, 0];

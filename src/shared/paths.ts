@@ -30,16 +30,18 @@ export class Floor {
       for (let j = Math.floor(z0 / this.size); j <= Math.floor(z1 / this.size); j++) f(`${i},${j}`);
   }
 
-  /** The place to stand or swim at (x, z) closest to y: a floor, or the water surface above it. */
-  at(x: number, y: number, z: number): { y: number; room: number; depth: number } | undefined {
-    let best: { y: number; room: number; depth: number } | undefined;
+  /** The place to stand or swim at (x, z) closest to y: a floor, or the water surface above it.
+   *  With `toward`, storeys within a step (3 yd) of y come first, and among those the one closest to `toward`. */
+  at(x: number, y: number, z: number, toward?: number): { y: number; room: number; depth: number } | undefined {
+    let best: { y: number; room: number; depth: number } | undefined, least = Infinity;
     for (const id of this.cells.get(`${Math.floor(x / this.size)},${Math.floor(z / this.size)}`) ?? []) {
       const p = this.tris[id], d = (p[5] - p[8]) * (p[0] - p[6]) + (p[6] - p[3]) * (p[2] - p[8]);
       if (Math.abs(d) < 1e-9) continue;
       const u = ((p[5] - p[8]) * (x - p[6]) + (p[6] - p[3]) * (z - p[8])) / d, v = ((p[8] - p[2]) * (x - p[6]) + (p[0] - p[6]) * (z - p[8])) / d;
       if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) continue;
       const h = u * p[1] + v * p[4] + (1 - u - v) * p[7], s = this.surface(x, h, z) ?? h;
-      if (!best || Math.abs(s - y) < Math.abs(best.y - y)) best = { y: s, room: p[9], depth: s - h };
+      const off = Math.abs(s - y), score = toward === undefined ? off : off < 3 ? Math.abs(s - toward) : 1e6 + off;
+      if (score < least) { least = score; best = { y: s, room: p[9], depth: s - h }; }
     }
     return best;
   }
@@ -61,7 +63,7 @@ export function nearest(q: NavMeshQuery, p: Vec3, r = 3) {
 
 /** Corner points from a to b, or the reason there are none. Detour reports partial paths as success, so arrival is
  *  checked by polygon. Heights are approximate until traceLine puts them on the floor. */
-export function findPath(q: NavMeshQuery, a: Vec3, b: Vec3): { path: Vec3[] } | { error: string } {
+export function findPath(q: NavMeshQuery, a: Vec3, b: Vec3): { path: Vec3[]; polys: number[] } | { error: string } {
   const s = nearest(q, a), e = nearest(q, b);
   if (!s || !e) return { error: `the ${s ? 'end' : 'start'} is not on walkable ground` };
   const c = q.findPath(s.ref, e.ref, v3(a), v3(b), { maxPathPolys: 8192 });
@@ -71,7 +73,7 @@ export function findPath(q: NavMeshQuery, a: Vec3, b: Vec3): { path: Vec3[] } | 
   const r = q.findStraightPath(v3(a), v3(b), polys, { maxStraightPathPoints: 8192 });
   const path = Array.from({ length: r.straightPathCount }, (_, i): Vec3 => [r.straightPath.get(i * 3), r.straightPath.get(i * 3 + 1), r.straightPath.get(i * 3 + 2)]);
   r.straightPath.destroy(); r.straightPathFlags.destroy(); r.straightPathRefs.destroy();
-  return { path };
+  return { path, polys };
 }
 
 export interface Line { points: Vec3[]; rooms: number[]; length: number; swim: number; hole: number /* longest stretch with no floor under it, yards */ }
@@ -94,12 +96,16 @@ export function traceLine(q: NavMeshQuery, floor: Floor, a: Vec3, b: Vec3, step 
   });
 
   const out: Line = { points: [], rooms: [], length: 0, swim: 0, hole: 0 };
-  let hole = 0;
+  let hole = 0, poly = 0;
   let y = floor.at(a[0], a[1], a[2])?.y ?? a[1];
+  // Where stairs start, the lower floor can run on beneath them: the path's own polygons tell which of the two is meant.
+  // Their heights are rough on hills (10 yd off), so they only choose between floors within a step of the last one.
+  const storey = (p: Vec3) => { for (let j = poly; j < r.polys.length; j++) { const h = q.getPolyHeight(r.polys[j], v3(p)); if (h.success && Math.abs(h.height - y) < 3) { poly = j; return h.height; } } return undefined; };
   for (let i = 0; i < raw.length; i++) {
-    let p = smooth[i], h = floor.at(p[0], y, p[2]);
+    const toward = storey(raw[i]);
+    let p = smooth[i], h = floor.at(p[0], y, p[2], toward);
     const onMesh = nearest(q, [p[0], y, p[2]], 1.2);
-    if (!h || Math.abs(h.y - y) > 2 || !onMesh || Math.hypot(onMesh.point[0] - p[0], onMesh.point[2] - p[2]) > 0.3) { p = raw[i]; h = floor.at(p[0], y, p[2]); }
+    if (!h || Math.abs(h.y - y) > 2 || !onMesh || Math.hypot(onMesh.point[0] - p[0], onMesh.point[2] - p[2]) > 0.3) { p = raw[i]; h = floor.at(p[0], y, p[2], toward); }
     if (h && Math.abs(h.y - y) > 3) h = undefined; // another storey: rooms meet with small cracks in the floor
     if (h) { y = h.y; hole = 0; } else { hole += step; out.hole = Math.max(out.hole, hole); }
     const pt: Vec3 = [p[0], y, p[2]], prev = out.points[out.points.length - 1];
@@ -121,6 +127,8 @@ export function buildRoute(rc: RouteConfig, markers: Marker[], q: NavMeshQuery, 
     const m = s.at ? markers.find((k) => k.id === s.at) : undefined, pos = s.pos ?? m?.pos;
     if (!pos) throw new Error(`route ${rc.id}: stop has neither a position nor a known marker (${s.at})`);
     const title = s.title ?? m?.name ?? 'Waypoint', start = points.length;
+    const under = floor.at(...pos);
+    if (!under || Math.abs(under.y - pos[1]) > 2) problems.push(`"${title}" is not on a floor`);
     let length = 0, swim = 0, rooms: number[] = [];
     const line = from && traceLine(q, floor, from, pos);
     if (!line) points.push(r2(pos));
@@ -131,7 +139,7 @@ export function buildRoute(rc: RouteConfig, markers: Marker[], q: NavMeshQuery, 
       if (line.hole > 3) problems.push(`leg to "${title}": ${line.hole} yd with no floor under the line`);
     }
     if (s.drop) { const land = floor.at(...s.drop); if (!land || Math.abs(land.y - s.drop[1]) > 1) problems.push(`the drop at "${title}" does not land on a floor or water`); }
-    stops.push({ title, text: s.text, marker: s.at, pos: r2(pos), room: floor.at(...pos)?.room ?? -1, leg: [start, points.length - 1], length: Math.round(length), swim: Math.round(swim), rooms, drop: s.drop });
+    stops.push({ title, text: s.text, marker: s.at, pos: r2(pos), room: under?.room ?? -1, leg: [start, points.length - 1], length: Math.round(length), swim: Math.round(swim), rooms, drop: s.drop });
     from = s.drop ?? pos;
   }
   return { route: { id: rc.id, name: rc.name, note: rc.note, points, stops }, problems };

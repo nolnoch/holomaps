@@ -1,0 +1,698 @@
+{
+ "name": "Shadowfang Keep",
+ "subtitle": "Silverpine Forest · levels 22–30",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109971,
+ "placedOn": 790796,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "zones": [
+  {
+   "id": "gate",
+   "name": "Gatehouse & Jail",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "court",
+   "name": "Courtyard",
+   "color": "#34d399"
+  },
+  {
+   "id": "dining",
+   "name": "Kitchen & Dining Hall",
+   "color": "#fb923c"
+  },
+  {
+   "id": "gallery",
+   "name": "Upper Gallery",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "council",
+   "name": "Council Chamber",
+   "color": "#f472b6"
+  },
+  {
+   "id": "walls",
+   "name": "Ramparts",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "fenrus",
+   "name": "Fenrus's Tower",
+   "color": "#a3e635"
+  },
+  {
+   "id": "arugal",
+   "name": "Arugal's Tower",
+   "color": "#c084fc"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Wall Stairs",
+   "zone": "walls"
+  },
+  "1": {
+   "name": "Courtyard Door",
+   "zone": "gate"
+  },
+  "2": {
+   "name": "Gatehouse Stairs",
+   "zone": "gate"
+  },
+  "3": {
+   "name": "Ramp Gallery",
+   "zone": "gallery"
+  },
+  "4": {
+   "name": "Ramp Gallery",
+   "zone": "gallery"
+  },
+  "5": {
+   "name": "Ramp Gallery",
+   "zone": "gallery"
+  },
+  "6": {
+   "name": "Ramp Gallery",
+   "zone": "gallery"
+  },
+  "7": {
+   "name": "Ramp Gallery",
+   "zone": "gallery"
+  },
+  "8": {
+   "name": "Wall Stairs",
+   "zone": "walls"
+  },
+  "9": {
+   "name": "Wall Stairs",
+   "zone": "walls"
+  },
+  "10": {
+   "name": "Wall Stairs",
+   "zone": "walls"
+  },
+  "11": {
+   "name": "Upper Passage",
+   "zone": "gate"
+  },
+  "12": {
+   "name": "Upper Passage",
+   "zone": "gate"
+  },
+  "13": {
+   "name": "Upper Passage",
+   "zone": "gate"
+  },
+  "14": {
+   "name": "Jail",
+   "zone": "gate"
+  },
+  "15": {
+   "name": "Gatehouse Stairs",
+   "zone": "gate"
+  },
+  "16": {
+   "name": "Worg Rooms",
+   "zone": "gate"
+  },
+  "17": {
+   "name": "Gatehouse Stairs",
+   "zone": "gate"
+  },
+  "18": {
+   "name": "Hall Corner",
+   "zone": "walls"
+  },
+  "19": {
+   "name": "Wall Turret",
+   "zone": "walls"
+  },
+  "20": {
+   "name": "Dining Hall Stairs",
+   "zone": "dining"
+  },
+  "21": {
+   "name": "Gallery Hall",
+   "zone": "gallery"
+  },
+  "22": {
+   "name": "South Gallery",
+   "zone": "gallery"
+  },
+  "23": {
+   "name": "South Gallery",
+   "zone": "gallery"
+  },
+  "24": {
+   "name": "East Gallery",
+   "zone": "gallery"
+  },
+  "25": {
+   "name": "East Gallery",
+   "zone": "gallery"
+  },
+  "26": {
+   "name": "East Gallery",
+   "zone": "gallery"
+  },
+  "27": {
+   "name": "East Gallery",
+   "zone": "gallery"
+  },
+  "28": {
+   "name": "West Gallery",
+   "zone": "gallery"
+  },
+  "29": {
+   "name": "West Gallery",
+   "zone": "gallery"
+  },
+  "30": {
+   "name": "South Gallery",
+   "zone": "gallery"
+  },
+  "31": {
+   "name": "East Gallery",
+   "zone": "gallery"
+  },
+  "32": {
+   "name": "Gallery Steps",
+   "zone": "gallery"
+  },
+  "33": {
+   "name": "Council Stairs",
+   "zone": "council"
+  },
+  "34": {
+   "name": "Council Stairs",
+   "zone": "council"
+  },
+  "35": {
+   "name": "Council Stairs",
+   "zone": "council"
+  },
+  "36": {
+   "name": "Council Stairs",
+   "zone": "council"
+  },
+  "37": {
+   "name": "Council Stairs",
+   "zone": "council"
+  },
+  "38": {
+   "name": "Gate Yard",
+   "zone": "gate"
+  },
+  "39": {
+   "name": "East Wall",
+   "zone": "walls"
+  },
+  "40": {
+   "name": "Upper Tower Stairs",
+   "zone": "arugal"
+  },
+  "41": {
+   "name": "Spiral Stairs",
+   "zone": "fenrus"
+  },
+  "42": {
+   "name": "Spiral Stairs",
+   "zone": "fenrus"
+  },
+  "43": {
+   "name": "Spiral Stairs",
+   "zone": "fenrus"
+  },
+  "44": {
+   "name": "Spiral Stairs",
+   "zone": "fenrus"
+  },
+  "45": {
+   "name": "Spiral Stairs",
+   "zone": "fenrus"
+  },
+  "46": {
+   "name": "Spiral Stairs",
+   "zone": "fenrus"
+  },
+  "47": {
+   "name": "Tower Stairs",
+   "zone": "fenrus"
+  },
+  "48": {
+   "name": "Tower Stairs",
+   "zone": "fenrus"
+  },
+  "49": {
+   "name": "Tower Stairs",
+   "zone": "fenrus"
+  },
+  "50": {
+   "name": "Tower Stairs",
+   "zone": "fenrus"
+  },
+  "51": {
+   "name": "Tower Stairs",
+   "zone": "fenrus"
+  },
+  "52": {
+   "name": "Upper Tower Stairs",
+   "zone": "arugal"
+  },
+  "53": {
+   "name": "Upper Tower Stairs",
+   "zone": "arugal"
+  },
+  "54": {
+   "name": "Upper Tower Stairs",
+   "zone": "arugal"
+  },
+  "55": {
+   "name": "Upper Tower Stairs",
+   "zone": "arugal"
+  },
+  "56": {
+   "name": "Fenrus's Chamber",
+   "zone": "fenrus"
+  },
+  "57": {
+   "name": "Wolf Master's Chamber",
+   "zone": "arugal"
+  },
+  "58": {
+   "name": "Kitchen",
+   "zone": "dining"
+  },
+  "59": {
+   "name": "Kitchen Entry",
+   "zone": "dining"
+  },
+  "60": {
+   "name": "Stables",
+   "zone": "court"
+  },
+  "61": {
+   "name": "Dining Hall",
+   "zone": "dining"
+  },
+  "62": {
+   "name": "Wolfguard Hall",
+   "zone": "gallery"
+  },
+  "63": {
+   "name": "Council Chamber",
+   "zone": "council"
+  },
+  "64": {
+   "name": "Council Chamber",
+   "zone": "council"
+  },
+  "65": {
+   "name": "Council Chamber",
+   "zone": "council"
+  },
+  "66": {
+   "name": "Hall Passage",
+   "zone": "walls"
+  },
+  "67": {
+   "name": "Hall Passage",
+   "zone": "walls"
+  },
+  "68": {
+   "name": "Odo's Hall",
+   "zone": "walls"
+  },
+  "69": {
+   "name": "Hall Corner",
+   "zone": "walls"
+  },
+  "70": {
+   "name": "Tower Hall",
+   "zone": "fenrus"
+  },
+  "71": {
+   "name": "Courtyard",
+   "zone": "court"
+  },
+  "73": {
+   "name": "Outer Wall",
+   "zone": "walls"
+  },
+  "74": {
+   "name": "Upper Wall",
+   "zone": "walls"
+  },
+  "75": {
+   "name": "Window",
+   "zone": "arugal"
+  },
+  "76": {
+   "name": "Window",
+   "zone": "arugal"
+  },
+  "77": {
+   "name": "Arugal's Lair",
+   "zone": "arugal"
+  }
+ },
+ "sources": [
+  {
+   "label": "Method: Shadowfang Keep (WoW: Forever)",
+   "url": "https://www.method.gg/wow-forever/dungeons/shadowfang-keep"
+  },
+  {
+   "label": "wow.gg: Shadowfang Keep guide",
+   "url": "https://wow.gg/guides/shadowfang-keep"
+  },
+  {
+   "label": "Gamer Guides: Shadowfang Keep",
+   "url": "https://gamer-guides.com/warcraft-forever/shadowfang-keep-guide/"
+  },
+  {
+   "label": "ExpCarry: Shadowfang Keep guide",
+   "url": "https://expcarry.com/wow-forever-shadowfang-keep-guide"
+  },
+  {
+   "label": "EpicCarry: Shadowfang Keep",
+   "url": "https://epiccarry.com/blogs/shadowfang-keep/"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    229.1,
+    76.9,
+    2109.2
+   ],
+   "notes": []
+  },
+  {
+   "id": "rethilgore",
+   "name": "Rethilgore",
+   "kind": "boss",
+   "pos": [
+    252.1,
+    81.2,
+    2123.1
+   ],
+   "notes": [
+    "Clear the adds first.",
+    "Interrupt Soul Drain (2 s cast), or it roots its target for 10 s."
+   ]
+  },
+  {
+   "id": "adamant",
+   "name": "Deathstalker Adamant",
+   "kind": "npc",
+   "pos": [
+    243.7,
+    81.3,
+    2113.7
+   ],
+   "notes": [
+    "Horde: free him to open the Courtyard Door."
+   ]
+  },
+  {
+   "id": "ashcrombe",
+   "name": "Sorcerer Ashcrombe",
+   "kind": "npc",
+   "pos": [
+    240.9,
+    81.3,
+    2122.6
+   ],
+   "notes": [
+    "Alliance: free him to open the Courtyard Door."
+   ]
+  },
+  {
+   "id": "razorclaw",
+   "name": "Razorclaw the Butcher",
+   "kind": "boss",
+   "pos": [
+    202.6,
+    76.2,
+    2258
+   ],
+   "notes": [
+    "Butcher Drain takes 350 mana from its target."
+   ]
+  },
+  {
+   "id": "silverlaine",
+   "name": "Baron Silverlaine",
+   "kind": "boss",
+   "pos": [
+    275.3,
+    76.1,
+    2297.3
+   ],
+   "notes": [
+    "Veil of Shadow cuts healing on you by 75% for 15 s. It is a curse: get it removed or save a cooldown for it."
+   ]
+  },
+  {
+   "id": "springvale",
+   "name": "Commander Springvale",
+   "kind": "boss",
+   "pos": [
+    222.6,
+    102.7,
+    2259.4
+   ],
+   "notes": [
+    "Interrupt Holy Light.",
+    "Hammer of Justice stuns for 4 s; Divine Shield makes him immune for 10 s.",
+    "Comes with a Haunted Servitor and a Wailing Guardsman."
+   ]
+  },
+  {
+   "id": "odo",
+   "name": "Odo the Blindwatcher",
+   "kind": "boss",
+   "pos": [
+    236.7,
+    100,
+    2146.1
+   ],
+   "notes": [
+    "He pulls everything within 30 yards.",
+    "Kill the two bats first and face them away from the group.",
+    "Howling Rage at 60%, 40% and 20%: he hits harder each time."
+   ]
+  },
+  {
+   "id": "captain",
+   "name": "Deathsworn Captain",
+   "kind": "rare",
+   "pos": [
+    192,
+    97.4,
+    2124.5
+   ],
+   "notes": [
+    "Rare spawn that patrols the wall.",
+    "Cleave and Hamstring: face him away from the group.",
+    "Keep him apart from Wailing Guardsmen, who silence within 5 yards."
+   ]
+  },
+  {
+   "id": "fenrus",
+   "name": "Fenrus the Devourer",
+   "kind": "boss",
+   "pos": [
+    135.6,
+    128.7,
+    2168.7
+   ],
+   "notes": [
+    "Toxic Saliva is a poison that drains mana for 2 min: get it cleansed.",
+    "Four Voidwalkers come at his death (one guide says at 50%) and heal each other: pick up all four."
+   ]
+  },
+  {
+   "id": "nandos",
+   "name": "Wolf Master Nandos",
+   "kind": "boss",
+   "pos": [
+    120.7,
+    155.7,
+    2162
+   ],
+   "notes": [
+    "He joins in once his four worgs are dead.",
+    "He summons more worgs: grab each one."
+   ]
+  },
+  {
+   "id": "arugal",
+   "name": "Archmage Arugal",
+   "kind": "boss",
+   "pos": [
+    76.8,
+    155.7,
+    2152.4
+   ],
+   "notes": [
+    "Interrupt Void Bolt (3 s cast) or break line of sight at the stair corners.",
+    "Shadow Port moves him between the ledges and the stairs: don't chase him.",
+    "Arugal's Curse mind-controls a player for 10 s: decurse or taunt them.",
+    "Thundershock stuns everyone within 5 yards for 5 s."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss in the order the guides list them. Silverlaine is optional and the Captain is a rare spawn.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. The way to the courtyard is shut, so go up through the gatehouse first."
+    },
+    {
+     "at": "rethilgore",
+     "text": "Up the gatehouse stairs, through the two worg rooms and down into the jail."
+    },
+    {
+     "title": "Cell Levers",
+     "pos": [
+      251.5,
+      81.2,
+      2119.5
+     ],
+     "text": "Pull the lever and talk to the prisoner of your faction: Deathstalker Adamant for the Horde, Sorcerer Ashcrombe for the Alliance."
+    },
+    {
+     "title": "Courtyard Door",
+     "pos": [
+      240.8,
+      90.6,
+      2157.4
+     ],
+     "text": "Escort the prisoner back upstairs. The prisoner opens this door to the courtyard."
+    },
+    {
+     "at": "razorclaw",
+     "text": "Across the courtyard, then through the door in its north-west corner into the kitchen. Moonwalkers in the yard turn immune to magic for 10 s."
+    },
+    {
+     "at": "silverlaine",
+     "text": "Optional. Pull the hall packs back towards the kitchen, then take him at the far end."
+    },
+    {
+     "at": "springvale",
+     "text": "Up the stairs behind Silverlaine, along the gallery and into the council chamber. Clear the room before you pull him."
+    },
+    {
+     "at": "odo",
+     "text": "Down the stairs, over the wall and through the short passage. Clear a wide area before the pull."
+    },
+    {
+     "at": "captain",
+     "text": "Out of the far corner of Odo's hall and around the wall. If he is not up, walk on."
+    },
+    {
+     "title": "Spiral Stairs",
+     "pos": [
+      170.5,
+      109.26,
+      2175.5
+     ],
+     "text": "Over the wall into the tower and up through its hall. Lupine Horrors summon more wolves: kill them first."
+    },
+    {
+     "at": "fenrus",
+     "text": "Up the spiral stairs. Don't sit down to drink when he dies: the Voidwalkers come next, and the Sorcerer's Gate opens when the fourth is dead."
+    },
+    {
+     "at": "nandos",
+     "text": "Through the Sorcerer's Gate and up around the tower. His death opens the door to Arugal's Lair."
+    },
+    {
+     "at": "arugal",
+     "text": "Next room. Pick your line of sight corner before the pull."
+    }
+   ]
+  },
+  {
+   "id": "ramp",
+   "name": "Courtyard ramp",
+   "note": "Skips Razorclaw and Silverlaine by the ramp at the back of the courtyard. The way is open in the game files, but no Forever guide confirms it: check it with your group first.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. The way to the courtyard is shut, so go up through the gatehouse first."
+    },
+    {
+     "at": "rethilgore",
+     "text": "Up the gatehouse stairs, through the two worg rooms and down into the jail."
+    },
+    {
+     "title": "Cell Levers",
+     "pos": [
+      251.5,
+      81.2,
+      2119.5
+     ],
+     "text": "Pull the lever and talk to the prisoner of your faction: Deathstalker Adamant for the Horde, Sorcerer Ashcrombe for the Alliance."
+    },
+    {
+     "title": "Courtyard Door",
+     "pos": [
+      240.8,
+      90.6,
+      2157.4
+     ],
+     "text": "Escort the prisoner back upstairs. The prisoner opens this door to the courtyard."
+    },
+    {
+     "title": "Top of the Ramp",
+     "pos": [
+      191,
+      91,
+      2262
+     ],
+     "text": "Follow the ramp up around the back of the courtyard instead of going into the kitchen."
+    },
+    {
+     "at": "springvale",
+     "text": "Through the Wolfguard's hall and right around the gallery above the dining hall. Clear the council chamber before you pull him."
+    },
+    {
+     "at": "odo",
+     "text": "Down the stairs, over the wall and through the short passage. Clear a wide area before the pull."
+    },
+    {
+     "title": "Spiral Stairs",
+     "pos": [
+      170.5,
+      109.26,
+      2175.5
+     ],
+     "text": "Over the wall into the tower and up through its hall. Lupine Horrors summon more wolves: kill them first."
+    },
+    {
+     "at": "fenrus",
+     "text": "Up the spiral stairs. Don't sit down to drink when he dies: the Voidwalkers come next, and the Sorcerer's Gate opens when the fourth is dead."
+    },
+    {
+     "at": "nandos",
+     "text": "Through the Sorcerer's Gate and up around the tower. His death opens the door to Arugal's Lair."
+    },
+    {
+     "at": "arugal",
+     "text": "Next room. Pick your line of sight corner before the pull."
+    }
+   ]
+  }
+ ]
+}

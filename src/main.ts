@@ -171,7 +171,8 @@ async function start() {
     e.preventDefault(); e.stopImmediatePropagation();
     ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2), camera);
     const cut = shell.rooms[0].uniforms.cut.value + 4, targets = shell.rooms.filter((r) => !r.outside).map((r) => r.body);
-    const hit = ray.intersectObjects([...targets, ...(shell.water ? [shell.water] : [])], false).find((h) => h.point.y < cut && (h.object === shell.water || h.face!.normal.y > 0.35));
+    // Roofs lie over many rooms: take the first floor under the pointer that a player can get to.
+    const to = editor, hit = ray.intersectObjects([...targets, ...(shell.water ? [shell.water] : [])], false).find((h) => h.point.y < cut && (h.object === shell.water || h.face!.normal.y > 0.35) && to.walkable([h.point.x, h.point.y, h.point.z]));
     if (hit) editor.add([hit.point.x, hit.point.y, hit.point.z]); else status('No floor there. Shift-click on the ground.');
   }, true);
 
