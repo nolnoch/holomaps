@@ -1,0 +1,312 @@
+{
+ "name": "Krol'dok Stronghold",
+ "subtitle": "The Riverglades · levels 40–45",
+ "gameBuild": "1.60.1.71542",
+ "terrain": {
+  "wdt": 7540069,
+  "margin": 25,
+  "boxed": true,
+  "rooms": [
+   {
+    "area": 16842,
+    "box": [
+     7330,
+     -3990,
+     7800,
+     -3500
+    ]
+   },
+   {
+    "area": 16842,
+    "box": [
+     7400,
+     -4900,
+     7800,
+     -3990
+    ]
+   },
+   {
+    "area": 16842,
+    "box": [
+     7080,
+     -4290,
+     7400,
+     -3500
+    ]
+   },
+   {
+    "area": 16842,
+    "box": [
+     7130,
+     -4900,
+     7400,
+     -4290
+    ]
+   },
+   {
+    "area": 16842,
+    "box": [
+     6500,
+     -4900,
+     7130,
+     -3500
+    ]
+   }
+  ]
+ },
+ "navRadius": 0.6,
+ "navCell": 0.5,
+ "skip": [],
+ "zones": [
+  {
+   "id": "camp",
+   "name": "Lower camp and quarry",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "yard",
+   "name": "Outer compound",
+   "color": "#f87171"
+  },
+  {
+   "id": "terrace",
+   "name": "Altar terrace",
+   "color": "#c084fc"
+  },
+  {
+   "id": "wolves",
+   "name": "Wolf camp and bridge",
+   "color": "#4ade80"
+  },
+  {
+   "id": "keep",
+   "name": "Upper stronghold",
+   "color": "#60a5fa"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Lower camp and quarry",
+   "zone": "camp"
+  },
+  "1": {
+   "name": "Outer compound",
+   "zone": "yard"
+  },
+  "2": {
+   "name": "Altar terrace",
+   "zone": "terrace"
+  },
+  "3": {
+   "name": "Wolf camp and bridge",
+   "zone": "wolves"
+  },
+  "4": {
+   "name": "Upper stronghold",
+   "zone": "keep"
+  }
+ },
+ "sources": [
+  {
+   "label": "ForG: Krol'dok Stronghold",
+   "url": "https://forg.gg/en/forever/dungeons/kroldok-stronghold"
+  },
+  {
+   "label": "InstanceGPS: Krol'dok Stronghold",
+   "url": "https://instancegps.app/r/kroldok_stronghold"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    7667,
+    157,
+    -3713
+   ],
+   "notes": [],
+   "approx": true
+  },
+  {
+   "id": "grox",
+   "name": "Slavecrusher Grox",
+   "kind": "boss",
+   "pos": [
+    7527,
+    123.6,
+    -3819
+   ],
+   "notes": [
+    "Pull him away from the prisoners. He calls them to help.",
+    "Knockdown stuns you for 2 seconds.",
+    "Bloodlust speeds up his attacks for 30 seconds. Save a big cooldown for it."
+   ],
+   "approx": true
+  },
+  {
+   "id": "zarmok",
+   "name": "Twilight Commander Zarmok",
+   "kind": "boss",
+   "pos": [
+    7433,
+    159.1,
+    -4031
+   ],
+   "notes": [
+    "Clear the Grunts first.",
+    "Rending Whirl hits everyone within 8 yards and leaves a bleed.",
+    "He enrages at 30% health."
+   ],
+   "approx": true
+  },
+  {
+   "id": "ashka",
+   "name": "Handler Ashka",
+   "kind": "boss",
+   "pos": [
+    7200,
+    178.2,
+    -4487
+   ],
+   "notes": [
+    "Her two worgs die first.",
+    "Command: Kill! sends them at a random player for 10 seconds. Pick them up again after it."
+   ],
+   "approx": true
+  },
+  {
+   "id": "nargurk",
+   "name": "Nar'gurk",
+   "kind": "boss",
+   "pos": [
+    7293,
+    263.7,
+    -3995
+   ],
+   "notes": [
+    "Clear the gnolls and cultists around him first.",
+    "Convert turns a player against you, up to 20 seconds or until half health."
+   ],
+   "approx": true
+  },
+  {
+   "id": "toof",
+   "name": "Bossman Toof",
+   "kind": "boss",
+   "pos": [
+    7171,
+    244,
+    -4436
+   ],
+   "notes": [
+    "Brutes keep coming until he dies. Pick them up.",
+    "The two Shamans die first.",
+    "Mortal Strike halves the healing on you for 5 seconds."
+   ],
+   "approx": true
+  },
+  {
+   "id": "mugg",
+   "name": "Overseer Mugg",
+   "kind": "boss",
+   "pos": [
+    6825,
+    241.3,
+    -4557
+   ],
+   "notes": [
+    "Hold him and his two Centurions. The Centurions die first.",
+    "Mugg's Fury makes his attacks faster and faster.",
+    "Crushing Slam jumps onto a ranged player."
+   ],
+   "approx": true
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "All six bosses. The game files do not hold boss positions: the places come from guides, the exact spots are estimates.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "You start in a small cave at the south-west corner, below the ogre camp. The road goes north. You can use your mount here."
+    },
+    {
+     "at": "grox",
+     "text": "Follow the road north. At the first fork go right, down into the quarry. He walks around in it. Let the long patrol pass before you pull."
+    },
+    {
+     "at": "zarmok",
+     "text": "Leave the quarry to the north and get back on the road. Follow it uphill and round to the right, to the compound full of cultists."
+    },
+    {
+     "at": "ashka",
+     "text": "His death opens the big gate. Go through it and take the road on the right, round the wall. At the fork behind it go right, up to the camp with the wolves. The smith Tunk works at the forge here: his Krol'dok Moulding starts the quest for the key that opens a short way from this camp to Mugg."
+    },
+    {
+     "at": "nargurk",
+     "text": "Go back down toward the fork and turn right. Pass under the near end of the big wooden bridge and climb the ramp behind it. At the top go straight on to the pink altar at the end of the road.",
+     "via": [
+      [
+       7283,
+       180,
+       -4302
+      ]
+     ]
+    },
+    {
+     "at": "toof",
+     "text": "Go back from the altar, but not down the ramp: keep right, onto the wooden bridge. Cross it down the middle. On the left side more packs join, and if you fall through the hole you must climb back up.",
+     "via": [
+      [
+       7298,
+       245,
+       -4260
+      ]
+     ]
+    },
+    {
+     "at": "mugg",
+     "text": "Leave the bridge and follow the road north, up to the big keep. He is inside."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "name": "Quick run",
+   "note": "Without Handler Ashka and Nar'gurk, who both stand beside the way to Mugg.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "You start in a small cave at the south-west corner, below the ogre camp. The road goes north. You can use your mount here."
+    },
+    {
+     "at": "grox",
+     "text": "Follow the road north. At the first fork go right, down into the quarry. He walks around in it. Let the long patrol pass before you pull."
+    },
+    {
+     "at": "zarmok",
+     "text": "Leave the quarry to the north and get back on the road. Follow it uphill and round to the right, to the compound full of cultists."
+    },
+    {
+     "at": "toof",
+     "text": "Go through the big gate that his death opens and take the road on the right, round the wall. At the fork go left, under the near end of the big wooden bridge, and up the ramp. At the top turn left, back to the bridge. Cross it down the middle: on the left side more packs join, and there is a hole.",
+     "via": [
+      [
+       7256,
+       192,
+       -4252
+      ]
+     ]
+    },
+    {
+     "at": "mugg",
+     "text": "Leave the bridge and follow the road north, up to the big keep. He is inside."
+    }
+   ]
+  }
+ ]
+}
