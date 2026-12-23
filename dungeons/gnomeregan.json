@@ -1,0 +1,550 @@
+{
+ "name": "Gnomeregan",
+ "subtitle": "Dun Morogh · levels 29–38",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109621,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 25,
+ "zones": [
+  {
+   "id": "hall",
+   "name": "Hall of Gears",
+   "color": "#a3e635"
+  },
+  {
+   "id": "cave",
+   "name": "Caved-in Tunnel",
+   "color": "#fb923c"
+  },
+  {
+   "id": "clean",
+   "name": "The Clean Zone",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "dorm",
+   "name": "The Dormitory",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "bay",
+   "name": "Launch Bay",
+   "color": "#f472b6"
+  },
+  {
+   "id": "labs",
+   "name": "Engineering Labs",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "depot",
+   "name": "Train Depot",
+   "color": "#34d399"
+  },
+  {
+   "id": "court",
+   "name": "Tinkers' Court",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Tinkers' Court",
+   "zone": "court"
+  },
+  "1": {
+   "name": "West Tunnel",
+   "zone": "bay"
+  },
+  "2": {
+   "name": "First Bend",
+   "zone": "bay"
+  },
+  "3": {
+   "name": "South Tunnel",
+   "zone": "bay"
+  },
+  "4": {
+   "name": "South Tunnel, Lower End",
+   "zone": "bay"
+  },
+  "5": {
+   "name": "Second Bend",
+   "zone": "bay"
+  },
+  "6": {
+   "name": "Bay Approach",
+   "zone": "bay"
+  },
+  "7": {
+   "name": "Bay Anteroom",
+   "zone": "bay"
+  },
+  "8": {
+   "name": "Trogg Tunnel",
+   "zone": "cave"
+  },
+  "9": {
+   "name": "Grubbis's Cave",
+   "zone": "cave"
+  },
+  "10": {
+   "name": "Tunnel Mouth",
+   "zone": "cave"
+  },
+  "11": {
+   "name": "Upper Walkway",
+   "zone": "hall"
+  },
+  "12": {
+   "name": "Clean Zone Door",
+   "zone": "dorm"
+  },
+  "13": {
+   "name": "West Stairs",
+   "zone": "dorm"
+  },
+  "14": {
+   "name": "Upper Passage, South End",
+   "zone": "dorm"
+  },
+  "15": {
+   "name": "The Dormitory",
+   "zone": "dorm"
+  },
+  "16": {
+   "name": "The Clean Zone",
+   "zone": "clean"
+  },
+  "17": {
+   "name": "East Corridor",
+   "zone": "dorm"
+  },
+  "18": {
+   "name": "East Bedroom",
+   "zone": "dorm"
+  },
+  "19": {
+   "name": "Upper Passage",
+   "zone": "dorm"
+  },
+  "20": {
+   "name": "Clean Zone Entry",
+   "zone": "clean"
+  },
+  "21": {
+   "name": "Lower Hall of Gears",
+   "zone": "hall"
+  },
+  "22": {
+   "name": "Upper West Room",
+   "zone": "dorm"
+  },
+  "23": {
+   "name": "North-east Corridor",
+   "zone": "dorm"
+  },
+  "24": {
+   "name": "North-east Bedroom",
+   "zone": "dorm"
+  },
+  "25": {
+   "name": "Tunnel Top",
+   "zone": "court"
+  },
+  "26": {
+   "name": "Stairwell",
+   "zone": "bay"
+  },
+  "27": {
+   "name": "Stairwell Exit",
+   "zone": "bay"
+  },
+  "28": {
+   "name": "Stairwell Door",
+   "zone": "bay"
+  },
+  "29": {
+   "name": "Stairwell Landing",
+   "zone": "bay"
+  },
+  "30": {
+   "name": "Labs Pit",
+   "zone": "labs"
+  },
+  "31": {
+   "name": "Pit Exit",
+   "zone": "labs"
+  },
+  "32": {
+   "name": "Court Gate",
+   "zone": "court"
+  },
+  "33": {
+   "name": "Court Tunnel, West End",
+   "zone": "court"
+  },
+  "34": {
+   "name": "Court Tunnel",
+   "zone": "court"
+  },
+  "35": {
+   "name": "Court Tunnel, East End",
+   "zone": "court"
+  },
+  "36": {
+   "name": "Ambassador's Ledge",
+   "zone": "court"
+  },
+  "37": {
+   "name": "Tunnel Ramp",
+   "zone": "court"
+  },
+  "38": {
+   "name": "First Bend",
+   "zone": "court"
+  },
+  "39": {
+   "name": "Second Bend",
+   "zone": "court"
+  },
+  "40": {
+   "name": "Pit Tunnel",
+   "zone": "labs"
+  },
+  "41": {
+   "name": "Pit Tunnel End",
+   "zone": "labs"
+  },
+  "42": {
+   "name": "North-west Corner",
+   "zone": "labs"
+  },
+  "43": {
+   "name": "South-west Corner",
+   "zone": "labs"
+  },
+  "44": {
+   "name": "Machine Hall",
+   "zone": "labs"
+  },
+  "45": {
+   "name": "Labs Entry",
+   "zone": "labs"
+  },
+  "46": {
+   "name": "Lower Launch Bay",
+   "zone": "bay"
+  },
+  "47": {
+   "name": "Launch Bay",
+   "zone": "bay"
+  },
+  "48": {
+   "name": "Court Tunnel, Second Arch",
+   "zone": "court"
+  },
+  "49": {
+   "name": "Court Tunnel, First Arch",
+   "zone": "court"
+  },
+  "50": {
+   "name": "Tunnel Ramp, Lower End",
+   "zone": "court"
+  },
+  "51": {
+   "name": "Pit Tunnel Bends",
+   "zone": "labs"
+  },
+  "52": {
+   "name": "Entrance Tunnel",
+   "zone": "hall"
+  },
+  "53": {
+   "name": "Outer Tunnel",
+   "zone": "hall"
+  },
+  "54": {
+   "name": "Engineering Labs",
+   "zone": "labs"
+  },
+  "55": {
+   "name": "Upper East Room",
+   "zone": "dorm"
+  },
+  "56": {
+   "name": "Upper South Hall, East",
+   "zone": "dorm"
+  },
+  "57": {
+   "name": "Upper South Hall, West",
+   "zone": "dorm"
+  },
+  "58": {
+   "name": "Workshop Tunnel",
+   "zone": "depot"
+  },
+  "59": {
+   "name": "Workshop",
+   "zone": "depot"
+  },
+  "60": {
+   "name": "Workshop Door",
+   "zone": "labs"
+  },
+  "61": {
+   "name": "First Bend",
+   "zone": "depot"
+  },
+  "62": {
+   "name": "Second Bend",
+   "zone": "depot"
+  },
+  "63": {
+   "name": "Train Depot",
+   "zone": "depot"
+  },
+  "64": {
+   "name": "Depot Corner",
+   "zone": "depot"
+  },
+  "65": {
+   "name": "Depot Tunnel",
+   "zone": "depot"
+  },
+  "66": {
+   "name": "West Door",
+   "zone": "bay"
+  },
+  "67": {
+   "name": "North-east Corner",
+   "zone": "labs"
+  },
+  "68": {
+   "name": "East Side",
+   "zone": "labs"
+  },
+  "69": {
+   "name": "South-east Corner",
+   "zone": "labs"
+  },
+  "70": {
+   "name": "South Side",
+   "zone": "labs"
+  },
+  "71": {
+   "name": "West Side",
+   "zone": "labs"
+  },
+  "72": {
+   "name": "North Side",
+   "zone": "labs"
+  }
+ },
+ "sources": [
+  {
+   "label": "Method: Gnomeregan (WoW: Forever)",
+   "url": "https://www.method.gg/wow-forever/dungeons/gnomeregan"
+  },
+  {
+   "label": "WoW.gg: Gnomeregan",
+   "url": "https://wow.gg/guides/gnomeregan"
+  },
+  {
+   "label": "ExpCarry: Gnomeregan guide",
+   "url": "https://expcarry.com/wow-forever-gnomeregan-dungeon-guide"
+  },
+  {
+   "label": "LFCarry: Gnomeregan guide",
+   "url": "https://lfcarry.com/guides/wow-forever-gnomeregan-guide"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    332.2,
+    -150.9,
+    -2.3
+   ],
+   "notes": []
+  },
+  {
+   "id": "back",
+   "name": "Back door",
+   "kind": "entrance",
+   "pos": [
+    736.5,
+    -250,
+    2.7
+   ],
+   "notes": [
+    "Needs the Workshop Key, which Electrocutioner 6000 drops, or about 150 Lockpicking."
+   ]
+  },
+  {
+   "id": "grubbis",
+   "name": "Grubbis",
+   "kind": "boss",
+   "pos": [
+    514.9,
+    -152.4,
+    -138.5
+   ],
+   "notes": [
+    "Talk to Emi Shortfuse to start. Waves of troggs come first, then Grubbis with his basilisk Chomper.",
+    "Hold both of them, and keep the troggs off Emi: she must live."
+   ]
+  },
+  {
+   "id": "sparklematic",
+   "name": "The Sparklematic 5200",
+   "kind": "npc",
+   "pos": [
+    519.3,
+    -193.7,
+    163.1
+   ],
+   "notes": [
+    "Cleans Grime-Encrusted Objects."
+   ]
+  },
+  {
+   "id": "viscous",
+   "name": "Viscous Fallout",
+   "kind": "boss",
+   "pos": [
+    471.4,
+    -208,
+    48.5
+   ],
+   "notes": [
+    "Patrols the lower hall, so the marker is only where he starts. Clear around him first and pull him to a safe spot.",
+    "His melee hits are Nature damage, which armor and block do not reduce: use Demoralizing Shout or Roar, and stuns."
+   ]
+  },
+  {
+   "id": "electrocutioner",
+   "name": "Electrocutioner 6000",
+   "kind": "boss",
+   "pos": [
+    552,
+    -216.7,
+    502.9
+   ],
+   "notes": [
+    "Megavolt hits in front of him: face him away from the group.",
+    "Chain Bolt jumps between players: have the group spread out.",
+    "Drops the Workshop Key for the back door."
+   ]
+  },
+  {
+   "id": "pummeler",
+   "name": "Crowd Pummeler 9-60",
+   "kind": "boss",
+   "pos": [
+    889.1,
+    -272.5,
+    360.7
+   ],
+   "notes": [
+    "Crowd Pummel throws you back: stand with your back to a wall, away from the ledges.",
+    "Arcing Smash hits in front of him and Trample hits everyone close: face him away and keep the group back.",
+    "The guides disagree on whether he patrols, so look before you turn the corner."
+   ]
+  },
+  {
+   "id": "ambassador",
+   "name": "Dark Iron Ambassador",
+   "kind": "rare",
+   "pos": [
+    718.1,
+    -289.1,
+    565.2
+   ],
+   "notes": [
+    "Rare spawn. Patrols the tunnel before Tinkers' Court: clear the tunnel first and pull him back.",
+    "Interrupt Fireball, and pick up his Burning Servants at once."
+   ]
+  },
+  {
+   "id": "thermaplugg",
+   "name": "Mekgineer Thermaplugg",
+   "kind": "boss",
+   "pos": [
+    531.3,
+    -325.2,
+    670.2
+   ],
+   "notes": [
+    "The machines along the wall release Walking Bombs. One or two players press the buttons to shut them, and ranged players kill the bombs.",
+    "Keep him out of the bombs' path.",
+    "Knock Away cuts your threat: keep Taunt ready."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss, from the main entrance.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the tunnel to the upper walkway of the Hall of Gears. Kill Mobile Alert Systems first, at range: they call guards."
+    },
+    {
+     "at": "grubbis",
+     "text": "Left along the walkway, then left at the next corner into the caved-in tunnel. Emi Shortfuse stands at its end."
+    },
+    {
+     "title": "The Clean Zone",
+     "pos": [
+      519.3,
+      -193.7,
+      163.1
+     ],
+     "text": "Back to the walkway, left along it, and out at the next corner. Follow the ramps down to the Sparklematic."
+    },
+    {
+     "at": "viscous",
+     "text": "Out by the door at the far end, down through the Dormitory, and left by its north door into the lower Hall of Gears. No need to jump down from the walkway."
+    },
+    {
+     "at": "electrocutioner",
+     "text": "Out by the west door of the hall. The tunnel bends left, then right, down to the Launch Bay. Turn right and go half way round the ring to the bridge. Clear the platform before you pull."
+    },
+    {
+     "at": "pummeler",
+     "text": "Back over the bridge and left round the ring to the stairwell on the outer wall. Take it down, go through the machine hall, and left into the labs. Right at the first corner, left at the next: he is half way along that side."
+    },
+    {
+     "at": "thermaplugg",
+     "text": "Back the way you came: right at the corner, then left at the next one, out of the labs. Go through the machine hall to the lower ring of the Launch Bay, left, and left again into the long tunnel down. It bends right twice to the last door. Watch for the Dark Iron Ambassador, a rare boss, and for land mines."
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "name": "Back door",
+   "note": "Skips Grubbis, Viscous Fallout and Electrocutioner 6000. Needs the Workshop Key, which Electrocutioner 6000 drops, or about 150 Lockpicking.",
+   "stops": [
+    {
+     "at": "back",
+     "text": "Zone in at the train depot and follow the tunnel down."
+    },
+    {
+     "at": "pummeler",
+     "text": "Through the workshop and its door to the labs. Left along the ring, then right at the next corner: he is half way along that side."
+    },
+    {
+     "at": "thermaplugg",
+     "text": "On along the ring: right at the corner, then left at the next one, out of the labs. Go through the machine hall to the lower ring of the Launch Bay, left, and left again into the long tunnel down. It bends right twice to the last door. Watch for the Dark Iron Ambassador, a rare boss, and for land mines."
+    }
+   ]
+  }
+ ]
+}
