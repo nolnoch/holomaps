@@ -10,7 +10,7 @@ import { buildNav, collidable, nearWalkable } from './lib/navmesh.ts';
 import { loadWmo } from './lib/wmo.ts';
 
 interface Config {
-  name: string; subtitle: string; gameBuild: string; navRadius: number; navCell?: number /* yards; narrow doors need a finer grid than the usual 0.4 */;
+  name: string; subtitle: string; gameBuild: string; navRadius: number; waterTop?: number /* water above this height is a stray tile in the game file */; navCell?: number /* yards; narrow doors need a finer grid than the usual 0.4 */;
   /** One of the two: a building model whose groups are the rooms, or a terrain map whose rooms are picked by area id. */
   wmo?: number;
   /** The terrain map (WDT) that `wmo` stands on, if it is not a map of its own. */
@@ -51,7 +51,7 @@ const liquid = (lava: boolean) => w.groups.flatMap((g) => {
     return [{ x: L.corner[0] + tx * LIQUID_CELL, z: L.corner[2] - (ty + 1) * LIQUID_CELL, y: L.heights[tx + ty * L.nx], corners: [[0, 1], [0, 0], [1, 0], [1, 1]].map(([i, j]) => L.heights[tx + i + (ty + j) * L.nx]) }];
   });
 });
-const water: WaterTile[] = land?.water ?? [...liquid(false), ...placed?.water ?? []], lava = land ? [] : liquid(true);
+const water: WaterTile[] = (land?.water ?? [...liquid(false), ...placed?.water ?? []]).filter((t) => t.y <= (cfg.waterTop ?? Infinity)), lava = land ? [] : liquid(true);
 // Terrain runs on far behind the hills: keep only what stands near ground a player can reach from the entrance.
 const entrance = cfg.markers.find((m) => m.kind === 'entrance');
 if (!entrance) throw new Error(`${id}: the config has no entrance marker`);

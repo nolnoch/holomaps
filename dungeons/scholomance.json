@@ -1,0 +1,512 @@
+{
+ "name": "Scholomance",
+ "subtitle": "Western Plaguelands · levels 58–60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 111490,
+ "placedOn": 790713,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 20,
+ "waterTop": 75.2,
+ "skip": [
+  13
+ ],
+ "zones": [
+  {
+   "id": "hall",
+   "name": "Entrance and Halls",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "reliquary",
+   "name": "Reliquary",
+   "color": "#fb923c"
+  },
+  {
+   "id": "summon",
+   "name": "Chamber of Summoning",
+   "color": "#a3e635"
+  },
+  {
+   "id": "crypt",
+   "name": "Jandice's Crypt",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "ossuary",
+   "name": "Great Ossuary",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "viewing",
+   "name": "Viewing Room",
+   "color": "#f472b6"
+  },
+  {
+   "id": "lab",
+   "name": "Laboratory",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "study",
+   "name": "Headmaster's Study",
+   "color": "#c084fc"
+  },
+  {
+   "id": "six",
+   "name": "The Six Rooms",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Reliquary",
+   "zone": "reliquary"
+  },
+  "1": {
+   "name": "Chamber of Summoning",
+   "zone": "summon"
+  },
+  "2": {
+   "name": "Side Room",
+   "zone": "hall"
+  },
+  "3": {
+   "name": "Viewing Room",
+   "zone": "viewing"
+  },
+  "4": {
+   "name": "Great Ossuary",
+   "zone": "ossuary"
+  },
+  "5": {
+   "name": "Crypt Stairs",
+   "zone": "crypt"
+  },
+  "6": {
+   "name": "Porch",
+   "zone": "summon"
+  },
+  "7": {
+   "name": "Porch",
+   "zone": "summon"
+  },
+  "8": {
+   "name": "Jandice's Crypt",
+   "zone": "crypt"
+  },
+  "9": {
+   "name": "Main Hall",
+   "zone": "hall"
+  },
+  "10": {
+   "name": "Laboratory",
+   "zone": "lab"
+  },
+  "11": {
+   "name": "Laboratory Stairs",
+   "zone": "lab"
+  },
+  "12": {
+   "name": "Study Stairs",
+   "zone": "study"
+  },
+  "14": {
+   "name": "Entrance",
+   "zone": "hall"
+  },
+  "15": {
+   "name": "Headmaster's Study",
+   "zone": "study"
+  },
+  "16": {
+   "name": "Krastinov's Room",
+   "zone": "six"
+  },
+  "17": {
+   "name": "Polkelt's Room",
+   "zone": "six"
+  },
+  "18": {
+   "name": "Malicia's Room",
+   "zone": "six"
+  },
+  "19": {
+   "name": "Illucia's Room",
+   "zone": "six"
+  },
+  "20": {
+   "name": "Ravenian's Room",
+   "zone": "six"
+  },
+  "21": {
+   "name": "Alexei's Room",
+   "zone": "six"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Scholomance",
+   "url": "https://wow.gg/guides/scholomance"
+  },
+  {
+   "label": "ExpCarry: Scholomance",
+   "url": "https://expcarry.com/wow-forever-scholomance-key-quests-route"
+  },
+  {
+   "label": "Worst Guides Ever: Scholomance",
+   "url": "https://worstguidesever.com/wow-forever-scholomance-guide/"
+  },
+  {
+   "label": "Warcraft Wiki: Scholomance",
+   "url": "https://warcraft.wiki.gg/wiki/Scholomance_(original)"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -196.37,
+    134.91,
+    127.05
+   ],
+   "notes": []
+  },
+  {
+   "id": "steward",
+   "name": "Blood Steward of Kirtonos",
+   "kind": "boss",
+   "pos": [
+    -164.9,
+    115.8,
+    -1.1
+   ],
+   "notes": [
+    "Do not pull the next pack during the fight: the poison stuns.",
+    "Remove curses and poison.",
+    "Drops the Blood of Innocents for Kirtonos."
+   ]
+  },
+  {
+   "id": "kirtonos",
+   "name": "Kirtonos the Herald",
+   "kind": "boss",
+   "pos": [
+    -315,
+    102,
+    93.6
+   ],
+   "notes": [
+    "Optional. Comes only when someone puts the Blood of Innocents in the brazier.",
+    "Fight with your back to a wall, away from the edge: Wing Flap throws you off.",
+    "He takes control of a player: do not kill that player."
+   ]
+  },
+  {
+   "id": "jandice",
+   "name": "Jandice Barov",
+   "kind": "boss",
+   "pos": [
+    -268.2,
+    95.9,
+    73.6
+   ],
+   "notes": [
+    "Optional.",
+    "She vanishes among copies of herself: find the real one and pick her up again.",
+    "Remove Curse of Blood."
+   ]
+  },
+  {
+   "id": "rattlegore",
+   "name": "Rattlegore",
+   "kind": "boss",
+   "pos": [
+    -137.1,
+    96,
+    171.7
+   ],
+   "notes": [
+    "Drops the key to the Viewing Room: the group needs it.",
+    "Fight with your back to a wall. Knock Away costs you threat.",
+    "War Stomp: ranged players stay away."
+   ]
+  },
+  {
+   "id": "marduk",
+   "name": "Marduk and Vectus",
+   "kind": "boss",
+   "pos": [
+    -147,
+    104.7,
+    107.6
+   ],
+   "notes": [
+    "In some groups they fight only when a quest item, Dawn's Gambit, is used. If they stay calm, walk on.",
+    "Turn Marduk Blackpool away from the group: he cleaves. Stop hitting him during Shadow Shield.",
+    "Vectus burns the ground: step out of the fire."
+   ]
+  },
+  {
+   "id": "ras",
+   "name": "Ras Frostwhisper",
+   "kind": "boss",
+   "pos": [
+    25.1,
+    83.9,
+    141.3
+   ],
+   "notes": [
+    "Optional.",
+    "He makes players run in fear: no enemy may be left in the room.",
+    "Interrupt Frostbolt Volley.",
+    "Knock Away throws you back: run in again and taunt."
+   ]
+  },
+  {
+   "id": "malicia",
+   "name": "Instructor Malicia",
+   "kind": "boss",
+   "pos": [
+    -86.7,
+    85.3,
+    -2
+   ],
+   "notes": [
+    "Interrupt her heals and dispel Renew.",
+    "Remove Call of the Grave."
+   ]
+  },
+  {
+   "id": "krastinov",
+   "name": "Doctor Theolen Krastinov",
+   "kind": "boss",
+   "pos": [
+    -182.2,
+    85.3,
+    -95.4
+   ],
+   "notes": [
+    "Fight with your back to a wall: he knocks you away.",
+    "He hits much faster late in the fight: save a cooldown."
+   ]
+  },
+  {
+   "id": "polkelt",
+   "name": "Lorekeeper Polkelt",
+   "kind": "boss",
+   "pos": [
+    -274.9,
+    85.3,
+    1.3
+   ],
+   "notes": [
+    "The corpses in his room blow up when they die: step away.",
+    "Corrosive Acid cuts your armor.",
+    "A player with Volatile Infection moves away from the group."
+   ]
+  },
+  {
+   "id": "illucia",
+   "name": "Lady Illucia Barov",
+   "kind": "boss",
+   "pos": [
+    -266,
+    75.3,
+    0.9
+   ],
+   "notes": [
+    "Clear the room first: she makes players run in fear.",
+    "She takes control of a player: do not kill that player."
+   ]
+  },
+  {
+   "id": "alexei",
+   "name": "Lord Alexei Barov",
+   "kind": "boss",
+   "pos": [
+    -178.7,
+    70.9,
+    -91
+   ],
+   "notes": [
+    "Two guards fight with him: pick them up.",
+    "Tank him in a corner, away from the group: his aura hurts everyone near him.",
+    "Remove Veil of Shadow at once: it cuts healing."
+   ]
+  },
+  {
+   "id": "ravenian",
+   "name": "The Ravenian",
+   "kind": "boss",
+   "pos": [
+    -103.3,
+    75.2,
+    -1.7
+   ],
+   "notes": [
+    "Fight with your back to a wall, and turn him away from the group: he cleaves.",
+    "Taunt again after Knock Away."
+   ]
+  },
+  {
+   "id": "gandling",
+   "name": "Darkmaster Gandling",
+   "kind": "boss",
+   "pos": [
+    -180.8,
+    75.6,
+    -5.4
+   ],
+   "notes": [
+    "Shadow Portal sends a player into one of the six rooms and shuts the gate. That player kills the skeletons there to get out.",
+    "If it takes you, he attacks someone else: taunt him as soon as you are back.",
+    "Interrupt Arcane Missiles and remove his curse."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Every boss",
+   "note": "With Kirtonos, Jandice and Ras, who are optional.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. The stairs ahead go down to a bridge. Patrols come up one at a time: pull each one back to the stairs.",
+     "title": "Entrance"
+    },
+    {
+     "at": "steward",
+     "text": "Go straight over the bridge and through the gate at its end. Take the stairs on the right down into the Reliquary. The Steward stands in the far corner on the right. Pull one pack at a time, back to the stairs."
+    },
+    {
+     "at": "kirtonos",
+     "text": "Go across the room to the opposite corner. The gate there leads to stairs down into the Chamber of Summoning. Take one camp at a time, and kill the Dark Summoner first: it keeps calling skeletons. The gate to the porch is in the middle of the wall on the right. Put the Blood of Innocents in the brazier and stay on the porch: the gate shuts, and he flies in."
+    },
+    {
+     "at": "jandice",
+     "text": "Go back into the Chamber of Summoning and take the gate in the wall on the right. Go through the next room into the big hall. The door in the wall on the right leads to stairs down into the crypt. Go through the crypt to the small room at the far end."
+    },
+    {
+     "at": "rattlegore",
+     "text": "Go back through the crypt and up the stairs to the hall. Turn right there: the Great Ossuary is behind the gate at the end. Keep to the left wall and go straight through to the stairs at the back. They turn round and lead to the floor below, where he stands. Pull the hatchlings back to the hall, one group at a time."
+    },
+    {
+     "at": "marduk",
+     "text": "Go back up the stairs and through the Ossuary to the hall. The gate in the middle of the wall on the right leads into the hall under the bridge. The locked door is in the wall on the right, near its far end. Use the key: these two stand on the high floor on the right. The students do not attack first."
+    },
+    {
+     "at": "ras",
+     "text": "Go down past the students to the gate in the wall at the bottom of the room. The stairs behind it turn right and go down to the Laboratory. Clear the whole room before you pull him: he stands at the far end."
+    },
+    {
+     "at": "malicia",
+     "text": "Go back up the stairs to the Viewing Room and take the gate in the wall on the right. The stairs behind it go down on the left, to the upper walkway of the Headmaster's Study. Turn right and follow the walkway round the corner. Her room is behind the first gate on the right."
+    },
+    {
+     "at": "krastinov",
+     "text": "Back out to the walkway and turn right. Follow it round the corner to the next gate on the right."
+    },
+    {
+     "at": "polkelt",
+     "text": "Back out to the walkway and turn right again, round the corner to the next gate on the right."
+    },
+    {
+     "at": "illucia",
+     "text": "Back out to the walkway and turn right. On the next side, where you first came in, stairs go down to the lower floor. At the foot of the stairs, take the gate on the left."
+    },
+    {
+     "at": "alexei",
+     "text": "Back out to the lower floor. The next gate is on the left."
+    },
+    {
+     "at": "ravenian",
+     "text": "Back out to the lower floor. The last gate is on the left again. Kill every enemy in all six rooms, and rest before you kill the sixth boss."
+    },
+    {
+     "at": "gandling",
+     "text": "Go back out to the lower floor. When the last of the six is dead, he appears in the middle of it."
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "name": "Straight to the key",
+   "note": "Two jumps to Rattlegore and his key, then the study.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. The stairs ahead go down to a bridge. Patrols come up one at a time: pull each one back to the stairs.",
+     "title": "Entrance"
+    },
+    {
+     "title": "Jump off the Bridge",
+     "pos": [
+      -210.8,
+      128.4,
+      104
+     ],
+     "text": "Go down the stairs to the bridge. Do not pull the guards at the far end. The rail on the left has a gap just past the foot of the stairs: step off there. It is 24 yards down and costs about a fifth of your health.",
+     "drop": [
+      -214.5,
+      104.7,
+      104
+     ]
+    },
+    {
+     "title": "Hole in the Floor",
+     "pos": [
+      -152.5,
+      109.6,
+      141.5
+     ],
+     "text": "You land in the lower hall. With the bridge above you, go to the end of the hall you came from, and through the gate up into the next hall. The Great Ossuary is behind the gate on the left. Just inside it, the first alcove on the left has a hole in the floor: drop through.",
+     "drop": [
+      -152.5,
+      95.9,
+      137.3
+     ]
+    },
+    {
+     "at": "rattlegore",
+     "text": "He stands in the middle of this floor. Clear the constructs round him first, one at a time."
+    },
+    {
+     "at": "marduk",
+     "text": "Go back up the stairs and through the Ossuary to the hall. The gate in the middle of the wall on the right leads into the hall under the bridge. The locked door is in the wall on the right, near its far end. Use the key: these two stand on the high floor on the right. The students do not attack first."
+    },
+    {
+     "at": "malicia",
+     "text": "Go back past the door you came in by to the gate on the other side of the room. The stairs behind it go down on the left, to the upper walkway of the Headmaster's Study. Turn right and follow the walkway round the corner. Her room is behind the first gate on the right."
+    },
+    {
+     "at": "krastinov",
+     "text": "Back out to the walkway and turn right. Follow it round the corner to the next gate on the right."
+    },
+    {
+     "at": "polkelt",
+     "text": "Back out to the walkway and turn right again, round the corner to the next gate on the right."
+    },
+    {
+     "at": "illucia",
+     "text": "Back out to the walkway and turn right. On the next side, where you first came in, stairs go down to the lower floor. At the foot of the stairs, take the gate on the left."
+    },
+    {
+     "at": "alexei",
+     "text": "Back out to the lower floor. The next gate is on the left."
+    },
+    {
+     "at": "ravenian",
+     "text": "Back out to the lower floor. The last gate is on the left again. Kill every enemy in all six rooms, and rest before you kill the sixth boss."
+    },
+    {
+     "at": "gandling",
+     "text": "Go back out to the lower floor. When the last of the six is dead, he appears in the middle of it."
+    }
+   ]
+  }
+ ]
+}
