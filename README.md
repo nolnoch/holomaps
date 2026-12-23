@@ -2,7 +2,7 @@
 
 Second-monitor dungeon maps for World of Warcraft: Forever tanks. Each dungeon is a translucent 3D hologram seen from outside, with coloured areas, boss markers and a glowing route line that you step through stop by stop.
 
-So far: **Ragefire Chasm**, **Wailing Caverns**, **The Deadmines**, **Shadowfang Keep**, **The Stockade**, **Blackfathom Deeps**, **Excavation Site: Wetlands**, **Gnomeregan**, **Razorfen Kraul**, **Scarlet Monastery** (Graveyard, Library, Armory and Cathedral), **Uldaman**, **Maraudon**, **Sunken Temple**, **Blackrock Depths**, **Dire Maul** (East, West and North) and **Blackrock Spire** (Lower and Upper). More dungeons are on the way.
+So far: **Ragefire Chasm**, **Wailing Caverns**, **The Deadmines**, **Shadowfang Keep**, **The Stockade**, **Blackfathom Deeps**, **Excavation Site: Wetlands**, **Gnomeregan**, **Razorfen Kraul**, **Scarlet Monastery** (Graveyard, Library, Armory and Cathedral), **Razorfen Downs**, **Uldaman**, **Maraudon**, **Sunken Temple**, **Blackrock Depths**, **Dire Maul** (East, West and North) and **Blackrock Spire** (Lower and Upper). More dungeons are on the way.
 
 `/` is a landing page that explains the site and lists the dungeons, lowest level first. It is plain HTML: `vite.config.ts` writes the list into `index.html` from `dungeons/*.json` at build time, and the 3D code loads only for a map.
 
@@ -46,7 +46,7 @@ Without an id, `npm run pictures` renders every dungeon's picture again, and the
 The config names one of two sources:
 
 - `"wmo": <file id>` for a dungeon stored as a single building model. Its groups are the rooms. If the building stands on a terrain map, add `"placedOn": <that map's WDT file id>`: the building is then put where the map has it, and the terrain is left out. `"more": [<file id>, ...]` adds other buildings on that map, and `"ground": [{ "area": <area id>, "box": [...] }]` adds patches of its land with their water and scenery; their groups are numbered on after the first building's. Four optional limits cut away scenery: `"margin"` keeps only what stands within that many yards of ground you can reach from the entrance marker, `"top"` leaves out everything above that height, `"skip": [<group>, ...]` leaves out whole groups, and `"crop": { "<group>": [<lowest y>, <highest y>] }` keeps one layer of a group. Lava is drawn where there is a floor under it, but routes never cross it.
-- `"terrain": { "wdt": <file id>, "rooms": [...], "margin": 25 }` for a dungeon built on a terrain map. Each room is an area id, with an optional box `[min x, min z, max x, max z]` when one area id covers several rooms. Chunks that have a listed area id but fall outside every box go to the nearest room. Only what stands within `margin` yards of ground you can reach from the entrance marker is kept.
+- `"terrain": { "wdt": <file id>, "rooms": [...], "margin": 25 }` for a dungeon built on a terrain map. Each room is an area id, with an optional box `[min x, min z, max x, max z]` when one area id covers several rooms. Chunks that have a listed area id but fall outside every box go to the nearest room, or are left out with `"boxed": true`, which a large map needs. Only what stands within `margin` yards of ground you can reach from the entrance marker is kept.
 
 `navRadius` is the clearance in yards that routes keep from walls. If narrow doors cut a dungeon into pieces, lower it and set `navCell`, the grid size of the walkable map (0.4 yards by default), as Shadowfang Keep does.
 

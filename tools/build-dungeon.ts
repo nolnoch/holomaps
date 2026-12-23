@@ -27,7 +27,7 @@ interface Config {
   skip?: number[];
   /** For a `wmo`: per group, the lowest and highest y to keep, such as one bridge of a cavern that two dungeons share. */
   crop?: Record<string, [number, number]>;
-  terrain?: { wdt: number; rooms: TerrainRoom[]; margin: number /* yards of scenery kept around the ground you can reach from the entrance */ };
+  terrain?: { wdt: number; rooms: TerrainRoom[]; margin: number /* yards of scenery kept around the ground you can reach from the entrance */; boxed?: boolean /* leave out land that is in no room's box, instead of adding it to the nearest room */ };
   zones: Zone[]; rooms: Record<string, { name: string; zone: string; outside?: boolean }>; markers: Marker[]; sources: Dungeon['sources'];
   routes: RouteConfig[];
 }
@@ -39,7 +39,7 @@ const problems: string[] = [];
 const r2 = (p: ArrayLike<number>): Vec3 => [0, 1, 2].map((k) => Math.round(p[k] * 100) / 100) as Vec3;
 
 if (!cfg.wmo === !cfg.terrain) throw new Error(`${id}: the config needs either "wmo" or "terrain"`);
-const land = cfg.terrain && await loadAdt(cfg.terrain.wdt, cfg.terrain.rooms), placed = cfg.placedOn ? await loadPlacedWmo(cfg.placedOn, cfg.wmo!, cfg.more, cfg.ground) : undefined, w = land ?? placed ?? await loadWmo(cfg.wmo!);
+const land = cfg.terrain && await loadAdt(cfg.terrain.wdt, cfg.terrain.rooms, cfg.terrain.boxed ? { without: [] } : undefined), placed = cfg.placedOn ? await loadPlacedWmo(cfg.placedOn, cfg.wmo!, cfg.more, cfg.ground) : undefined, w = land ?? placed ?? await loadWmo(cfg.wmo!);
 // Lava is liquid type 7, or a tile whose own low bits say so (Ragefire Chasm).
 const isLava = (type: number, tile: number) => type === 7 || (tile & 3) === 2;
 const liquid = (lava: boolean) => w.groups.flatMap((g) => {

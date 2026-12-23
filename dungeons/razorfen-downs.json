@@ -1,0 +1,322 @@
+{
+ "name": "Razorfen Downs",
+ "subtitle": "Southern Barrens · levels 37–46",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109503,
+ "placedOn": 790517,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 20,
+ "skip": [
+  9,
+  10,
+  11
+ ],
+ "zones": [
+  {
+   "id": "front",
+   "name": "Entrance Tunnels",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "idol",
+   "name": "Idol Room",
+   "color": "#fb923c"
+  },
+  {
+   "id": "gong",
+   "name": "Caller's Chamber",
+   "color": "#a3e635"
+  },
+  {
+   "id": "pens",
+   "name": "Murder Pens",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "bone",
+   "name": "Bone Pile",
+   "color": "#f472b6"
+  },
+  {
+   "id": "spiral",
+   "name": "Spiral of Thorns",
+   "color": "#c084fc"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "First Fork",
+   "zone": "front"
+  },
+  "1": {
+   "name": "Spiral of Thorns",
+   "zone": "spiral"
+  },
+  "2": {
+   "name": "Idol Room",
+   "zone": "idol"
+  },
+  "3": {
+   "name": "Way to the Spiral",
+   "zone": "spiral"
+  },
+  "4": {
+   "name": "Bone Pile",
+   "zone": "bone"
+  },
+  "5": {
+   "name": "Caller's Chamber",
+   "zone": "gong"
+  },
+  "6": {
+   "name": "Murder Pens",
+   "zone": "pens"
+  },
+  "7": {
+   "name": "Holding Pens",
+   "zone": "pens"
+  },
+  "8": {
+   "name": "Entrance",
+   "zone": "front"
+  },
+  "12": {
+   "name": "Spiral of Thorns",
+   "zone": "spiral"
+  },
+  "13": {
+   "name": "Spiral of Thorns",
+   "zone": "spiral"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Razorfen Downs",
+   "url": "https://wow.gg/guides/razorfen-downs"
+  },
+  {
+   "label": "Gamer Guides: Razorfen Downs",
+   "url": "https://gamer-guides.com/warcraft-forever/razorfen-downs-guide/"
+  },
+  {
+   "label": "BlazingBoost: Razorfen Downs",
+   "url": "https://blazingboost.com/wow-forever-classic/wow-forever-razorfen-downs-guide"
+  },
+  {
+   "label": "Warcraft Wiki: Razorfen Downs",
+   "url": "https://warcraft.wiki.gg/wiki/Razorfen_Downs_(Classic)"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -2592.55,
+    51.29,
+    1107.5
+   ],
+   "notes": []
+  },
+  {
+   "id": "gong",
+   "name": "Gong",
+   "kind": "npc",
+   "pos": [
+    -2552.4,
+    51.5,
+    857
+   ],
+   "notes": [
+    "Three rings: small spiders, then big spiders, then Tuten'kash.",
+    "Clear the whole room before the first ring."
+   ]
+  },
+  {
+   "id": "tutenkash",
+   "name": "Tuten'kash",
+   "kind": "boss",
+   "pos": [
+    -2515.7,
+    47.7,
+    854.8
+   ],
+   "notes": [
+    "Comes on the third ring of the gong.",
+    "Remove his curse, and cleanse his poison.",
+    "Web Spray holds players in place: keep the group out of the space in front of you."
+   ]
+  },
+  {
+   "id": "mordresh",
+   "name": "Mordresh Fire Eye",
+   "kind": "boss",
+   "pos": [
+    -2466.6,
+    63.5,
+    671.4
+   ],
+   "notes": [
+    "Clear the skeletons round the mound first, one group at a time. The last group comes with him.",
+    "Interrupt Fireball.",
+    "Fire Nova hits everyone close to him."
+   ]
+  },
+  {
+   "id": "belnistrasz",
+   "name": "Belnistrasz",
+   "kind": "npc",
+   "pos": [
+    -2610.7,
+    54.7,
+    730.6
+   ],
+   "notes": [
+    "Gives the escort quest. The whole group must finish Scourge of the Downs first."
+   ]
+  },
+  {
+   "id": "plaguemaw",
+   "name": "Plaguemaw the Rotting",
+   "kind": "boss",
+   "pos": [
+    -2577.2,
+    53.2,
+    947.1
+   ],
+   "notes": [
+    "Optional. He comes only in the escort quest, as the last wave.",
+    "Putrid Stench silences: the healer stays more than 10 yards away.",
+    "Belnistrasz must live: pick up every wave at once."
+   ]
+  },
+  {
+   "id": "glutton",
+   "name": "Glutton",
+   "kind": "boss",
+   "pos": [
+    -2468.7,
+    23.8,
+    1006.8
+   ],
+   "notes": [
+    "The group stays out of his Disease Cloud.",
+    "He enrages when he is low: save a cooldown for the end."
+   ]
+  },
+  {
+   "id": "ragglesnout",
+   "name": "Ragglesnout",
+   "kind": "rare",
+   "pos": [
+    -2364.8,
+    28.8,
+    904.5
+   ],
+   "notes": [
+    "Rare.",
+    "Interrupt Heal first, then Shadow Bolt.",
+    "He takes control of a player: do not kill that player."
+   ]
+  },
+  {
+   "id": "amnennar",
+   "name": "Amnennar the Coldbringer",
+   "kind": "boss",
+   "pos": [
+    -2403.4,
+    55.1,
+    960.9
+   ],
+   "notes": [
+    "Fight with your back to the tent: his knockback throws you a long way.",
+    "Interrupt Frostbolt.",
+    "Pick up the Frost Spectres he summons."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "With the escort",
+   "note": "Every boss, with the escort quest for Plaguemaw.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the tunnel.",
+     "title": "Entrance"
+    },
+    {
+     "at": "gong",
+     "text": "Keep left where the tunnel splits. Go through the first camp and left up into the Idol Room. Turn right there: the passage out is on that side. Go through the next camp and follow the passage left into the round room. The gong is straight ahead. A wall hides a group on the left: pull that group first, then clear the room."
+    },
+    {
+     "at": "tutenkash",
+     "text": "Fight in the middle of the room. Someone rings the gong, and you kill what comes. Ring it again when all of them are dead. He comes on the third ring, so rest before it."
+    },
+    {
+     "at": "mordresh",
+     "text": "Leave by the passage in the corner opposite the one you came in by. It goes down into a ditch. Go straight on, past a tunnel on the right, and up the slope at the end into a big round room. He stands on the mound in the middle."
+    },
+    {
+     "at": "belnistrasz",
+     "text": "Down from the mound and back the way you came, but keep to the upper path, on the left of the slope. A bridge on the right crosses the ditch to the pens. He is in the pen at the back. If you do not want the escort, choose the other route."
+    },
+    {
+     "at": "plaguemaw",
+     "text": "He walks from the pens back to the Idol Room, through the ditch and the gong room. Stay with him. He works on the idol for about five minutes, and a new wave comes about every half minute. Pick up each wave before it reaches him. Plaguemaw is the last one."
+    },
+    {
+     "at": "glutton",
+     "text": "Leave the Idol Room the way you first came in. Go back through the first camp to the split near the entrance, and turn sharp left into the other tunnel. It goes down into the bottom ring of the spiral. Turn left there: he walks round this part."
+    },
+    {
+     "at": "ragglesnout",
+     "text": "Turn round and follow the ring back past the tunnel you came out of. It bends left all the way. He stands beside the path, about half way round the ring. He is not always there."
+    },
+    {
+     "at": "amnennar",
+     "text": "Follow the path up and always round to the left. After a little more than one and a half turns you are at the top, and his tent is on the left. Skeletons walk the path in groups: gather them and kill them together. Kill Summoners first."
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "name": "Without the escort",
+   "note": "Every boss but Plaguemaw.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the tunnel.",
+     "title": "Entrance"
+    },
+    {
+     "at": "gong",
+     "text": "Keep left where the tunnel splits. Go through the first camp and left up into the Idol Room. Turn right there: the passage out is on that side. Go through the next camp and follow the passage left into the round room. The gong is straight ahead. A wall hides a group on the left: pull that group first, then clear the room."
+    },
+    {
+     "at": "tutenkash",
+     "text": "Fight in the middle of the room. Someone rings the gong, and you kill what comes. Ring it again when all of them are dead. He comes on the third ring, so rest before it."
+    },
+    {
+     "at": "mordresh",
+     "text": "Leave by the passage in the corner opposite the one you came in by. It goes down into a ditch. Go straight on, past a tunnel on the right, and up the slope at the end into a big round room. He stands on the mound in the middle."
+    },
+    {
+     "at": "glutton",
+     "text": "Down from the mound and back into the ditch. Take the tunnel on the left. It bends round to the right and ends in the bottom ring of the spiral. Go straight on: he walks round this part."
+    },
+    {
+     "at": "ragglesnout",
+     "text": "Straight on round the bottom ring, always to the left. He stands beside the path, about half way round. He is not always there."
+    },
+    {
+     "at": "amnennar",
+     "text": "Follow the path up and always round to the left. After a little more than one and a half turns you are at the top, and his tent is on the left. Skeletons walk the path in groups: gather them and kill them together. Kill Summoners first."
+    }
+   ]
+  }
+ ]
+}
