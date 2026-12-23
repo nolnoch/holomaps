@@ -34,11 +34,12 @@ const r2 = (p: ArrayLike<number>): Vec3 => [0, 1, 2].map((k) => Math.round(p[k] 
 
 if (!cfg.wmo === !cfg.terrain) throw new Error(`${id}: the config needs either "wmo" or "terrain"`);
 const land = cfg.terrain && await loadAdt(cfg.terrain.wdt, cfg.terrain.rooms), w = land ?? await (cfg.placedOn ? loadPlacedWmo(cfg.placedOn, cfg.wmo!) : loadWmo(cfg.wmo!));
-const LAVA = 7;
+// Lava is liquid type 7, or a tile whose own low bits say so (Ragefire Chasm).
+const isLava = (type: number, tile: number) => type === 7 || (tile & 3) === 2;
 const liquid = (lava: boolean) => w.groups.flatMap((g) => {
-  const L = g.liquid; if (!L || (L.type === LAVA) !== lava || cfg.rooms[g.index]?.outside) return [];
+  const L = g.liquid; if (!L || cfg.rooms[g.index]?.outside) return [];
   return Array.from(L.tiles).flatMap((t, i): (WaterTile & { corners: number[] })[] => {
-    if ((t & 15) === 15) return [];
+    if ((t & 15) === 15 || isLava(L.type, t) !== lava) return [];
     const tx = i % (L.nx - 1), ty = Math.floor(i / (L.nx - 1));
     return [{ x: L.corner[0] + tx * LIQUID_CELL, z: L.corner[2] - (ty + 1) * LIQUID_CELL, y: L.heights[tx + ty * L.nx], corners: [[0, 1], [0, 0], [1, 0], [1, 1]].map(([i, j]) => L.heights[tx + i + (ty + j) * L.nx]) }];
   });
@@ -93,8 +94,14 @@ const square = (x: number, z: number, s: number, y: number[]): Vec3[] => [[x, y[
 drawQuads('water', water.flatMap((t) => Array.from({ length: 9 }, (_, i) => ({ x: t.x + ((i % 3) * LIQUID_CELL) / 3, y: t.y, z: t.z + (Math.floor(i / 3) * LIQUID_CELL) / 3 })))
   .filter((q) => { const f = floor.at(q.x + LIQUID_CELL / 6, q.y, q.z + LIQUID_CELL / 6); return f && f.depth > 0 && Math.abs(f.y - q.y) < 0.1; })
   .map((q) => square(q.x, q.z, LIQUID_CELL / 3, Array(4).fill(q.y))));
-// Lava is only a colour: nobody walks or swims there. It flows downhill, so every corner has its own height.
-drawQuads('lava', lava.filter((t) => kept(t.x + LIQUID_CELL / 2, t.y, t.z + LIQUID_CELL / 2)).map((t) => square(t.x, t.z, LIQUID_CELL, t.corners)));
+// Lava is only a colour: nobody walks or swims there. It flows downhill, so every corner has its own height. It too runs on under the rock.
+const lavaParts = lava.filter((t) => kept(t.x + LIQUID_CELL / 2, t.y, t.z + LIQUID_CELL / 2)).flatMap((t) => Array.from({ length: 9 }, (_, i): Vec3[] | undefined => {
+  const s = LIQUID_CELL / 3, a = i % 3, b = Math.floor(i / 3), x = t.x + a * s, z = t.z + b * s, [c00, c01, c11, c10] = t.corners;
+  const y = (u: number, v: number) => (c00 * (3 - u) * (3 - v) + c01 * (3 - u) * v + c11 * u * v + c10 * u * (3 - v)) / 9;
+  return floor.under(x + s / 2, y(a + 0.5, b + 0.5), z + s / 2) && square(x, z, s, [y(a, b), y(a, b + 1), y(a + 1, b + 1), y(a + 1, b)]);
+}));
+console.log(`lava drawn: ${lavaParts.filter(Boolean).length} of ${lavaParts.length} parts`);
+drawQuads('lava', lavaParts.filter((q) => q !== undefined));
 
 for (const m of cfg.markers) { const f = floor.at(...m.pos); if (!f || Math.abs(f.y - m.pos[1]) > 2 && !underWater(floor, m.pos)) problems.push(`${m.name} is not on a floor (${f ? `nearest is ${(m.pos[1] - f.y).toFixed(1)} yd away` : 'none here'})`); }
 

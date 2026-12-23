@@ -1,0 +1,285 @@
+{
+ "name": "The Stockade",
+ "subtitle": "Stormwind City · levels 24–32",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 108631,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 25,
+ "zones": [
+  {
+   "id": "entry",
+   "name": "Entry Hall",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "north",
+   "name": "North Cell",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "west",
+   "name": "West Wing",
+   "color": "#a3e635"
+  },
+  {
+   "id": "east",
+   "name": "East Wing",
+   "color": "#f472b6"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Guard Hall",
+   "zone": "entry"
+  },
+  "1": {
+   "name": "Kam Deepfury's Cell",
+   "zone": "east"
+  },
+  "2": {
+   "name": "First Cell, North Side",
+   "zone": "east"
+  },
+  "3": {
+   "name": "First Cell, South Side",
+   "zone": "east"
+  },
+  "4": {
+   "name": "Second Cell, South Side",
+   "zone": "east"
+  },
+  "5": {
+   "name": "North Cell",
+   "zone": "north"
+  },
+  "6": {
+   "name": "Second Cell, Left",
+   "zone": "entry"
+  },
+  "7": {
+   "name": "Second Cell, Right",
+   "zone": "entry"
+  },
+  "8": {
+   "name": "First Cell, Right",
+   "zone": "entry"
+  },
+  "9": {
+   "name": "First Cell, Left",
+   "zone": "entry"
+  },
+  "10": {
+   "name": "East Round Room",
+   "zone": "east"
+  },
+  "11": {
+   "name": "Bazil Thredd's Cell",
+   "zone": "east"
+  },
+  "12": {
+   "name": "Round Room, North Cell",
+   "zone": "east"
+  },
+  "13": {
+   "name": "Round Room, South Cell",
+   "zone": "east"
+  },
+  "14": {
+   "name": "Entry Hall",
+   "zone": "entry"
+  },
+  "15": {
+   "name": "The Crossing",
+   "zone": "entry"
+  },
+  "16": {
+   "name": "East Hall",
+   "zone": "east"
+  },
+  "17": {
+   "name": "Second Cell, South Side",
+   "zone": "west"
+  },
+  "18": {
+   "name": "First Cell, South Side",
+   "zone": "west"
+  },
+  "19": {
+   "name": "First Cell, North Side",
+   "zone": "west"
+  },
+  "20": {
+   "name": "Second Cell, North Side",
+   "zone": "west"
+  },
+  "21": {
+   "name": "West Round Room",
+   "zone": "west"
+  },
+  "22": {
+   "name": "Dextren Ward's Cell",
+   "zone": "west"
+  },
+  "23": {
+   "name": "Round Room, South Cell",
+   "zone": "west"
+  },
+  "24": {
+   "name": "Round Room, North Cell",
+   "zone": "west"
+  },
+  "25": {
+   "name": "West Hall",
+   "zone": "west"
+  }
+ },
+ "sources": [
+  {
+   "label": "Method: The Stockade (WoW: Forever)",
+   "url": "https://www.method.gg/wow-forever/dungeons/the-stockade"
+  },
+  {
+   "label": "Gamer Guides: The Stockade",
+   "url": "https://gamer-guides.com/warcraft-forever/stockade-guide/"
+  },
+  {
+   "label": "LFCarry: Stockade guide",
+   "url": "https://lfcarry.com/guides/wow-forever-stockade-guide"
+  },
+  {
+   "label": "AllThings.How: Stormwind Stockade",
+   "url": "https://allthings.how/wow-forever-stormwind-stockade/"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -54.2,
+    -18.3,
+    0.3
+   ],
+   "notes": []
+  },
+  {
+   "id": "targorr",
+   "name": "Targorr the Dread",
+   "kind": "boss",
+   "pos": [
+    -159.6,
+    -25.6,
+    1.3
+   ],
+   "notes": [
+    "He can be in any of several cells on the first hall, so look into each one before you pull.",
+    "One to three prisoners share his cell: pick them all up.",
+    "Thrash gives him extra attacks, and he enrages at low health."
+   ]
+  },
+  {
+   "id": "bruegal",
+   "name": "Bruegal Ironknuckle",
+   "kind": "rare",
+   "pos": [
+    -160.1,
+    -34.8,
+    45.7
+   ],
+   "notes": [
+    "Rare spawn, so he is not there in every run. The guides disagree on his cell: look into each one."
+   ]
+  },
+  {
+   "id": "dextren",
+   "name": "Dextren Ward",
+   "kind": "boss",
+   "pos": [
+    -166.8,
+    -33.9,
+    134.8
+   ],
+   "notes": [
+    "Intimidating Shout makes the group run in fear: clear the cells near him first, or pull him back to a cleared part of the hall."
+   ]
+  },
+  {
+   "id": "kam",
+   "name": "Kam Deepfury",
+   "kind": "boss",
+   "pos": [
+    -142.6,
+    -34.9,
+    -71.9
+   ],
+   "notes": [
+    "Shield Slam stuns you for 2 s.",
+    "One guide says he runs for help at 15% health: stun or slow him then."
+   ]
+  },
+  {
+   "id": "hamhock",
+   "name": "Hamhock",
+   "kind": "boss",
+   "pos": [
+    -105.5,
+    -35.1,
+    -105.8
+   ],
+   "notes": [
+    "Interrupt or stun Chain Lightning.",
+    "Bloodlust makes him and his adds attack faster: slow him with Thunder Clap, and purge it if someone can."
+   ]
+  },
+  {
+   "id": "bazil",
+   "name": "Bazil Thredd",
+   "kind": "boss",
+   "pos": [
+    -89.6,
+    -33.9,
+    -136.9
+   ],
+   "notes": [
+    "Clear the round room outside his cell first.",
+    "Smoke Bomb stuns everyone near him for 4 s, and he turns to the next player on threat: ranged players stay well back.",
+    "He hits hard with two swords."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "West wing first, then the east wing, where the last boss is.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and go down the hall. Pull one cell at a time, back into the hall you have cleared. Defias run for help at low health: slow them."
+    },
+    {
+     "at": "targorr",
+     "text": "Clear the four cells on the way, two on each side. Then go straight over the crossing to the north cell."
+    },
+    {
+     "at": "dextren",
+     "text": "Back to the crossing and right, into the west wing. Clear the two cells on each side and the round room at the end. His cell is straight across. Look for Bruegal Ironknuckle, a rare boss, on the way."
+    },
+    {
+     "at": "kam",
+     "text": "Back along the west wing and straight over the crossing into the east wing. His is the second cell on the left."
+    },
+    {
+     "at": "hamhock",
+     "text": "Left out of the cell and on to the round room at the end of the hall."
+    },
+    {
+     "at": "bazil",
+     "text": "Straight across the round room, into the cell on its far side."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "name": "Ragefire Chasm",
+ "subtitle": "Orgrimmar · levels 13–18",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109483,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 25,
+ "skip": [
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "zones": [
+  {
+   "id": "upper",
+   "name": "Entrance Cave",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "trogg",
+   "name": "Trogg Caves",
+   "color": "#a3e635"
+  },
+  {
+   "id": "bend",
+   "name": "Upper Bend",
+   "color": "#c084fc"
+  },
+  {
+   "id": "lava",
+   "name": "Lava Cavern",
+   "color": "#fb923c"
+  },
+  {
+   "id": "last",
+   "name": "Last Cave",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Lava Passage",
+   "zone": "upper"
+  },
+  "1": {
+   "name": "Trogg Caves",
+   "zone": "trogg"
+  },
+  "2": {
+   "name": "Upper Bend",
+   "zone": "bend"
+  },
+  "3": {
+   "name": "Last Cave",
+   "zone": "last"
+  },
+  "4": {
+   "name": "Lava Cavern",
+   "zone": "lava"
+  },
+  "11": {
+   "name": "Entrance Cave",
+   "zone": "upper"
+  }
+ },
+ "sources": [
+  {
+   "label": "Method: Ragefire Chasm (WoW: Forever)",
+   "url": "https://www.method.gg/wow-forever/dungeons/ragefire-chasm"
+  },
+  {
+   "label": "WoW.gg: Ragefire Chasm",
+   "url": "https://wow.gg/guides/ragefire-chasm"
+  },
+  {
+   "label": "Gamer Guides: Ragefire Chasm",
+   "url": "https://gamer-guides.com/warcraft-forever/ragefire-chasm-guide/"
+  },
+  {
+   "label": "LFCarry: Ragefire Chasm guide",
+   "url": "https://lfcarry.com/guides/wow-forever-ragefire-chasm"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -3.8,
+    -17.8,
+    -14.8
+   ],
+   "notes": []
+  },
+  {
+   "id": "oggleflint",
+   "name": "Oggleflint",
+   "kind": "boss",
+   "pos": [
+    147.5,
+    -38.8,
+    38.7
+   ],
+   "notes": [
+    "Several troggs stand around him: pull some of them back first, because the whole group at once can overwhelm you.",
+    "Cleave: face him away from the group."
+   ]
+  },
+  {
+   "id": "maur",
+   "name": "Maur Grimtotem",
+   "kind": "npc",
+   "pos": [
+    148.1,
+    -38.6,
+    23.6
+   ],
+   "notes": [
+    "His corpse holds the satchel for the Horde quest."
+   ]
+  },
+  {
+   "id": "taragaman",
+   "name": "Taragaman the Hungerer",
+   "kind": "boss",
+   "pos": [
+    244.7,
+    -18.7,
+    150.1
+   ],
+   "notes": [
+    "Clear the patrols around the platform first.",
+    "Uppercut throws you back: tank him in the middle of the platform so that you do not land in the lava.",
+    "Fire Nova burns everyone in melee range."
+   ]
+  },
+  {
+   "id": "jergosh",
+   "name": "Jergosh the Invoker",
+   "kind": "boss",
+   "pos": [
+    376.8,
+    -21.8,
+    209.2
+   ],
+   "notes": [
+    "Two adds stand with him: hold all three. The guides disagree on whether he or the adds die first.",
+    "Immolate has a cast time: interrupt it. Curse of Weakness lowers your damage."
+   ]
+  },
+  {
+   "id": "bazzalan",
+   "name": "Bazzalan",
+   "kind": "boss",
+   "pos": [
+    384.9,
+    7.8,
+    146
+   ],
+   "notes": [
+    "Two adds stand with him: pick them up at once and keep all three off the healer.",
+    "He poisons you: have it cured if someone can."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss, in the order all the guides give.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the cave down. Shaman heal and Warlocks hit hard from range: pull them around a corner."
+    },
+    {
+     "at": "oggleflint",
+     "text": "Straight on along the bottom of the trogg caves. At the far end turn right and double back up the ramp. His cave is on the left at the top."
+    },
+    {
+     "at": "taragaman",
+     "text": "Back down the ramp, round the rocks at the end and right, up the second path. It doubles back north above the lava, bends left through a cave and comes down to the lava cavern. Take the bridge to the platform in the middle. Do not pull many Searing Blade Enforcers at once: each Shield Slam stuns you for 2 s."
+    },
+    {
+     "at": "jergosh",
+     "text": "Over the south bridge, right along the edge, then left into the last cave. Stay on the lower floor."
+    },
+    {
+     "at": "bazzalan",
+     "text": "Back to the mouth of the cave, then left and left again up the ramp. It is easy to miss. It runs round the outside of the cave, above Jergosh, to its end."
+    }
+   ]
+  }
+ ]
+}
