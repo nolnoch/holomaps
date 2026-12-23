@@ -1,0 +1,1218 @@
+{
+ "name": "Hyjal Summit",
+ "subtitle": "Mount Hyjal · 20 players, level 60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7385605,
+ "placedOn": 7096265,
+ "more": [
+  7377922,
+  7704153,
+  330329,
+  7790214
+ ],
+ "ground": [
+  {
+   "area": 16597,
+   "box": [
+    4960,
+    4930,
+    5170,
+    5170
+   ]
+  },
+  {
+   "area": 16597,
+   "box": [
+    4960,
+    4740,
+    5200,
+    4930
+   ]
+  },
+  {
+   "area": 16597,
+   "box": [
+    4560,
+    4480,
+    4960,
+    4940
+   ]
+  },
+  {
+   "area": 16805
+  },
+  {
+   "area": 16590,
+   "box": [
+    4940,
+    4236,
+    5096,
+    4362
+   ]
+  },
+  {
+   "area": 16590,
+   "box": [
+    4780,
+    4330,
+    5200,
+    4790
+   ]
+  },
+  {
+   "area": 16590,
+   "box": [
+    4780,
+    4040,
+    5220,
+    4330
+   ]
+  },
+  {
+   "area": 16590,
+   "box": [
+    4780,
+    3760,
+    5220,
+    4040
+   ]
+  },
+  {
+   "area": 16587,
+   "box": [
+    5130,
+    4790,
+    5420,
+    5420
+   ]
+  },
+  {
+   "area": 16587,
+   "box": [
+    5420,
+    4930,
+    5740,
+    5230
+   ]
+  },
+  {
+   "area": 16587,
+   "box": [
+    5420,
+    5230,
+    5740,
+    5470
+   ]
+  }
+ ],
+ "navRadius": 0.6,
+ "navCell": 0.6,
+ "margin": 30,
+ "deepest": 160,
+ "reach": [
+  [
+   4905,
+   446.7,
+   4410
+  ],
+  [
+   5360,
+   373.2,
+   3690
+  ],
+  [
+   4860,
+   298.7,
+   4480
+  ],
+  [
+   4785,
+   300.7,
+   4550
+  ],
+  [
+   4985,
+   431.5,
+   4286
+  ],
+  [
+   5114,
+   1140.6,
+   4343
+  ],
+  [
+   5050,
+   1145,
+   4130
+  ],
+  [
+   5050,
+   1086.2,
+   4893
+  ],
+  [
+   5045,
+   1042,
+   5025
+  ],
+  [
+   5045,
+   1023,
+   5095
+  ]
+ ],
+ "skip": [],
+ "zones": [
+  {
+   "id": "root",
+   "name": "The Rootspire",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "under",
+   "name": "The Undergrove",
+   "color": "#38bdf8"
+  },
+  {
+   "id": "lab",
+   "name": "Verdant Labyrinth",
+   "color": "#4ade80"
+  },
+  {
+   "id": "peaks",
+   "name": "Southern Peaks",
+   "color": "#c4b5fd"
+  },
+  {
+   "id": "deep",
+   "name": "Beneath the Rootspire",
+   "color": "#fb923c"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Emerald Antechamber",
+   "zone": "deep"
+  },
+  "1": {
+   "name": "The Rootspire",
+   "zone": "root"
+  },
+  "2": {
+   "name": "Rootspire Stairs",
+   "zone": "deep"
+  },
+  "3": {
+   "name": "Burial Chamber",
+   "zone": "under"
+  },
+  "4": {
+   "name": "Hyjal Caverns",
+   "zone": "under"
+  },
+  "5": {
+   "name": "The Undergrove",
+   "zone": "under"
+  },
+  "6": {
+   "name": "The Sunken Monolith",
+   "zone": "under"
+  },
+  "7": {
+   "name": "Hyjal Caverns",
+   "zone": "under"
+  },
+  "8": {
+   "name": "The Undergrove",
+   "zone": "under"
+  },
+  "9": {
+   "name": "Eclipse Ring",
+   "zone": "peaks"
+  },
+  "10": {
+   "name": "Dusksong Ruin",
+   "zone": "lab"
+  },
+  "11": {
+   "name": "Rootspire Gate",
+   "zone": "root"
+  },
+  "12": {
+   "name": "Gate Road",
+   "zone": "root"
+  },
+  "13": {
+   "name": "The Rootspire",
+   "zone": "root"
+  },
+  "14": {
+   "name": "Misty Lake",
+   "zone": "under"
+  },
+  "15": {
+   "name": "The Undergrove",
+   "zone": "under"
+  },
+  "16": {
+   "name": "The Broken Ring",
+   "zone": "lab"
+  },
+  "17": {
+   "name": "Verdant Labyrinth",
+   "zone": "lab"
+  },
+  "18": {
+   "name": "Walled Garden",
+   "zone": "lab"
+  },
+  "19": {
+   "name": "Road to the Ruin",
+   "zone": "lab"
+  },
+  "20": {
+   "name": "Southern Peaks",
+   "zone": "peaks"
+  },
+  "21": {
+   "name": "Frozen Lake",
+   "zone": "peaks"
+  },
+  "22": {
+   "name": "High Plateau",
+   "zone": "peaks"
+  }
+ },
+ "sources": [
+  {
+   "label": "Classic WoW Forever: Hyjal Summit",
+   "url": "https://classicwowforever.com/raids/hyjal-summit"
+  },
+  {
+   "label": "RankedBoost: Hyjal Summit",
+   "url": "https://rankedboost.com/world-of-warcraft/forever/raids/hyjal-summit"
+  },
+  {
+   "label": "Endgame Tools: Hyjal Summit",
+   "url": "https://endgametools.com/en/wow-forever/raids/hyjal-summit"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    5042,
+    1159.8,
+    5133
+   ],
+   "notes": [],
+   "approx": true
+  },
+  {
+   "id": "bandalar",
+   "name": "Bandalar",
+   "kind": "boss",
+   "pos": [
+    5050,
+    1194.5,
+    4885
+   ],
+   "notes": [
+    "Hold him at the rim, facing out: only you stand in front of him.",
+    "A second tank gathers the Treants, about seven every minute, and drags them to the boss.",
+    "If you are marked, run to the edge and come back after the blast."
+   ],
+   "approx": false
+  },
+  {
+   "id": "gloomlurker",
+   "name": "Old Gloomlurker",
+   "kind": "boss",
+   "pos": [
+    4690,
+    1067.5,
+    4640
+   ],
+   "notes": [
+    "Hold him with a big tree behind you: his blow knocks you back and wipes your threat. The other tank taunts right away.",
+    "Every 44 seconds a Horror comes out of the mist. It stands still, so walk Gloomlurker away from it.",
+    "Stay in the water. Leaving it resets the fight."
+   ],
+   "approx": true
+  },
+  {
+   "id": "gharalis",
+   "name": "Gharalis",
+   "kind": "boss",
+   "pos": [
+    4905,
+    446.7,
+    4410
+   ],
+   "notes": [
+    "Bring three pearls from the water to the empty stands: that starts the fight.",
+    "Tank him at the edge and walk him clockwise, so that his acid pools stay out of the middle.",
+    "Swap on every Vicious Bite. When he dies, the second tank picks up Kathris."
+   ],
+   "approx": false
+  },
+  {
+   "id": "kathris",
+   "name": "Kathris",
+   "kind": "boss",
+   "pos": [
+    5360,
+    373.2,
+    3690
+   ],
+   "notes": [
+    "Hold her in the middle and swap after each Shrouding Bolt.",
+    "At about 30%, 20% and 10% she rips souls out of players. Go to the wall with everyone and kill the souls before they reach her.",
+    "Each time, use a new stretch of wall."
+   ],
+   "approx": true
+  },
+  {
+   "id": "ancient",
+   "name": "Ancient of Decay",
+   "kind": "boss",
+   "pos": [
+    5053,
+    1127.1,
+    4455
+   ],
+   "notes": [
+    "Hold him at the edge of his clearing, facing away from the raid.",
+    "Swap after every Rotting Breath: it cuts the healing you get.",
+    "When the mushrooms start to burst, walk him clockwise along the edge with the whole raid."
+   ],
+   "approx": true
+  },
+  {
+   "id": "battalion",
+   "name": "Time-Lost Battalion",
+   "kind": "boss",
+   "pos": [
+    5050,
+    1145,
+    4130
+   ],
+   "notes": [
+    "Three commanders, one after the other, then all again. When one is at half, the next comes: have a tank ready.",
+    "Walk Vaelorian slowly along the edge, so that his fire stays behind you. Turn Basaltus toward the wall.",
+    "In the second round they run for the healers until a tank has them."
+   ],
+   "approx": true
+  },
+  {
+   "id": "sylvestris",
+   "name": "Sylvestris and Stormwraith",
+   "kind": "boss",
+   "pos": [
+    5050,
+    1190,
+    3850
+   ],
+   "notes": [
+    "Tank with your back to the ruin: her Charged Shot knocks you far back. Use a cooldown, and the other tank taunts during the cast.",
+    "At about 80% her hippogryph lands. The second tank takes it.",
+    "They share one health pool and die together."
+   ],
+   "approx": true
+  },
+  {
+   "id": "anara",
+   "name": "Anara Chillwind",
+   "kind": "boss",
+   "pos": [
+    5315,
+    1252,
+    5010
+   ],
+   "notes": [
+    "Walk her slowly round the stone ring, so that stars and voids stay behind the raid.",
+    "When you burn from Lunar Fire or Umbral Fire, the other tank taunts. Walk 10 yards away from everyone, then get dispelled.",
+    "Run outward the moment she casts Singularity."
+   ],
+   "approx": false
+  },
+  {
+   "id": "minderel",
+   "name": "Elder Minderel",
+   "kind": "boss",
+   "pos": [
+    5650,
+    1335,
+    5130
+   ],
+   "notes": [
+    "First the two huntresses, one tank each. At half health they hurt everyone within 12 yards: step out.",
+    "Nobody tanks the Druids of the Claw. Stun them and run.",
+    "Minderel joins when both huntresses are dead and Ala'ro is healed. Swap on every Faerie Fire."
+   ],
+   "approx": true
+  },
+  {
+   "id": "tracker",
+   "name": "Tracker Stillwind",
+   "kind": "boss",
+   "pos": [
+    5575,
+    1410.5,
+    5365
+   ],
+   "notes": [
+    "Hold him in the middle, with the raid behind him. Step sideways out of Multi-Shot.",
+    "In his frost half, swap on every Pierce Armor, or at two stacks of Chilling Blade.",
+    "Howling Wind pushes everyone toward the cliff: stand on the ice of a sprung trap."
+   ],
+   "approx": true
+  },
+  {
+   "id": "council",
+   "name": "Council of Thorns",
+   "kind": "boss",
+   "pos": [
+    5045,
+    1042,
+    5025
+   ],
+   "notes": [
+    "Four druids, one shared health bar. Hold three in one pile, and Lady Starsong off to the side.",
+    "Use a cooldown for each bear form of Baelin. His tank also picks up the Treants.",
+    "Never pull them out of the room: that resets the fight."
+   ],
+   "approx": true
+  },
+  {
+   "id": "nythus",
+   "name": "Nythus",
+   "kind": "boss",
+   "pos": [
+    5045,
+    1023,
+    5095
+   ],
+   "notes": [
+    "He never moves, and he is friendly until someone talks to him.",
+    "Only the tank stands in front. The other tank taunts after every Breath of Decay.",
+    "Unstable Dream knocks everyone back: walk in again and taunt."
+   ],
+   "approx": true
+  }
+ ],
+ "routes": [
+  {
+   "id": "labyrinth",
+   "name": "Verdant Labyrinth (east)",
+   "note": "The first boss, then the wing to the east: Ancient of Decay, Time-Lost Battalion, Sylvestris. The three wings can be done in any order.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "The raid starts on the road just below the two stone arches west of the Rootspire. An invisible wall stands right behind you. The exact spot of the portal is our estimate."
+    },
+    {
+     "at": "bandalar",
+     "text": "Follow the road east and uphill. It swings right, then left, and leads through the big gate. The round stone lid in the middle of the square behind it is Bandalar's platform."
+    },
+    {
+     "at": "ancient",
+     "text": "Cross the square and go straight on, through the gate on the east side. The road bends right, then left, and runs down into the ruined town. Walk between the two round towers: the clearing starts right behind them. He stands at its far east end, in front of a wall of thorns."
+    },
+    {
+     "title": "The Broken Ring",
+     "pos": [
+      5025,
+      1128.5,
+      4256
+     ],
+     "text": "The thorns vanish when the Ancient dies. Clear the pack behind them, then go left over the ruins and down to the river. Step onto the broken stone ring and follow it to the right. The second pack stands on the paved bank on your left.",
+     "via": [
+      [
+       4988,
+       1127.89,
+       4315
+      ],
+      [
+       4992.3,
+       1128.55,
+       4310
+      ],
+      [
+       4990.6,
+       1129.34,
+       4304
+      ],
+      [
+       4990.3,
+       1130.09,
+       4299
+      ],
+      [
+       4991.7,
+       1131.55,
+       4294.4
+      ],
+      [
+       4995,
+       1132.47,
+       4289
+      ],
+      [
+       4997.5,
+       1133.27,
+       4284
+      ],
+      [
+       5000,
+       1133.85,
+       4281
+      ],
+      [
+       5003.4,
+       1130.88,
+       4276
+      ],
+      [
+       5008.7,
+       1130.04,
+       4274
+      ],
+      [
+       5015,
+       1129.04,
+       4271.5
+      ],
+      [
+       5016.5,
+       1128.73,
+       4269.6
+      ],
+      [
+       5019.5,
+       1127.81,
+       4262.3
+      ]
+     ]
+    },
+    {
+     "at": "battalion",
+     "text": "Go back onto the ring and follow it round to the south side. Jump the gap, cross the arch and turn left up the paved slope beside the waterfall. Climb the stairs to the ruin. On its left side a fallen log leads down over the river. Cross on the logs, with one jump to the next log: the current takes you away if you fall in. On the bank, bear left to the garden gate.",
+     "via": [
+      [
+       5044,
+       1128.43,
+       4268
+      ],
+      [
+       5048.3,
+       1129.49,
+       4272.4
+      ],
+      [
+       5051,
+       1130.24,
+       4273.7
+      ],
+      [
+       5055.6,
+       1131.51,
+       4276
+      ],
+      [
+       5060,
+       1132.75,
+       4278.7
+      ],
+      [
+       5063.8,
+       1134.14,
+       4282.8
+      ],
+      [
+       5067.5,
+       1134.4,
+       4287.4
+      ],
+      [
+       5071.6,
+       1134.63,
+       4294.2
+      ],
+      [
+       5072.3,
+       1132.58,
+       4299.5
+      ],
+      [
+       5072.3,
+       1131.4,
+       4308.3
+      ],
+      [
+       5072.3,
+       1132.79,
+       4311.75
+      ],
+      [
+       5072.3,
+       1134.41,
+       4315
+      ],
+      [
+       5076.3,
+       1135.81,
+       4315
+      ],
+      [
+       5083,
+       1137.53,
+       4313
+      ],
+      [
+       5090.07,
+       1140.04,
+       4311.59
+      ],
+      [
+       5093,
+       1140.94,
+       4311
+      ],
+      [
+       5108,
+       1145.54,
+       4311
+      ],
+      [
+       5111,
+       1145.19,
+       4309
+      ],
+      [
+       5123.04,
+       1144.95,
+       4304.19
+      ],
+      [
+       5123.5,
+       1144.54,
+       4304
+      ],
+      [
+       5123.2,
+       1143.33,
+       4297
+      ],
+      [
+       5123,
+       1142.73,
+       4294.5
+      ],
+      [
+       5125.2,
+       1142.2,
+       4293
+      ],
+      [
+       5126,
+       1141.79,
+       4290
+      ],
+      [
+       5126,
+       1141.55,
+       4285
+      ],
+      [
+       5121.4,
+       1142.27,
+       4280.7
+      ],
+      [
+       5121.4,
+       1142.71,
+       4270
+      ],
+      [
+       5121.3,
+       1143.12,
+       4257.5
+      ],
+      [
+       5120.98,
+       1142.25,
+       4256.1
+      ],
+      [
+       5120.5,
+       1142.8,
+       4254
+      ]
+     ]
+    },
+    {
+     "at": "sylvestris",
+     "text": "Turn left and leave the garden by its north gate. Go right, round the corner tower, then uphill with the garden wall on your right. At the top, bear left up the wide road to the round ruin at its end."
+    }
+   ]
+  },
+  {
+   "id": "undergrove",
+   "name": "The Undergrove (north)",
+   "note": "From Bandalar's platform to the wing in the north: Old Gloomlurker, Gharalis, Kathris.",
+   "stops": [
+    {
+     "title": "Bandalar's Platform",
+     "pos": [
+      5050,
+      1195,
+      4925
+     ],
+     "text": "Start of the northern wing. Stand on Bandalar's square with the big gate behind you: the way goes off to the left."
+    },
+    {
+     "at": "gloomlurker",
+     "text": "Go north, down the long slope. When the ground levels out, turn sharp right and go down again, right and then left, into the misty lake."
+    },
+    {
+     "title": "The Great Hole",
+     "pos": [
+      4755,
+      1067,
+      4566
+     ],
+     "text": "Cross the lake to its east side. Between the rocks is a very deep round hole. Jump into the middle: there is deep water at the bottom, so the fall does not kill you.",
+     "drop": [
+      4766,
+      444.6,
+      4560
+     ]
+    },
+    {
+     "at": "gharalis",
+     "text": "Swim straight ahead to the round stone platform and climb up."
+    },
+    {
+     "at": "kathris",
+     "text": "Leave the platform on the far side and swim to the shore, where a tunnel starts. At the fork keep right: both ways meet again. The tunnel runs down to a bridge. Cross it and go through the gate into the round Burial Chamber."
+    }
+   ]
+  },
+  {
+   "id": "peaks",
+   "name": "Southern Peaks (south)",
+   "note": "From Bandalar's platform to the wing in the south: Anara Chillwind, Elder Minderel, Tracker Stillwind.",
+   "stops": [
+    {
+     "title": "Bandalar's Platform",
+     "pos": [
+      5050,
+      1195,
+      4925
+     ],
+     "text": "Start of the southern wing. Stand on Bandalar's square with the big gate behind you: the way goes off to the right."
+    },
+    {
+     "at": "anara",
+     "text": "Go south, always uphill. At the top, turn right into the open snow field. The stone ring in the middle is Anara's place."
+    },
+    {
+     "at": "minderel",
+     "text": "Leave by the south gate and bear left, then cross the first bridge. Behind it turn right, uphill, to the second bridge. Cross it, turn left twice and cross the third bridge back. Go straight on to the frozen lake."
+    },
+    {
+     "at": "tracker",
+     "text": "Leave the lake on its west side and turn right. The path climbs along the slope. At the top, turn left onto the high plateau."
+    }
+   ]
+  },
+  {
+   "id": "rootspire",
+   "name": "Beneath the Rootspire",
+   "note": "Opens when all nine bosses of the three wings are dead: Council of Thorns, then Nythus.",
+   "stops": [
+    {
+     "title": "Bandalar's Platform",
+     "pos": [
+      5050,
+      1195,
+      4925
+     ],
+     "text": "Start of the last part. With all nine bosses of the three wings dead, go back to Bandalar's platform."
+    },
+    {
+     "at": "council",
+     "text": "One half of the round lid is open. Take the spiral stairs down, about two and a half turns to the left. At the bottom a ramp leads west into the big round cave.",
+     "via": [
+      [
+       5051,
+       1194.5,
+       4885
+      ],
+      [
+       5056,
+       1194.5,
+       4877.7
+      ],
+      [
+       5061,
+       1194.5,
+       4870.4
+      ],
+      [
+       5062.6,
+       1191.8,
+       4867.4
+      ],
+      [
+       5062.6,
+       1190.8,
+       4866.4
+      ],
+      [
+       5061.6,
+       1189.2,
+       4864
+      ],
+      [
+       5059.8,
+       1187.5,
+       4861.4
+      ],
+      [
+       5058,
+       1186.5,
+       4860
+      ],
+      [
+       5055.8,
+       1185.1,
+       4858.6
+      ],
+      [
+       5050.2,
+       1182.2,
+       4857.6
+      ],
+      [
+       5046,
+       1179.5,
+       4858.6
+      ],
+      [
+       5043.6,
+       1178,
+       4860
+      ],
+      [
+       5042.4,
+       1177.1,
+       4860.8
+      ],
+      [
+       5039.6,
+       1174.7,
+       4864.4
+      ],
+      [
+       5039,
+       1174.1,
+       4865.6
+      ],
+      [
+       5038.2,
+       1172.2,
+       4869.4
+      ],
+      [
+       5038.6,
+       1169.8,
+       4873
+      ],
+      [
+       5039,
+       1168.8,
+       4874.6
+      ],
+      [
+       5040.6,
+       1167.1,
+       4877.4
+      ],
+      [
+       5041.6,
+       1165.9,
+       4879
+      ],
+      [
+       5045.6,
+       1163.5,
+       4881.6
+      ],
+      [
+       5050.2,
+       1161.2,
+       4882.8
+      ],
+      [
+       5055.6,
+       1157.8,
+       4882
+      ],
+      [
+       5058.2,
+       1156.1,
+       4880.2
+      ],
+      [
+       5060.4,
+       1154.5,
+       4878.2
+      ],
+      [
+       5062.6,
+       1152.4,
+       4874.6
+      ],
+      [
+       5063.2,
+       1150.9,
+       4871.6
+      ],
+      [
+       5063.2,
+       1149.3,
+       4869
+      ],
+      [
+       5062.6,
+       1147.2,
+       4865.8
+      ],
+      [
+       5060.4,
+       1144.9,
+       4862.2
+      ],
+      [
+       5059.6,
+       1144.1,
+       4861.2
+      ],
+      [
+       5056.2,
+       1142.1,
+       4858.8
+      ],
+      [
+       5054.6,
+       1141.3,
+       4858.4
+      ],
+      [
+       5050.2,
+       1139,
+       4857.6
+      ],
+      [
+       5046,
+       1136.2,
+       4858.4
+      ],
+      [
+       5044.2,
+       1135.1,
+       4859.6
+      ],
+      [
+       5041.8,
+       1133.3,
+       4861.4
+      ],
+      [
+       5040,
+       1131.9,
+       4863.8
+      ],
+      [
+       5039,
+       1130.9,
+       4865.4
+      ],
+      [
+       5038.2,
+       1129,
+       4869.2
+      ],
+      [
+       5039,
+       1125.4,
+       4875
+      ],
+      [
+       5041.2,
+       1123.1,
+       4878.4
+      ],
+      [
+       5042,
+       1122.4,
+       4879.4
+      ],
+      [
+       5045.8,
+       1120.1,
+       4881.8
+      ],
+      [
+       5050.2,
+       1118,
+       4882.8
+      ],
+      [
+       5055.4,
+       1114.6,
+       4882
+      ],
+      [
+       5056.4,
+       1114.1,
+       4881.4
+      ],
+      [
+       5059.6,
+       1111.7,
+       4879.2
+      ],
+      [
+       5061.8,
+       1109.9,
+       4876.2
+      ],
+      [
+       5062.4,
+       1109.3,
+       4875.2
+      ],
+      [
+       5062.6,
+       1108.9,
+       4874.2
+      ],
+      [
+       5063.4,
+       1106.7,
+       4870
+      ],
+      [
+       5062.4,
+       1103.7,
+       4865.2
+      ],
+      [
+       5060.4,
+       1101.5,
+       4862.2
+      ],
+      [
+       5059.4,
+       1100.8,
+       4861
+      ],
+      [
+       5057.4,
+       1099.5,
+       4859.6
+      ],
+      [
+       5055.8,
+       1098.5,
+       4858.6
+      ],
+      [
+       5054.8,
+       1098.1,
+       4858.4
+      ],
+      [
+       5050.2,
+       1095.6,
+       4857.6
+      ],
+      [
+       5046.2,
+       1093,
+       4858.4
+      ],
+      [
+       5044.8,
+       1092.3,
+       4859.2
+      ],
+      [
+       5041.6,
+       1090,
+       4861.4
+      ],
+      [
+       5039,
+       1087.5,
+       4865.6
+      ],
+      [
+       5038.8,
+       1087,
+       4866.6
+      ],
+      [
+       5038.6,
+       1086.3,
+       4868.2
+      ],
+      [
+       5041.5,
+       1086.3,
+       4874.4
+      ],
+      [
+       5044.3,
+       1086.2,
+       4880.6
+      ],
+      [
+       5047.2,
+       1086.2,
+       4886.8
+      ],
+      [
+       5050,
+       1086.2,
+       4893
+      ]
+     ]
+    },
+    {
+     "title": "The Ledge",
+     "pos": [
+      5045,
+      1041.7,
+      5049
+     ],
+     "text": "Go straight on west to the edge of the floor and jump down, 19 yards. That hurts, so wait until everyone has full health.",
+     "drop": [
+      5045,
+      1022.8,
+      5053
+     ]
+    },
+    {
+     "at": "nythus",
+     "text": "Nythus stands straight ahead. At about 10% health he gives up, and a portal opens in front of him. It leads to the last boss, the Wild King, who is not on this map."
+    }
+   ]
+  }
+ ]
+}

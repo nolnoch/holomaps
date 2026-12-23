@@ -23,6 +23,8 @@ interface Config {
   margin?: number;
   /** Points on ground to keep although you cannot walk there from the entrance, such as halls behind a dive. */
   reach?: Vec3[];
+  /** Yards of water that still count as one pool, for lakes deeper than the usual 40. */
+  deepest?: number;
   /** For a `wmo`: leave out whatever is higher than this, such as bare rock far above the rooms. */
   top?: number;
   /** For a `wmo`: groups to leave out, such as a copy of the land outside that players in the dungeon cannot reach. */
@@ -61,7 +63,7 @@ if (!entrance) throw new Error(`${id}: the config has no entrance marker`);
 const nav = await buildNav(w, water, cfg.navRadius, land || cfg.placedOn || cfg.margin ? entrance.pos : undefined, { cs: cfg.navCell, lava, also: cfg.reach });
 const margin = cfg.terrain?.margin ?? cfg.margin, near = margin ? nearWalkable(nav.mesh, margin) : () => true, top = cfg.top ?? Infinity;
 const kept = (x: number, y: number, z: number) => y < top && near(x, y, z);
-const doc = new Document(), buf = doc.createBuffer(), scene = doc.createScene(id), floor = new Floor();
+const doc = new Document(), buf = doc.createBuffer(), scene = doc.createScene(id), floor = new Floor(cfg.deepest);
 const lo: Vec3 = [1e9, 1e9, 1e9], hi: Vec3 = [-1e9, -1e9, -1e9];
 const addMesh = (name: string, pos: Float32Array<ArrayBuffer>, idx: Uint32Array<ArrayBuffer>) => {
   const prim = doc.createPrimitive()
@@ -161,7 +163,7 @@ const routes = cfg.routes.map((rc) => {
 });
 
 const portals = w.portals.map((p) => ({ a: p.a, b: p.b, center: r2([0, 1, 2].map((k) => p.verts.reduce((s, v) => s + v[k], 0) / p.verts.length)) }));
-const data: Dungeon = { id, name: cfg.name, subtitle: cfg.subtitle, gameBuild: cfg.gameBuild, bounds: [r2(lo), r2(hi)], zones: cfg.zones, rooms, water: water.map((t) => r2([t.x, t.y, t.z])), portals, markers: cfg.markers, routes, sources: cfg.sources };
+const data: Dungeon = { id, name: cfg.name, subtitle: cfg.subtitle, gameBuild: cfg.gameBuild, deepest: cfg.deepest, bounds: [r2(lo), r2(hi)], zones: cfg.zones, rooms, water: water.map((t) => r2([t.x, t.y, t.z])), portals, markers: cfg.markers, routes, sources: cfg.sources };
 await doc.transform(weld(), prune());
 const glb = await new NodeIO().writeBinary(doc);
 mkdirSync(out, { recursive: true });

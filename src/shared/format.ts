@@ -17,6 +17,6 @@ export interface Stop {
 export interface Route { id: string; name: string; note: string; points: Vec3[]; stops: Stop[] }
 export interface Dungeon {
   id: string; name: string; subtitle: string; gameBuild: string; bounds: [Vec3, Vec3];
-  zones: Zone[]; rooms: Room[]; water: Vec3[] /* min corners of game water tiles */; portals: { a: number; b: number; center: Vec3 }[]; markers: Marker[]; routes: Route[];
+  zones: Zone[]; rooms: Room[]; water: Vec3[] /* min corners of game water tiles */; deepest?: number /* yards of water that still count as one pool, if more than the usual 40 */; portals: { a: number; b: number; center: Vec3 }[]; markers: Marker[]; routes: Route[];
   sources: { label: string; url: string }[];
 }

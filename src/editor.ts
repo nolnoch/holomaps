@@ -13,7 +13,7 @@ export async function createEditor({ d, base, gltf, panel, status, show, current
   const res = await fetch(`${base}navmesh.bin`);
   if (!res.ok) throw new Error('navmesh.bin is missing: rebuild the dungeon');
   const query = new NavMeshQuery(importNavMesh(new Uint8Array(await res.arrayBuffer())).navMesh, { maxNodes: 32768 });
-  const floor = new Floor(), geo = (name: string) => (gltf.scene.getObjectByName(name) as Mesh | undefined)?.geometry;
+  const floor = new Floor(d.deepest), geo = (name: string) => (gltf.scene.getObjectByName(name) as Mesh | undefined)?.geometry;
   for (const r of d.rooms) { const g = geo(r.node)!; floor.add(g.getAttribute('position').array, g.getIndex()!.array, r.id); }
   d.water.forEach(([x, y, z]) => floor.addWater({ x, y, z }));
 

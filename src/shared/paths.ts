@@ -11,6 +11,9 @@ export class Floor {
   private cells = new Map<string, number[]>();
   private water = new Map<string, WaterTile[]>();
   private size = 6;
+  /** deepest: water farther than this above a floor is taken for another storey's. */
+  private deepest: number;
+  constructor(deepest = 40) { this.deepest = deepest; }
 
   add(positions: ArrayLike<number>, indices: ArrayLike<number>, room: number) {
     for (let t = 0; t + 2 < indices.length; t += 3) {
@@ -62,7 +65,7 @@ export class Floor {
   /** Water surface over a floor at y, if any. */
   surface(x: number, y: number, z: number): number | undefined {
     for (const t of this.water.get(`${Math.floor(x / this.size)},${Math.floor(z / this.size)}`) ?? [])
-      if (x >= t.x && x <= t.x + LIQUID_CELL && z >= t.z && z <= t.z + LIQUID_CELL && t.y > y && t.y < y + 40) return t.y;
+      if (x >= t.x && x <= t.x + LIQUID_CELL && z >= t.z && z <= t.z + LIQUID_CELL && t.y > y && t.y < y + this.deepest) return t.y;
   }
 }
 const push = <T>(m: Map<string, T[]>, k: string, v: T) => { const a = m.get(k); if (a) a.push(v); else m.set(k, [v]); };
