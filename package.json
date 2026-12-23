@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "check": "tsc --noEmit",
-    "dungeon": "node tools/build-dungeon.ts"
+    "dungeon": "node tools/build-dungeon.ts",
+    "pictures": "node tools/render-pictures.ts"
   },
   "dependencies": {
     "@recast-navigation/generators": "0.44.0",

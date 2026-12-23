@@ -8,7 +8,7 @@ import type { Editor } from './editor.ts';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const status = (text: string) => { $('status').textContent = text; };
-const id = new URLSearchParams(location.search).get('d') ?? 'wailing-caverns';
+const id = new URLSearchParams(location.search).get('d')!; // index.html loads the viewer only for ?d=<id>
 const base = `${import.meta.env.BASE_URL}dungeons/${id}/`;
 
 // Every config in dungeons/ is on the menu. Only the names end up in the bundle.

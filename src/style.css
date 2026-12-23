@@ -1,20 +1,24 @@
 :root { --bg: #04090f; --ink: #e4f4fb; --dim: #8fb0c0; --line: #1d3a49; --panel: #07131bd9; --route: #7df3ff; --drop: #ff8a50; --zone: var(--route);
   font-family: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
 * { box-sizing: border-box; margin: 0; }
-body { height: 100vh; overflow: hidden; background: radial-gradient(ellipse at 50% 55%, #0b1d28 0, var(--bg) 70%); }
+body { background: var(--bg); }
+.map body { height: 100vh; overflow: hidden; background: radial-gradient(ellipse at 50% 55%, #0b1d28 0, var(--bg) 70%); }
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 [hidden] { display: none !important; }
 button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: .45rem .8rem; cursor: pointer; }
 button:hover { border-color: var(--route); }
-button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--route); outline-offset: 2px; }
+button:focus-visible, input:focus-visible, select:focus-visible, #where a:focus-visible { outline: 2px solid var(--route); outline-offset: 2px; }
 button[aria-pressed=true] { border-color: var(--route); color: var(--route); }
 button:disabled { opacity: .35; cursor: default; }
 
-#head { position: fixed; top: 1.4rem; left: 1.6rem; max-width: 22rem; pointer-events: none; }
+#head { position: fixed; top: 1.4rem; left: 1.6rem; max-width: min(25rem, calc(100vw - 3.2rem)); pointer-events: none; }
 #head h1 { font-size: 2rem; font-weight: 600; line-height: 1.1; text-wrap: balance; }
-#dungeon { font: inherit; color: var(--dim); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: .35rem .5rem; margin-bottom: .7rem; max-width: 100%; cursor: pointer; pointer-events: auto; }
-#dungeon:hover { border-color: var(--route); color: var(--ink); }
-#subtitle, #route-note { color: var(--dim); }
+#where { display: flex; gap: .4rem; margin-bottom: .7rem; }
+#where > * { font: inherit; color: var(--dim); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: .35rem .6rem; max-width: 100%; text-decoration: none; cursor: pointer; pointer-events: auto; }
+#where a { flex: none; }
+#where select { min-width: 0; }
+#where > :hover { border-color: var(--route); color: var(--ink); }
+#subtitle, #route-note { color: var(--dim); max-width: 22rem; }
 #routes { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 .5rem; pointer-events: auto; }
 
 #tools { position: fixed; top: 1.4rem; right: 1.6rem; display: flex; gap: .4rem; align-items: center; }
@@ -58,3 +62,11 @@ button:disabled { opacity: .35; cursor: default; }
   #editor:not([hidden]) ~ #status { left: 25rem; top: 1.4rem; bottom: auto; }
 }
 @media (max-width: 760px) { #head h1 { font-size: 1.4rem; } #tools { top: auto; bottom: 17rem; } #route-note { display: none; } }
+/* Phones: the card takes the full width with the arrows under it. The tools need a mouse or keyboard, or more room. */
+@media (max-width: 480px) {
+  #tools { display: none; }
+  #foot { left: 1rem; right: 1rem; bottom: .8rem; width: auto; transform: none; grid-template-columns: auto 1fr auto; align-items: center; }
+  #card { grid-column: 1 / -1; order: -1; min-height: 0; max-height: 42vh; overflow: auto; padding: .6rem .9rem .7rem; }
+  #card h2 { font-size: 1.3rem; } #stop-text, #stop-notes { font-size: 1rem; }
+  #prev, #next { height: 2.75rem; line-height: 1; padding: 0; } #next { order: 1; } #pips { grid-column: auto; }
+}

@@ -4,6 +4,8 @@ Second-monitor dungeon maps for World of Warcraft: Forever tanks. Each dungeon i
 
 So far: **Wailing Caverns**, **Shadowfang Keep** and **Excavation Site: Wetlands**. More dungeons are on the way.
 
+`/` is a landing page that explains the site and lists the dungeons, lowest level first. It is plain HTML: `vite.config.ts` writes the list into `index.html` from `dungeons/*.json` at build time, and the 3D code loads only for a map.
+
 ## Run it
 
 Needs Node 26 (see `.node-version`).
@@ -14,7 +16,7 @@ npm run dev      # dev server
 npm run build    # type check, then static site in dist/
 ```
 
-The menu at the top left switches dungeon. `?d=<dungeon-id>` links to one and `#<route>/<stop>` links to a stop.
+The menu at the top left of a map switches dungeon. `?d=<dungeon-id>` links to a map and `#<route>/<stop>` after it links to a stop.
 
 **Edit route** in the viewer lets you draw your own route: shift-click the floor to add a stop. The line follows walkable ground, and Export downloads it as JSON to add to the dungeon's config.
 
@@ -31,6 +33,15 @@ This reads `dungeons/<id>.json` (room names, colours, markers, routes), download
 - `dungeon.json`: rooms, markers and finished routes
 
 It exits with an error and a list of problems if a route leg doesn't connect, a jump is blocked by rock, or a marker is not on a floor.
+
+Then render its picture for the landing page:
+
+```sh
+npx playwright install chromium        # once
+npm run pictures wailing-caverns       # writes public/dungeons/<id>/picture.webp
+```
+
+Without an id, `npm run pictures` renders every dungeon's picture again, and the two larger ones in `public/pictures/`. The `subtitle` in the config should end in `levels <from>–<to>`, which sets the dungeon's place in the list.
 
 The config names one of two sources:
 

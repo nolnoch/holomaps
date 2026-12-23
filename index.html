@@ -3,40 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dungeon hologram</title>
+  <title>Holomaps: dungeon routes for new tanks</title>
+  <meta name="description" content="Step-by-step 3D dungeon maps that show new World of Warcraft: Forever tanks where to go next.">
+  <meta property="og:title" content="Holomaps: dungeon routes for new tanks">
+  <meta property="og:description" content="Step-by-step 3D dungeon maps that show new World of Warcraft: Forever tanks where to go next.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://holomaps.nolnoch.com/">
+  <meta property="og:image" content="https://holomaps.nolnoch.com/pictures/stop.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
+  <script>
+    // One document, two pages: ?d=<id> is the map viewer, anything else the landing page. Decided here so that neither flashes up first.
+    // The site used to open Wailing Caverns at /, so a bare #<route>/<stop> is an old link to it.
+    if (!new URLSearchParams(location.search).get('d') && /^#[\w-]+\/\d+$/.test(location.hash)) history.replaceState(null, '', '?d=wailing-caverns' + location.hash);
+    if (new URLSearchParams(location.search).get('d')) document.documentElement.className = 'map';
+  </script>
   <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/home.css">
 </head>
 <body>
-  <canvas id="view" aria-label="3D dungeon map"></canvas>
-  <div id="labels"></div>
-  <header id="head">
-    <select id="dungeon" aria-label="Dungeon"></select>
-    <h1 id="title"></h1>
-    <p id="subtitle"></p>
-    <div id="routes" role="group" aria-label="Route"></div>
-    <p id="route-note"></p>
-  </header>
-  <aside id="tools">
-    <div id="compass" title="North"><i></i><b>N</b></div>
-    <button id="t-overview" title="Show the whole dungeon (O)">Overview</button>
-    <button id="t-labels" title="Show or hide labels (L)" aria-pressed="true">Labels</button>
-    <button id="t-ceil" title="Show or hide ceilings (C)" aria-pressed="false">Ceilings</button>
-    <button id="t-edit" title="Draw your own route (E)" aria-pressed="false">Edit route</button>
-  </aside>
-  <section id="editor" hidden></section>
-  <footer id="foot">
-    <button id="prev" aria-label="Previous stop">‹</button>
-    <div id="card" aria-live="polite">
-      <h2 id="stop-title"></h2>
-      <p id="stop-meta"></p>
-      <p id="stop-text"></p>
-      <ul id="stop-notes"></ul>
-    </div>
-    <button id="next" aria-label="Next stop">›</button>
-    <ol id="pips"></ol>
-  </footer>
-  <p id="status" role="status"></p>
-  <script type="module" src="/src/main.ts"></script>
+  <div id="home">
+    <header class="hero">
+      <nav><a href="/" class="mark">Holomaps</a><a href="#dungeons">Dungeons</a><a href="#use">How to use</a></nav>
+      <div>
+        <h1>Learn the way through a dungeon, step by step</h1>
+        <p>Holomaps is for new tanks in World of Warcraft: Forever. When you tank, the group follows you, so you need to know where to go next. Put a map on your second monitor and follow the glowing line from the entrance to the last boss.</p>
+        <a href="#dungeons" class="go">Choose a dungeon</a>
+      </div>
+    </header>
+    <main>
+      <section id="dungeons">
+        <h2>Dungeons</h2>
+        <p>Open a map, or go straight to one of its routes. More dungeons are on the way.</p>
+        <ul class="list"><!-- dungeon list -->
+        </ul>
+      </section>
+      <section id="use">
+        <h2>How to use a map</h2>
+        <figure><img src="/pictures/stop.webp" alt="A map open at stop 4 of Wailing Caverns: the route line runs to Lord Pythas, with directions and boss notes on a card below." width="1600" height="900" loading="lazy"></figure>
+        <ol>
+          <li><h3>Look at the whole dungeon</h3><p>Each area has its own colour, and the stops are numbered in the order you reach them. Drag to turn the map and scroll to zoom.</p></li>
+          <li><h3>Go one stop at a time</h3><p>Press <kbd>→</kbd> for the next stop and <kbd>←</kbd> to go back. The map moves to that stretch of the route and lights up the rooms you walk through.</p></li>
+          <li><h3>Read the card before you pull</h3><p>It gives the way to the stop, the distance, and what to interrupt or avoid at a boss.</p></li>
+          <li><h3>Change the route if you like</h3><p>With Edit route you draw your own line. It stays on ground you can walk on.</p></li>
+        </ol>
+      </section>
+    </main>
+    <footer>
+      <p><strong>How accurate is it?</strong> Room shapes come from the game's own files. Most boss positions come from an older version of the game, so a boss may stand somewhere else in Forever. A stop marked “estimated spot” is a best guess.</p>
+      <p>Holomaps is a non-commercial fan project, not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft and its dungeon geometry are the property of Blizzard Entertainment, Inc. The code is on <a href="https://github.com/nolnoch/holomaps">GitHub</a>.</p>
+    </footer>
+  </div>
+  <div id="map">
+    <canvas id="view" aria-label="3D dungeon map"></canvas>
+    <div id="labels"></div>
+    <header id="head">
+      <div id="where"><a href="/">‹ All dungeons</a><select id="dungeon" aria-label="Dungeon"></select></div>
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+      <div id="routes" role="group" aria-label="Route"></div>
+      <p id="route-note"></p>
+    </header>
+    <aside id="tools">
+      <div id="compass" title="North"><i></i><b>N</b></div>
+      <button id="t-overview" title="Show the whole dungeon (O)">Overview</button>
+      <button id="t-labels" title="Show or hide labels (L)" aria-pressed="true">Labels</button>
+      <button id="t-ceil" title="Show or hide ceilings (C)" aria-pressed="false">Ceilings</button>
+      <button id="t-edit" title="Draw your own route (E)" aria-pressed="false">Edit route</button>
+    </aside>
+    <section id="editor" hidden></section>
+    <footer id="foot">
+      <button id="prev" aria-label="Previous stop">‹</button>
+      <div id="card" aria-live="polite">
+        <h2 id="stop-title"></h2>
+        <p id="stop-meta"></p>
+        <p id="stop-text"></p>
+        <ul id="stop-notes"></ul>
+      </div>
+      <button id="next" aria-label="Next stop">›</button>
+      <ol id="pips"></ol>
+    </footer>
+    <p id="status" role="status"></p>
+  </div>
+  <script type="module" src="/src/entry.ts"></script>
 </body>
 </html>
