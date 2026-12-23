@@ -1,0 +1,852 @@
+{
+ "name": "Blackrock Depths",
+ "subtitle": "Blackrock Mountain · levels 52–60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 8446058,
+ "margin": 25,
+ "top": -10,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "zones": [
+  {
+   "id": "jail",
+   "name": "Detention Block",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "ring",
+   "name": "Ring of Law & Shrine",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "east",
+   "name": "East Garrison",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "highway",
+   "name": "Dark Iron Highway",
+   "color": "#f87171"
+  },
+  {
+   "id": "vault",
+   "name": "Domicile & Black Vault",
+   "color": "#f472b6"
+  },
+  {
+   "id": "craft",
+   "name": "Hall of Crafting",
+   "color": "#34d399"
+  },
+  {
+   "id": "west",
+   "name": "West Garrison & Manufactory",
+   "color": "#a3e635"
+  },
+  {
+   "id": "bar",
+   "name": "The Grim Guzzler",
+   "color": "#fb923c"
+  },
+  {
+   "id": "chamber",
+   "name": "Enchantment & Foundry",
+   "color": "#c084fc"
+  },
+  {
+   "id": "tomb",
+   "name": "Summoners' Tomb",
+   "color": "#2dd4bf"
+  },
+  {
+   "id": "forge",
+   "name": "The Black Forge",
+   "color": "#ef4444"
+  },
+  {
+   "id": "seat",
+   "name": "Lyceum & Imperial Seat",
+   "color": "#fde047"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "West Cell Corridor",
+   "zone": "jail"
+  },
+  "1": {
+   "name": "East Cell Corridor",
+   "zone": "jail"
+  },
+  "2": {
+   "name": "Arena Approach",
+   "zone": "jail"
+  },
+  "3": {
+   "name": "Outer Ring, East",
+   "zone": "jail"
+  },
+  "4": {
+   "name": "Outer Ring, West",
+   "zone": "jail"
+  },
+  "5": {
+   "name": "Interrogation Rooms",
+   "zone": "jail"
+  },
+  "6": {
+   "name": "East Garrison",
+   "zone": "east"
+  },
+  "7": {
+   "name": "Under the Arena",
+   "zone": "ring"
+  },
+  "8": {
+   "name": "Ring of Law",
+   "zone": "ring"
+  },
+  "9": {
+   "name": "Arena Exit",
+   "zone": "ring"
+  },
+  "10": {
+   "name": "Arena Side Hall",
+   "zone": "ring"
+  },
+  "11": {
+   "name": "Shrine of Thaurissan",
+   "zone": "ring"
+  },
+  "12": {
+   "name": "Garrison Passage",
+   "zone": "east"
+  },
+  "13": {
+   "name": "Highway, West End",
+   "zone": "highway"
+  },
+  "14": {
+   "name": "Highway and Bridges",
+   "zone": "highway"
+  },
+  "15": {
+   "name": "West Garrison",
+   "zone": "west"
+  },
+  "16": {
+   "name": "The Black Anvil",
+   "zone": "highway"
+  },
+  "17": {
+   "name": "The Grim Guzzler",
+   "zone": "bar"
+  },
+  "18": {
+   "name": "Bar Door",
+   "zone": "bar"
+  },
+  "19": {
+   "name": "Guzzler Entrance",
+   "zone": "bar"
+  },
+  "20": {
+   "name": "Guzzler Side Room",
+   "zone": "bar"
+  },
+  "21": {
+   "name": "The Domicile",
+   "zone": "vault"
+  },
+  "22": {
+   "name": "Domicile Stairs",
+   "zone": "vault"
+  },
+  "23": {
+   "name": "Domicile Side Rooms",
+   "zone": "vault"
+  },
+  "24": {
+   "name": "Vault Antechamber",
+   "zone": "vault"
+  },
+  "25": {
+   "name": "Hall of Crafting",
+   "zone": "craft"
+  },
+  "26": {
+   "name": "Crafting Passage",
+   "zone": "craft"
+  },
+  "27": {
+   "name": "Chamber Passage",
+   "zone": "chamber"
+  },
+  "28": {
+   "name": "Chamber of Enchantment",
+   "zone": "chamber"
+  },
+  "29": {
+   "name": "Lower Highway",
+   "zone": "highway"
+  },
+  "30": {
+   "name": "Mold Foundry",
+   "zone": "chamber"
+  },
+  "31": {
+   "name": "The Black Forge",
+   "zone": "forge"
+  },
+  "32": {
+   "name": "Tomb Stairs",
+   "zone": "tomb"
+  },
+  "33": {
+   "name": "Lyceum Stairs",
+   "zone": "tomb"
+  },
+  "34": {
+   "name": "The Iron Hall",
+   "zone": "seat"
+  },
+  "35": {
+   "name": "The Imperial Seat",
+   "zone": "seat"
+  },
+  "36": {
+   "name": "Lava Tunnel",
+   "zone": "forge"
+  },
+  "38": {
+   "name": "The Manufactory",
+   "zone": "west"
+  },
+  "39": {
+   "name": "Manufactory Dome",
+   "zone": "west"
+  },
+  "40": {
+   "name": "Manufactory Exit",
+   "zone": "west"
+  },
+  "41": {
+   "name": "Summoners' Tomb",
+   "zone": "tomb"
+  },
+  "42": {
+   "name": "The Lyceum",
+   "zone": "seat"
+  },
+  "43": {
+   "name": "Highway Tunnel",
+   "zone": "highway"
+  },
+  "44": {
+   "name": "West Garrison Passage",
+   "zone": "west"
+  },
+  "45": {
+   "name": "Entry Hall",
+   "zone": "jail"
+  },
+  "46": {
+   "name": "Detention Block",
+   "zone": "jail"
+  },
+  "47": {
+   "name": "The Black Vault",
+   "zone": "vault"
+  }
+ },
+ "sources": [
+  {
+   "label": "ExpCarry: BRD keys, quests, routes and bosses (WoW: Forever)",
+   "url": "https://expcarry.com/wow-forever-brd-keys-quest-routes-bosses"
+  },
+  {
+   "label": "LePreStore: Blackrock Depths guide",
+   "url": "https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-blackrock-depths-guide/"
+  },
+  {
+   "label": "LFCarry: Blackrock Depths guide",
+   "url": "https://lfcarry.com/guides/wow-forever-blackrock-depths-guide"
+  },
+  {
+   "label": "AllThings.How: Blackrock Depths",
+   "url": "https://allthings.how/wow-forever-blackrock-depths/"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -456.9,
+    -68.1,
+    34.1
+   ],
+   "notes": []
+  },
+  {
+   "id": "gerstahn",
+   "name": "High Interrogator Gerstahn",
+   "kind": "boss",
+   "pos": [
+    -310.6,
+    -70.3,
+    -146.3
+   ],
+   "notes": [
+    "Psychic Scream fears the group: clear the corridor outside her room first."
+   ]
+  },
+  {
+   "id": "roccor",
+   "name": "Lord Roccor",
+   "kind": "boss",
+   "pos": [
+    -615.5,
+    -83.6,
+    -267.4
+   ],
+   "notes": [
+    "Patrols the ring outside the arena, so he may meet you on the way.",
+    "Ground Tremor stuns everyone near him."
+   ]
+  },
+  {
+   "id": "grebmar",
+   "name": "Houndmaster Grebmar",
+   "kind": "boss",
+   "pos": [
+    -607.7,
+    -84.5,
+    -174.8
+   ],
+   "notes": [
+    "Under the arena with a pack of dogs. Most groups skip him."
+   ]
+  },
+  {
+   "id": "ring",
+   "name": "Ring of Law",
+   "kind": "boss",
+   "pos": [
+    -596.6,
+    -54.1,
+    -188.8
+   ],
+   "notes": [
+    "Waves of beasts come first, then one of six random bosses.",
+    "The gates stay shut until the last fight is over."
+   ]
+  },
+  {
+   "id": "loregrain",
+   "name": "Pyromancer Loregrain",
+   "kind": "boss",
+   "pos": [
+    -530.2,
+    -43,
+    -243.9
+   ],
+   "notes": [
+    "Comes with two adds: pick them up at once.",
+    "Interrupt Molten Blast."
+   ]
+  },
+  {
+   "id": "stilgiss",
+   "name": "Warder Stilgiss & Verek",
+   "kind": "boss",
+   "pos": [
+    -823.4,
+    -50.1,
+    -342.3
+   ],
+   "notes": [
+    "One fight: hold the warder and his hound together."
+   ]
+  },
+  {
+   "id": "fineous",
+   "name": "Fineous Darkvire",
+   "kind": "boss",
+   "pos": [
+    -963.3,
+    -71.7,
+    -343.7
+   ],
+   "notes": [
+    "Patrols the hall. Clear one end and wait for him there.",
+    "Interrupt Holy Light."
+   ]
+  },
+  {
+   "id": "incendius",
+   "name": "Lord Incendius",
+   "kind": "boss",
+   "pos": [
+    -893.5,
+    -71.9,
+    -267.1
+   ],
+   "notes": [
+    "He knocks you back: keep the lava edge out of your line.",
+    "The Black Anvil stands behind him."
+   ]
+  },
+  {
+   "id": "baelgar",
+   "name": "Bael'Gar",
+   "kind": "boss",
+   "pos": [
+    -702.4,
+    -72,
+    184.5
+   ],
+   "notes": [
+    "He spawns adds during the fight: pick each one up."
+   ]
+  },
+  {
+   "id": "angerforge",
+   "name": "General Angerforge",
+   "kind": "boss",
+   "pos": [
+    -652.4,
+    -60,
+    21.4
+   ],
+   "notes": [
+    "Starts with weak militia. At 40% he calls reservists and medics: interrupt the medics' heals.",
+    "Clear the area before the pull."
+   ]
+  },
+  {
+   "id": "argelmach",
+   "name": "Golem Lord Argelmach",
+   "kind": "boss",
+   "pos": [
+    -846.8,
+    -53.6,
+    16.3
+   ],
+   "notes": [
+    "Pulls every technician and golem still alive in the Manufactory: clear it first.",
+    "Two golem guards fight beside him. He casts Chain Lightning."
+   ]
+  },
+  {
+   "id": "ribbly",
+   "name": "Ribbly Screwspigot",
+   "kind": "boss",
+   "pos": [
+    -878.5,
+    -49.7,
+    -167.7
+   ],
+   "notes": [
+    "Optional. Friendly until someone talks to him, then he and his cronies attack."
+   ]
+  },
+  {
+   "id": "hurley",
+   "name": "Hurley Blackbreath",
+   "kind": "rare",
+   "pos": [
+    -878.1,
+    -49.8,
+    -153.1
+   ],
+   "notes": [
+    "Optional. He comes when all three Thunderbrew kegs in the side room are broken."
+   ]
+  },
+  {
+   "id": "plugger",
+   "name": "Plugger Spazzring",
+   "kind": "boss",
+   "pos": [
+    -888.5,
+    -43,
+    -177.9
+   ],
+   "notes": [
+    "Barkeeper: sells the Dark Iron Ale Mugs for Private Rocknot."
+   ]
+  },
+  {
+   "id": "rocknot",
+   "name": "Private Rocknot",
+   "kind": "npc",
+   "pos": [
+    -891.2,
+    -43.6,
+    -197.9
+   ],
+   "notes": [
+    "Bring him six Dark Iron Ale Mugs, two at a time."
+   ]
+  },
+  {
+   "id": "nagmara",
+   "name": "Mistress Nagmara",
+   "kind": "npc",
+   "pos": [
+    -867.1,
+    -43.7,
+    -201.3
+   ],
+   "notes": [
+    "Her Love Potion quest also opens the back door."
+   ]
+  },
+  {
+   "id": "phalanx",
+   "name": "Phalanx",
+   "kind": "boss",
+   "pos": [
+    -869,
+    -43.7,
+    -225
+   ],
+   "notes": [
+    "Turns hostile when Rocknot breaks the door. Fight him down the ramp, away from the bar."
+   ]
+  },
+  {
+   "id": "flamelash",
+   "name": "Ambassador Flamelash",
+   "kind": "boss",
+   "pos": [
+    -1009.8,
+    -61.3,
+    -239
+   ],
+   "notes": [
+    "Everyone inside before the pull.",
+    "Burning Spirits make him stronger when they reach him: kill them on the way."
+   ]
+  },
+  {
+   "id": "panzor",
+   "name": "Panzor the Invincible",
+   "kind": "rare",
+   "pos": [
+    -1135.5,
+    -74.9,
+    -163
+   ],
+   "notes": [
+    "Rare spawn. He reflects spells: casters stop while it is up."
+   ]
+  },
+  {
+   "id": "seven",
+   "name": "The Seven (Doom'rel)",
+   "kind": "boss",
+   "pos": [
+    -1281.1,
+    -78.1,
+    -282.2
+   ],
+   "notes": [
+    "Seven bosses, one after another on a timer: the next joins whether or not the last one is dead.",
+    "Gloom'rel drops threat: be ready to taunt."
+   ]
+  },
+  {
+   "id": "magmus",
+   "name": "Magmus",
+   "kind": "boss",
+   "pos": [
+    -1380.7,
+    -92,
+    -659.3
+   ],
+   "notes": [
+    "The statues along the walls breathe fire: stand between them.",
+    "War Stomp stuns everyone near him."
+   ]
+  },
+  {
+   "id": "emperor",
+   "name": "Emperor Dagran Thaurissan",
+   "kind": "boss",
+   "pos": [
+    -1380.2,
+    -87.6,
+    -831.6
+   ],
+   "notes": [
+    "Interrupt Princess Moira's heals. For the rescue quest she must stay alive.",
+    "Hand of Thaurissan stuns. Avatar of Flame lasts 10 s."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "prison",
+   "name": "Prison and arena",
+   "note": "The first half, with no key needed. It ends at the statue that gives the Shadowforge Key, for groups on that quest.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. The Detention Block is straight ahead; the gate on the left leads to the highway and the garrison."
+    },
+    {
+     "at": "gerstahn",
+     "text": "Straight ahead into the Detention Block, then right and through the interrogation rooms. She carries the Prison Cell Key for the cells around her."
+    },
+    {
+     "at": "roccor",
+     "text": "Back through the hub, then right and down into the ring around the arena."
+    },
+    {
+     "at": "ring",
+     "text": "Back up out of the ring and through the open gate into the arena. Stand on the grate in the centre and get the group inside before the event starts."
+    },
+    {
+     "at": "loregrain",
+     "text": "Out by the gate that opens, up the garrison stairs and around the upper level of the arena to the shrine."
+    },
+    {
+     "at": "stilgiss",
+     "text": "Over the bridge above the highway and through the Domicile. Take the stairs back on the left, then follow the ledge above Lord Incendius to the vault."
+    },
+    {
+     "at": "fineous",
+     "text": "Back to the ledge and right, into the Hall of Crafting. For the Shadowforge Key quest he drops the hammer Ironfel."
+    },
+    {
+     "title": "Ironfel Statue",
+     "pos": [
+      -529,
+      -43,
+      -242.5
+     ],
+     "text": "Back the way you came to the Shrine. Use Ironfel on Franclorn's statue to get the Shadowforge Key."
+    }
+   ]
+  },
+  {
+   "id": "emperor",
+   "name": "Emperor run",
+   "note": "Straight to the Emperor. Someone needs the Shadowforge Key, or a Rogue who can pick its locks.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. The Detention Block is straight ahead; the gate on the left leads to the highway and the garrison."
+    },
+    {
+     "title": "Shadowforge Gate",
+     "pos": [
+      -496.4,
+      -70.3,
+      16
+     ],
+     "text": "Turn left at the entrance. This gate needs the Shadowforge Key or a Rogue with lockpicking; one holder is enough."
+    },
+    {
+     "title": "East Garrison Door",
+     "pos": [
+      -560.5,
+      -60.1,
+      -51.8
+     ],
+     "text": "Through the second gate on the right and up. Both this gate and this door are locked too."
+    },
+    {
+     "title": "Shadowforge Lock",
+     "pos": [
+      -612,
+      -60,
+      -49
+     ],
+     "text": "Turn the lock with the key. It closes the giant doors on the highway, and their top is your bridge to the West Garrison. Bael'Gar and Lord Incendius are cut off by road from here on."
+    },
+    {
+     "at": "angerforge",
+     "text": "Across the bridge into the West Garrison, then left down the stairs."
+    },
+    {
+     "at": "argelmach",
+     "text": "North through the Manufactory. Clear both sides on the way."
+    },
+    {
+     "title": "The Grim Guzzler",
+     "pos": [
+      -845,
+      -49.7,
+      -165
+     ],
+     "text": "Leave the patrons alone: killing them or stealing anything angers the whole bar. Ribbly, Hurley and Plugger are optional."
+    },
+    {
+     "at": "rocknot",
+     "text": "Up to the bar. Buy six Dark Iron Ale Mugs from Plugger and hand them to him two at a time until he breaks the back door."
+    },
+    {
+     "at": "phalanx",
+     "text": "Phalanx guards the back door and turns on you when it opens."
+    },
+    {
+     "at": "flamelash",
+     "text": "Through the back door, around the upper ledge and across to his chamber. Clear the chamber first."
+    },
+    {
+     "at": "seven",
+     "text": "Into the Summoners' Tomb. The door shuts behind you. Talk to Doom'rel to start; miners who want the smelting quest talk to Gloom'rel first."
+    },
+    {
+     "title": "First Brazier",
+     "pos": [
+      -1330.1,
+      -88.9,
+      -508.9
+     ],
+     "text": "The Lyceum. Packs respawn fast, so don't clear it all: stay together along one wall. Kill two Flame Keepers for their torches and light this brazier."
+    },
+    {
+     "title": "Second Brazier",
+     "pos": [
+      -1431.1,
+      -88.9,
+      -508.9
+     ],
+     "text": "Light the brazier on the other side. With both lit, the far doors open."
+    },
+    {
+     "at": "magmus",
+     "text": "Through the golem doors into the Iron Hall."
+    },
+    {
+     "at": "emperor",
+     "text": "Through the throne room doors. Clear the whole room before you pull him."
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss. Do the highway bosses before you turn the Shadowforge Lock, because it shuts the road.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. The Detention Block is straight ahead; the gate on the left leads to the highway and the garrison."
+    },
+    {
+     "at": "gerstahn",
+     "text": "Straight ahead into the Detention Block, then right and through the interrogation rooms. She carries the Prison Cell Key for the cells around her."
+    },
+    {
+     "at": "roccor",
+     "text": "Back through the hub, then right and down into the ring around the arena."
+    },
+    {
+     "at": "grebmar",
+     "text": "Optional. In the pit under the arena."
+    },
+    {
+     "at": "ring",
+     "text": "Back up out of the ring and through the open gate into the arena. Stand on the grate in the centre and get the group inside before the event starts."
+    },
+    {
+     "at": "loregrain",
+     "text": "Out by the gate that opens, up the garrison stairs and around the upper level of the arena to the shrine."
+    },
+    {
+     "at": "stilgiss",
+     "text": "Over the bridge above the highway and through the Domicile. Take the stairs back on the left, then follow the ledge above Lord Incendius to the vault."
+    },
+    {
+     "at": "fineous",
+     "text": "Back to the ledge and right, into the Hall of Crafting. For the Shadowforge Key quest he drops the hammer Ironfel."
+    },
+    {
+     "at": "incendius",
+     "text": "Down to the highway from the hall, then along the walkway to the platform over the lava."
+    },
+    {
+     "at": "baelgar",
+     "text": "Follow the highway all the way to its west end. Stay on the road."
+    },
+    {
+     "title": "Shadowforge Lock",
+     "pos": [
+      -612,
+      -60,
+      -49
+     ],
+     "text": "Back along the road, through the Shadowforge Gate on the left and the East Garrison Door. Turn the lock with the key. It closes the giant doors on the highway, and their top is your bridge to the West Garrison. Bael'Gar and Lord Incendius are cut off by road from here on."
+    },
+    {
+     "at": "angerforge",
+     "text": "Across the bridge into the West Garrison, then left down the stairs."
+    },
+    {
+     "at": "argelmach",
+     "text": "North through the Manufactory. Clear both sides on the way."
+    },
+    {
+     "title": "The Grim Guzzler",
+     "pos": [
+      -845,
+      -49.7,
+      -165
+     ],
+     "text": "Leave the patrons alone: killing them or stealing anything angers the whole bar. Ribbly, Hurley and Plugger are optional."
+    },
+    {
+     "at": "rocknot",
+     "text": "Up to the bar. Buy six Dark Iron Ale Mugs from Plugger and hand them to him two at a time until he breaks the back door."
+    },
+    {
+     "at": "phalanx",
+     "text": "Phalanx guards the back door and turns on you when it opens."
+    },
+    {
+     "at": "flamelash",
+     "text": "Through the back door, around the upper ledge and across to his chamber. Clear the chamber first."
+    },
+    {
+     "at": "panzor",
+     "text": "Next hall, the Mold Foundry. If he is not up, walk on."
+    },
+    {
+     "at": "seven",
+     "text": "Into the Summoners' Tomb. The door shuts behind you. Talk to Doom'rel to start; miners who want the smelting quest talk to Gloom'rel first."
+    },
+    {
+     "title": "First Brazier",
+     "pos": [
+      -1330.1,
+      -88.9,
+      -508.9
+     ],
+     "text": "The Lyceum. Packs respawn fast, so don't clear it all: stay together along one wall. Kill two Flame Keepers for their torches and light this brazier."
+    },
+    {
+     "title": "Second Brazier",
+     "pos": [
+      -1431.1,
+      -88.9,
+      -508.9
+     ],
+     "text": "Light the brazier on the other side. With both lit, the far doors open."
+    },
+    {
+     "at": "magmus",
+     "text": "Through the golem doors into the Iron Hall."
+    },
+    {
+     "at": "emperor",
+     "text": "Through the throne room doors. Clear the whole room before you pull him."
+    }
+   ]
+  }
+ ]
+}

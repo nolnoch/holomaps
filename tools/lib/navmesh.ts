@@ -1,18 +1,18 @@
 // Walkable-surface navmesh (Recast) over a WMO's collidable triangles and water surfaces (players swim), in app-frame yards.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { exportNavMesh, floodFillPruneNavMesh, importNavMesh, init, NavMeshQuery, type NavMesh } from 'recast-navigation';
+import { Detour, exportNavMesh, importNavMesh, init, NavMeshQuery, type NavMesh } from 'recast-navigation';
 import { generateSoloNavMesh } from 'recast-navigation/generators';
 import type { Vec3 } from '../../src/shared/format.ts';
-import { LIQUID_CELL, nearest, type WaterTile } from '../../src/shared/paths.ts';
+import { Floor, LIQUID_CELL, nearest, type WaterTile } from '../../src/shared/paths.ts';
 import { TRI_COLLISION, TRI_DETAIL, TRI_RENDER, type Wmo } from './wmo.ts';
 
 export const collidable = (f: number) => !!(f & TRI_COLLISION) || (!!(f & TRI_RENDER) && !(f & TRI_DETAIL));
 export const NODES = 32768;
 
 /** radius is how far the walkable area stays from walls. The cache file name is a hash of the geometry and every setting.
- *  With `start`, ground that cannot be reached from there is switched off. */
-export async function buildNav(w: Wmo, water: WaterTile[], radius: number, start?: Vec3, { cs = 0.4, slope = 50, climb = 1 } = {}): Promise<{ data: Uint8Array; mesh: NavMesh; query: NavMeshQuery }> {
+ *  Ground under lava is switched off. With `start`, so is ground that cannot be reached from there. */
+export async function buildNav(w: Wmo, water: WaterTile[], radius: number, start?: Vec3, { cs = 0.4, slope = 50, climb = 1, lava = [] as WaterTile[] } = {}): Promise<{ data: Uint8Array; mesh: NavMesh; query: NavMeshQuery }> {
   await init();
   const pos: number[] = [], idx: number[] = [];
   for (const g of w.groups) {
@@ -38,10 +38,20 @@ export async function buildNav(w: Wmo, water: WaterTile[], radius: number, start
     writeFileSync(cache, exportNavMesh(r.navMesh));
   }
   const mesh = importNavMesh(new Uint8Array(readFileSync(cache))).navMesh, query = new NavMeshQuery(mesh, { maxNodes: NODES });
+  if (lava.length) {
+    const hot = new Floor(); lava.forEach((t) => hot.addWater(t));
+    eachPoly(mesh, (ref, p) => { const c = [0, 1, 2].map((k) => p.reduce((s, v) => s + v[k], 0) / p.length); if (hot.surface(c[0], c[1], c[2]) !== undefined) mesh.setPolyFlags(ref, 0); });
+  }
   if (start) {
     const s = nearest(query, start);
     if (!s) throw new Error(`the entrance ${start} is not on walkable ground`);
-    floodFillPruneNavMesh(mesh, [s.ref]);
+    const on = new Set<number>(), seen = new Set([s.ref]), open = [s.ref];
+    eachPoly(mesh, (ref) => on.add(ref));
+    while (open.length) {
+      const { poly, tile } = mesh.getTileAndPolyByRefUnsafe(open.pop()!);
+      for (let i = poly.firstLink(); i !== Detour.DT_NULL_LINK; i = tile.links(i).next()) { const r = tile.links(i).ref(); if (on.has(r) && !seen.has(r)) { seen.add(r); open.push(r); } }
+    }
+    on.forEach((ref) => { if (!seen.has(ref)) mesh.setPolyFlags(ref, 0); });
   }
   return { data: exportNavMesh(mesh), mesh, query };
 }
@@ -66,12 +76,17 @@ export function nearWalkable(mesh: NavMesh, reach: number): (x: number, y: numbe
 /** Outlines of all polygons that are switched on. */
 export function walkable(mesh: NavMesh): Vec3[][] {
   const out: Vec3[][] = [];
+  eachPoly(mesh, (_, p) => out.push(p));
+  return out;
+}
+
+/** Calls f with the reference and the outline of every polygon that is switched on. */
+function eachPoly(mesh: NavMesh, f: (ref: number, outline: Vec3[]) => void) {
   for (let i = 0; i < mesh.getMaxTiles(); i++) {
     const tile = mesh.getTile(i), n = tile?.header()?.polyCount() ?? 0;
     for (let p = 0; p < n; p++) {
       const poly = tile.polys(p);
-      if (poly.flags()) out.push(Array.from({ length: poly.vertCount() }, (_, k) => { const v = poly.verts(k) * 3; return [tile.verts(v), tile.verts(v + 1), tile.verts(v + 2)] as Vec3; }));
+      if (poly.flags()) f(mesh.getPolyRefBase(tile) | p, Array.from({ length: poly.vertCount() }, (_, k) => { const v = poly.verts(k) * 3; return [tile.verts(v), tile.verts(v + 1), tile.verts(v + 2)] as Vec3; }));
     }
   }
-  return out;
 }

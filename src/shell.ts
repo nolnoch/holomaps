@@ -52,5 +52,10 @@ export function makeShell(gltf: GLTF, d: Dungeon) {
     water.material = new THREE.MeshBasicMaterial({ color: 0x2f7dff, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
     group.add(water);
   }
+  const lava = gltf.scene.getObjectByName('lava') as THREE.Mesh | undefined;
+  if (lava) {
+    lava.material = new THREE.MeshBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+    group.add(lava);
+  }
   return { group, rooms, water };
 }

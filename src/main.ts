@@ -58,7 +58,7 @@ async function start() {
   controls.addEventListener('start', () => { fly = undefined; });
 
   // ---- labels and marker poles ----
-  interface Label { el: HTMLDivElement; pos: THREE.Vector3; stop?: number; zone?: boolean }
+  interface Label { el: HTMLDivElement; pos: THREE.Vector3; stop?: number; zone?: boolean; sizes: Map<string, [number, number]> }
   let labels: Label[] = [];
   const poles = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthTest: false, blending: THREE.AdditiveBlending }));
   poles.renderOrder = 9; poles.frustumCulled = false; scene.add(poles);
@@ -66,8 +66,9 @@ async function start() {
     labels = []; $('labels').textContent = '';
     const pos: number[] = [], col: number[] = [];
     const add = (text: string, p: Vec3, color: string, cls: string, stop?: number, height = 12) => {
-      const el = document.createElement('div'); el.textContent = text; el.className = cls; el.style.setProperty('--c', color); $('labels').append(el);
-      labels.push({ el, pos: new THREE.Vector3(p[0], p[1] + height, p[2]), stop, zone: cls === 'zone' });
+      const el = document.createElement('div'); el.textContent = text; el.className = cls;
+      if (stop) { const name = document.createElement('span'); name.textContent = text.slice(String(stop).length); el.replaceChildren(String(stop), name); } el.style.setProperty('--c', color); $('labels').append(el);
+      labels.push({ el, pos: new THREE.Vector3(p[0], p[1] + height, p[2]), stop, zone: cls === 'zone', sizes: new Map() });
       if (cls === 'zone') return;
       const c = new THREE.Color(color); pos.push(p[0], p[1], p[2], p[0], p[1] + height, p[2]); col.push(c.r, c.g, c.b, c.r, c.g, c.b);
     };
@@ -89,7 +90,11 @@ async function start() {
       let hide = !showLabels || v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || (!!l.zone && step !== 0);
       if (!hide) {
         l.el.hidden = false;
-        const w = l.el.offsetWidth, h = l.el.offsetHeight, ax = ((v.x + 1) / 2) * W; let x = ax - w / 2, y = ((1 - v.y) / 2) * H - h, tries = 0;
+        // On the overview, a stop whose name finds no room near its place shows only its number, so the labels don't bury the map.
+        l.el.classList.remove('short');
+        let [w, h] = size(l); const ax = ((v.x + 1) / 2) * W; let x = 0, y = 0, tries = 0;
+        const start = () => { x = ax - w / 2; y = ((1 - v.y) / 2) * H - h; tries = 0; };
+        start();
         const now = l.stop === step && step > 0; // the current stop's label always shows, whole
         if (now) { x = Math.max(0, Math.min(W - w, x)); y = Math.max(0, y); }
         // Step out of a panel by the shortest way that stays on screen: always moving up could end on its far side.
@@ -98,13 +103,17 @@ async function start() {
           if (to.length) [x, y] = to.reduce((m, n) => (Math.hypot(n[0] - x, n[1] - y) < Math.hypot(m[0] - x, m[1] - y) ? n : m));
         }
         const hit = () => taken.find((t) => x < t[2] && x + w > t[0] && y < t[3] && y + h > t[1]);
-        for (let t = hit(); t && tries < 6; t = hit(), tries++) { if (taken.indexOf(t) < hud) { tries = 6; break; } y = t[1] - h - 2; }
+        const climb = () => { for (let t = hit(); t && tries < 6; t = hit(), tries++) { if (taken.indexOf(t) < hud) { tries = 6; break; } y = t[1] - h - 2; } };
+        climb();
+        if (!step && l.stop && tries > 1) { l.el.classList.add('short'); [w, h] = size(l); start(); climb(); }
         if (tries === 6 || (!now && taken.slice(0, hud).some((t) => ax < t[2] && ax > t[0] && ((1 - v.y) / 2) * H < t[3] && ((1 - v.y) / 2) * H > t[1])) || (l.zone && tries > 0)) hide = true;
         else { taken.push([x, y, x + w, y + h]); l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; }
       }
       l.el.hidden = hide;
     }
   }
+  /** Measured once per look, so that placing labels doesn't make the browser lay the page out again on every frame. */
+  const size = (l: Label) => { let s = l.sizes.get(l.el.className); if (!s) { const r = l.el.getBoundingClientRect(); l.sizes.set(l.el.className, (s = [Math.ceil(r.width), Math.ceil(r.height)])); } return s; };
   const rank = (l: Label) => (l.stop === step && step ? 0 : l.stop !== undefined ? 1 : l.zone ? 3 : 2);
 
   // ---- route and steps ----

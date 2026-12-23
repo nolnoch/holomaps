@@ -15,6 +15,10 @@ interface Config {
   wmo?: number;
   /** The terrain map (WDT) that `wmo` stands on, if it is not a map of its own. */
   placedOn?: number;
+  /** For a `wmo`: leave out whatever is farther than this many yards from ground you can reach from the entrance. */
+  margin?: number;
+  /** For a `wmo`: leave out whatever is higher than this, such as bare rock far above the rooms. */
+  top?: number;
   terrain?: { wdt: number; rooms: TerrainRoom[]; margin: number /* yards of scenery kept around the ground you can reach from the entrance */ };
   zones: Zone[]; rooms: Record<string, { name: string; zone: string; outside?: boolean }>; markers: Marker[]; sources: Dungeon['sources'];
   routes: RouteConfig[];
@@ -28,19 +32,22 @@ const r2 = (p: ArrayLike<number>): Vec3 => [0, 1, 2].map((k) => Math.round(p[k] 
 
 if (!cfg.wmo === !cfg.terrain) throw new Error(`${id}: the config needs either "wmo" or "terrain"`);
 const land = cfg.terrain && await loadAdt(cfg.terrain.wdt, cfg.terrain.rooms), w = land ?? await (cfg.placedOn ? loadPlacedWmo(cfg.placedOn, cfg.wmo!) : loadWmo(cfg.wmo!));
-const water: WaterTile[] = land?.water ?? w.groups.flatMap((g) => {
-  const L = g.liquid; if (!L || cfg.rooms[g.index]?.outside) return [];
-  return Array.from(L.tiles).flatMap((t, i): WaterTile[] => {
+const LAVA = 7;
+const liquid = (lava: boolean) => w.groups.flatMap((g) => {
+  const L = g.liquid; if (!L || (L.type === LAVA) !== lava || cfg.rooms[g.index]?.outside) return [];
+  return Array.from(L.tiles).flatMap((t, i): (WaterTile & { corners: number[] })[] => {
     if ((t & 15) === 15) return [];
     const tx = i % (L.nx - 1), ty = Math.floor(i / (L.nx - 1));
-    return [{ x: L.corner[0] + tx * LIQUID_CELL, z: L.corner[2] - (ty + 1) * LIQUID_CELL, y: L.heights[tx + ty * L.nx] }];
+    return [{ x: L.corner[0] + tx * LIQUID_CELL, z: L.corner[2] - (ty + 1) * LIQUID_CELL, y: L.heights[tx + ty * L.nx], corners: [[0, 1], [0, 0], [1, 0], [1, 1]].map(([i, j]) => L.heights[tx + i + (ty + j) * L.nx]) }];
   });
 });
+const water: WaterTile[] = land?.water ?? liquid(false), lava = land ? [] : liquid(true);
 // Terrain runs on far behind the hills: keep only what stands near ground a player can reach from the entrance.
 const entrance = cfg.markers.find((m) => m.kind === 'entrance');
 if (!entrance) throw new Error(`${id}: the config has no entrance marker`);
-const nav = await buildNav(w, water, cfg.navRadius, land || cfg.placedOn ? entrance.pos : undefined, { cs: cfg.navCell });
-const kept = cfg.terrain ? nearWalkable(nav.mesh, cfg.terrain.margin) : () => true;
+const nav = await buildNav(w, water, cfg.navRadius, land || cfg.placedOn || cfg.margin ? entrance.pos : undefined, { cs: cfg.navCell, lava });
+const margin = cfg.terrain?.margin ?? cfg.margin, near = margin ? nearWalkable(nav.mesh, margin) : () => true, top = cfg.top ?? Infinity;
+const kept = (x: number, y: number, z: number) => y < top && near(x, y, z);
 const doc = new Document(), buf = doc.createBuffer(), scene = doc.createScene(id), floor = new Floor();
 const lo: Vec3 = [1e9, 1e9, 1e9], hi: Vec3 = [-1e9, -1e9, -1e9];
 const addMesh = (name: string, pos: Float32Array<ArrayBuffer>, idx: Uint32Array<ArrayBuffer>) => {
@@ -78,13 +85,13 @@ for (const g of w.groups) {
 for (const id of Object.keys(cfg.rooms)) if (!w.groups[+id]) problems.push(`config names room ${id}, which does not exist`);
 water.forEach((t) => floor.addWater(t));
 // Game water runs on under the rock. Draw only the parts with a floor below, in thirds of a tile.
-const quads = water.flatMap((t) => Array.from({ length: 9 }, (_, i) => ({ x: t.x + ((i % 3) * LIQUID_CELL) / 3, y: t.y, z: t.z + (Math.floor(i / 3) * LIQUID_CELL) / 3 })))
-  .filter((q) => { const f = floor.at(q.x + LIQUID_CELL / 6, q.y, q.z + LIQUID_CELL / 6); return f && f.depth > 0 && Math.abs(f.y - q.y) < 0.1; });
-if (quads.length) {
-  const s = LIQUID_CELL / 3;
-  addMesh('water', Float32Array.from(quads.flatMap((t) => [t.x, t.y, t.z, t.x, t.y, t.z + s, t.x + s, t.y, t.z + s, t.x + s, t.y, t.z])),
-    Uint32Array.from(quads.flatMap((_, i) => [0, 1, 2, 0, 2, 3].map((k) => i * 4 + k))));
-}
+const drawQuads = (name: string, corners: Vec3[][]) => { if (corners.length) addMesh(name, Float32Array.from(corners.flat(2)), Uint32Array.from(corners.flatMap((_, i) => [0, 1, 2, 0, 2, 3].map((k) => i * 4 + k)))); };
+const square = (x: number, z: number, s: number, y: number[]): Vec3[] => [[x, y[0], z], [x, y[1], z + s], [x + s, y[2], z + s], [x + s, y[3], z]];
+drawQuads('water', water.flatMap((t) => Array.from({ length: 9 }, (_, i) => ({ x: t.x + ((i % 3) * LIQUID_CELL) / 3, y: t.y, z: t.z + (Math.floor(i / 3) * LIQUID_CELL) / 3 })))
+  .filter((q) => { const f = floor.at(q.x + LIQUID_CELL / 6, q.y, q.z + LIQUID_CELL / 6); return f && f.depth > 0 && Math.abs(f.y - q.y) < 0.1; })
+  .map((q) => square(q.x, q.z, LIQUID_CELL / 3, Array(4).fill(q.y))));
+// Lava is only a colour: nobody walks or swims there. It flows downhill, so every corner has its own height.
+drawQuads('lava', lava.filter((t) => kept(t.x + LIQUID_CELL / 2, t.y, t.z + LIQUID_CELL / 2)).map((t) => square(t.x, t.z, LIQUID_CELL, t.corners)));
 
 for (const m of cfg.markers) { const f = floor.at(...m.pos); if (!f || Math.abs(f.y - m.pos[1]) > 2) problems.push(`${m.name} is not on a floor (${f ? `nearest is ${(m.pos[1] - f.y).toFixed(1)} yd away` : 'none here'})`); }
 
@@ -129,5 +136,5 @@ mkdirSync(out, { recursive: true });
 writeFileSync(new URL('mesh.glb', out), glb);
 writeFileSync(new URL('navmesh.bin', out), nav.data);
 writeFileSync(new URL('dungeon.json', out), JSON.stringify(data));
-console.log(`${rooms.length} rooms, ${tris} triangles, ${water.length} water tiles, mesh ${(glb.length / 1e6).toFixed(2)} MB, navmesh ${(nav.data.length / 1e6).toFixed(2)} MB`);
+console.log(`${rooms.length} rooms, ${tris} triangles, ${water.length} water tiles, ${lava.length} lava tiles, mesh ${(glb.length / 1e6).toFixed(2)} MB, navmesh ${(nav.data.length / 1e6).toFixed(2)} MB`);
 if (problems.length) { console.error(`\n${problems.length} problem(s):\n- ${problems.join('\n- ')}`); process.exitCode = 1; }
