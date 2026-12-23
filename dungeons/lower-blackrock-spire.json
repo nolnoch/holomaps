@@ -1,0 +1,612 @@
+{
+ "name": "Lower Blackrock Spire",
+ "subtitle": "Blackrock Mountain · levels 55–60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7952332,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 25,
+ "top": 112,
+ "skip": [
+  0,
+  2,
+  10,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  33,
+  35,
+  51,
+  56,
+  57,
+  58,
+  60,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68
+ ],
+ "zones": [
+  {
+   "id": "city",
+   "name": "Hordemar City",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "ogres",
+   "name": "Mok'Doom",
+   "color": "#fb923c"
+  },
+  {
+   "id": "trolls",
+   "name": "Tazz'Alaor",
+   "color": "#a3e635"
+  },
+  {
+   "id": "orcs",
+   "name": "The Great Cavern",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "spiders",
+   "name": "Skitterweb Tunnels",
+   "color": "#c084fc"
+  },
+  {
+   "id": "store",
+   "name": "Halls of the Bloodaxe",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "top",
+   "name": "Chamber of Battle",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "1": {
+   "name": "Entrance Hall",
+   "zone": "city"
+  },
+  "3": {
+   "name": "Broken Hall",
+   "zone": "city"
+  },
+  "4": {
+   "name": "Broken Hall",
+   "zone": "city"
+  },
+  "5": {
+   "name": "Passage to the Cavern",
+   "zone": "city"
+  },
+  "6": {
+   "name": "Passage to the Cavern",
+   "zone": "city"
+  },
+  "7": {
+   "name": "Hall of Blackhand",
+   "zone": "city"
+  },
+  "8": {
+   "name": "Archway to the Lower Spire",
+   "zone": "city"
+  },
+  "9": {
+   "name": "Hall of Blackhand",
+   "zone": "city"
+  },
+  "11": {
+   "name": "Broken Hall",
+   "zone": "city"
+  },
+  "12": {
+   "name": "Side Room",
+   "zone": "city"
+  },
+  "13": {
+   "name": "Side Room",
+   "zone": "city"
+  },
+  "32": {
+   "name": "Side Room",
+   "zone": "city"
+  },
+  "34": {
+   "name": "The Great Cavern",
+   "zone": "orcs"
+  },
+  "36": {
+   "name": "Orc Camps",
+   "zone": "city"
+  },
+  "37": {
+   "name": "Smolderweb's Cave",
+   "zone": "spiders"
+  },
+  "38": {
+   "name": "Spider Tunnel",
+   "zone": "spiders"
+  },
+  "39": {
+   "name": "Voone's Room",
+   "zone": "trolls"
+  },
+  "40": {
+   "name": "Voone's Room",
+   "zone": "trolls"
+  },
+  "41": {
+   "name": "Troll Hall",
+   "zone": "trolls"
+  },
+  "42": {
+   "name": "Troll Hall",
+   "zone": "trolls"
+  },
+  "43": {
+   "name": "Voone's Room",
+   "zone": "trolls"
+  },
+  "44": {
+   "name": "Ogre Archway",
+   "zone": "ogres"
+  },
+  "45": {
+   "name": "Passage to the Troll Hall",
+   "zone": "trolls"
+  },
+  "46": {
+   "name": "Passage to Vosh'gajin",
+   "zone": "trolls"
+  },
+  "47": {
+   "name": "Vosh'gajin's Balcony",
+   "zone": "trolls"
+  },
+  "48": {
+   "name": "Stairs to the Long Hall",
+   "zone": "store"
+  },
+  "49": {
+   "name": "Stairs to the Plank Room",
+   "zone": "store"
+  },
+  "50": {
+   "name": "Passage to the High Bridge",
+   "zone": "top"
+  },
+  "52": {
+   "name": "Halycon's Den",
+   "zone": "store"
+  },
+  "53": {
+   "name": "Long Hall",
+   "zone": "store"
+  },
+  "54": {
+   "name": "Omokk's Cave",
+   "zone": "ogres"
+  },
+  "55": {
+   "name": "Ogre Hall",
+   "zone": "ogres"
+  },
+  "59": {
+   "name": "Chamber of Battle",
+   "zone": "top"
+  },
+  "61": {
+   "name": "Scorpid Tunnel",
+   "zone": "store"
+  },
+  "62": {
+   "name": "Plank Room",
+   "zone": "store"
+  },
+  "69": {
+   "name": "The Storehouse",
+   "zone": "store"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Lower Blackrock Spire",
+   "url": "https://wow.gg/guides/lower-blackrock-spire"
+  },
+  {
+   "label": "ExpCarry: Lower Blackrock Spire",
+   "url": "https://expcarry.com/wow-forever-lbrs"
+  },
+  {
+   "label": "Warcraft Wiki: Lower Blackrock Spire walkthrough",
+   "url": "https://warcraft.wiki.gg/wiki/Lower_Blackrock_Spire_walkthrough"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -78.5,
+    49.8,
+    -226.8
+   ],
+   "notes": [
+    "No key needed for the Lower Spire."
+   ]
+  },
+  {
+   "id": "vaelan",
+   "name": "Scarshield Infiltrator",
+   "kind": "npc",
+   "pos": [
+    -57.1,
+    64.4,
+    -399.7
+   ],
+   "notes": [
+    "This is Vaelan. He gives the quest for the Seal of Ascension, the key to the Upper Spire.",
+    "Keep to the left wall and go up the slope to reach him."
+   ]
+  },
+  {
+   "id": "warosh",
+   "name": "Warosh",
+   "kind": "npc",
+   "pos": [
+    -81.1,
+    30.9,
+    -479.9
+   ],
+   "notes": [
+    "Gives the quest for Urok Doomhowl."
+   ]
+  },
+  {
+   "id": "pike",
+   "name": "Roughshod Pike",
+   "kind": "npc",
+   "pos": [
+    35.6,
+    31,
+    -589.6
+   ],
+   "notes": [
+    "Take one here if you want to call Urok Doomhowl later."
+   ]
+  },
+  {
+   "id": "omokk",
+   "name": "Highlord Omokk",
+   "kind": "boss",
+   "pos": [
+    22.8,
+    31.8,
+    -300.7
+   ],
+   "notes": [
+    "Put your back to a wall. Knock Away clears your threat, so keep Taunt ready.",
+    "Face him away from the group because of Cleave.",
+    "Control at least one of his two guards.",
+    "Can drop the Gemstone of Spirestone. Keep his head for Urok."
+   ]
+  },
+  {
+   "id": "magus",
+   "name": "Spirestone Lord Magus",
+   "kind": "rare",
+   "pos": [
+    30.7,
+    31.8,
+    -360.5
+   ],
+   "notes": [
+    "Rare. Interrupt his spells."
+   ]
+  },
+  {
+   "id": "battlelord",
+   "name": "Spirestone Battle Lord",
+   "kind": "rare",
+   "pos": [
+    34.9,
+    31.8,
+    -417.1
+   ],
+   "notes": [
+    "Rare. He has two casters: control one and kill the other."
+   ]
+  },
+  {
+   "id": "butcher",
+   "name": "Spirestone Butcher",
+   "kind": "rare",
+   "pos": [
+    36.6,
+    31.8,
+    -441.9
+   ],
+   "notes": [
+    "Rare. Pull him away from the pack next to him."
+   ]
+  },
+  {
+   "id": "voshgajin",
+   "name": "Shadow Hunter Vosh'gajin",
+   "kind": "boss",
+   "pos": [
+    121.2,
+    24.7,
+    -482.2
+   ],
+   "notes": [
+    "Optional. Kill or control her two priests first.",
+    "Hex hits everyone near her: hold her far from the healer.",
+    "Have Curse of Blood removed from you."
+   ]
+  },
+  {
+   "id": "bijou",
+   "name": "Bijou",
+   "kind": "npc",
+   "pos": [
+    11.3,
+    16.2,
+    -551.1
+   ],
+   "notes": [
+    "Quest character. She is on the far side of the Troll Hall."
+   ]
+  },
+  {
+   "id": "voone",
+   "name": "War Master Voone",
+   "kind": "boss",
+   "pos": [
+    17,
+    -18.6,
+    -459.1
+   ],
+   "notes": [
+    "He has no guards but hits very hard, most of all late in the fight.",
+    "Build solid threat before the others start.",
+    "Can drop the Gemstone of Smolderthorn.",
+    "Mor Grayhoof can be called in this room with a special brazier."
+   ]
+  },
+  {
+   "id": "bannok",
+   "name": "Bannok Grimaxe",
+   "kind": "rare",
+   "pos": [
+    26.7,
+    -18.9,
+    -428.6
+   ],
+   "notes": [
+    "Rare. He hits harder than the other orcs."
+   ]
+  },
+  {
+   "id": "smolderweb",
+   "name": "Mother Smolderweb",
+   "kind": "boss",
+   "pos": [
+    135.5,
+    10.2,
+    -565.9
+   ],
+   "notes": [
+    "Clear the spiders around her first.",
+    "Crystallize stuns whoever is in front of her: face her away and do not turn her.",
+    "Mother's Milk holds everyone near its target: spread out.",
+    "Small spiders come out when she dies."
+   ]
+  },
+  {
+   "id": "crystalfang",
+   "name": "Crystal Fang",
+   "kind": "rare",
+   "pos": [
+    105.6,
+    34.1,
+    -402.2
+   ],
+   "notes": [
+    "Rare. Pick up the small spiders."
+   ]
+  },
+  {
+   "id": "urok",
+   "name": "Urok Doomhowl",
+   "kind": "boss",
+   "pos": [
+    14.4,
+    48.5,
+    -395.8
+   ],
+   "notes": [
+    "Optional. The pile of skulls calls him: you need Omokk's Head and a Roughshod Pike.",
+    "Waves of ogres come first. The big maces of the Enforcers hurt most.",
+    "Urok fears everyone, so clear plenty of room."
+   ]
+  },
+  {
+   "id": "zigris",
+   "name": "Quartermaster Zigris",
+   "kind": "boss",
+   "pos": [
+    190.5,
+    87.4,
+    -475.6
+   ],
+   "notes": [
+    "Optional. He patrols: clear the room and let him come to you.",
+    "Hooked Net and Stun Bomb hold you, so leave no pack near."
+   ]
+  },
+  {
+   "id": "halycon",
+   "name": "Halycon",
+   "kind": "boss",
+   "pos": [
+    193.9,
+    64.5,
+    -338.1
+   ],
+   "notes": [
+    "Hold her while the others kill the pups.",
+    "When she dies, Gizrul runs in by the way you came. Pick him up at once, because your healer stands there.",
+    "Gizrul bites hard and heals himself: save a cooldown for him."
+   ]
+  },
+  {
+   "id": "bashguud",
+   "name": "Ghok Bashguud",
+   "kind": "rare",
+   "pos": [
+    90,
+    71,
+    -291.3
+   ],
+   "notes": [
+    "Rare. He sleeps in the corner with two guards."
+   ]
+  },
+  {
+   "id": "wyrmthalak",
+   "name": "Overlord Wyrmthalak",
+   "kind": "boss",
+   "pos": [
+    22.6,
+    90.8,
+    -486.2
+   ],
+   "notes": [
+    "Put your back to a wall. His knockback clears threat, so keep Taunt ready.",
+    "Face him away from the group.",
+    "Near half health two guards come from behind: control or kill them.",
+    "Can drop the Gemstone of Bloodaxe."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and go up the stairs.",
+     "title": "Entrance"
+    },
+    {
+     "title": "Broken Hall",
+     "pos": [
+      -43,
+      53.8,
+      -330
+     ],
+     "text": "Into the big hall. The Upper Spire is on the left, the Lower Spire on the right: take the second archway on the right."
+    },
+    {
+     "title": "First Camps",
+     "pos": [
+      -59,
+      29.3,
+      -499
+     ],
+     "text": "Down the ramp and left through the archway. The passage turns left, then right, and opens into the great cavern. Follow the slope down to the camps. Orcs come four at a time with two wolves: kill or control a Warlock first."
+    },
+    {
+     "title": "The Fork",
+     "pos": [
+      37,
+      29.3,
+      -500
+     ],
+     "text": "To the far end of the camp, then right over the wooden bridge. The Roughshod Pikes stand by the left wall. Then go right, but stay away from the crack in the floor, because the trolls below notice you. Three ogres guard the archway ahead."
+    },
+    {
+     "at": "omokk",
+     "text": "Straight on through the archway, over the bridge and along the ogre hall to the cave at its end. Keep to the right wall and the ogres on the hill leave you alone. Reavers knock you back, so do not fight on the bridge."
+    },
+    {
+     "at": "voshgajin",
+     "text": "Back to the fork, then left and down the ramp. Pull the trolls back to the ramp. Left through the door, straight across the room and up the ramp on the far side."
+    },
+    {
+     "at": "voone",
+     "text": "Back down the ramp and right, down into the troll hall. From the platform in the middle take the slope on the right to the bottom. The door is at its foot, on the right. He is behind the small room."
+    },
+    {
+     "title": "Jump to the Orcs",
+     "pos": [
+      3,
+      16.1,
+      -457
+     ],
+     "text": "Back up the slopes and out by the door where you met the first trolls. The open edge is on your left. Go to its left corner, by the wall, and drop close to the wall: a stone edge 14 yards down breaks the fall. The whole drop is 35 yards, and a straight fall costs more than a third of your health. Too far out or to the right and you land in a pack.",
+     "drop": [
+      2.2,
+      -18.9,
+      -451.5
+     ]
+    },
+    {
+     "at": "bannok",
+     "text": "Leave the orcs behind the rock on the right. Go straight ahead and round the corner to the left. Pull the packs back to where you landed. If he is not here, go on."
+    },
+    {
+     "at": "smolderweb",
+     "text": "On through the orc camps, then left at the end and up the ramp into the spider cave. Pull the first two big spiders down to flat ground."
+    },
+    {
+     "at": "urok",
+     "text": "On along the tunnel, close to the right edge. It bends right and comes out on a platform full of ogres. The pile of skulls is in the far right corner. Skip him if you like, but clear the platform."
+    },
+    {
+     "at": "zigris",
+     "text": "Back over the platform and up past the scorpids, then up the stairs to the long hall. Left up the hall to its end, then right."
+    },
+    {
+     "at": "halycon",
+     "text": "Back down the hall to its other end, then left into the den."
+    },
+    {
+     "title": "Plank Room",
+     "pos": [
+      60,
+      71,
+      -320
+     ],
+     "text": "Out of the den and up the stairs almost opposite. Wide cracks cut this room: cross on the planks. Evokers knock you back and stun, so pull the packs back to the stairs."
+    },
+    {
+     "at": "wyrmthalak",
+     "text": "Right, through the doorway and over the high bridge. Pull the packs back off the bridge. In the last room keep right, then follow the ramps up to the left."
+    }
+   ]
+  }
+ ]
+}

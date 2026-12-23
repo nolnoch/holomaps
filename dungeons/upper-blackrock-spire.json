@@ -1,0 +1,519 @@
+{
+ "name": "Upper Blackrock Spire",
+ "subtitle": "Blackrock Mountain · levels 58–60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7952332,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 25,
+ "top": 150,
+ "crop": {
+  "34": [
+   96,
+   135
+  ]
+ },
+ "skip": [
+  0,
+  2,
+  3,
+  4,
+  5,
+  6,
+  8,
+  11,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  59,
+  61,
+  62,
+  66,
+  67,
+  68,
+  69
+ ],
+ "zones": [
+  {
+   "id": "dragonspire",
+   "name": "Dragonspire Hall",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "binding",
+   "name": "Hall of Binding",
+   "color": "#fb923c"
+  },
+  {
+   "id": "rookery",
+   "name": "The Rookery",
+   "color": "#a3e635"
+  },
+  {
+   "id": "blackhand",
+   "name": "Hall of Blackhand",
+   "color": "#c084fc"
+  },
+  {
+   "id": "stadium",
+   "name": "Blackrock Stadium",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "furnace",
+   "name": "The Furnace",
+   "color": "#f472b6"
+  },
+  {
+   "id": "throne",
+   "name": "Spire Throne",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "1": {
+   "name": "Entrance Hall",
+   "zone": "dragonspire"
+  },
+  "7": {
+   "name": "First Hall",
+   "zone": "dragonspire"
+  },
+  "9": {
+   "name": "First Hall",
+   "zone": "dragonspire"
+  },
+  "10": {
+   "name": "Stairs to the Locked Door",
+   "zone": "dragonspire"
+  },
+  "12": {
+   "name": "Side Room",
+   "zone": "dragonspire"
+  },
+  "13": {
+   "name": "Side Room",
+   "zone": "dragonspire"
+  },
+  "14": {
+   "name": "Stairs to the Hall of Binding",
+   "zone": "binding"
+  },
+  "15": {
+   "name": "Stairs to the Hall of Binding",
+   "zone": "binding"
+  },
+  "16": {
+   "name": "Hall of Binding",
+   "zone": "binding"
+  },
+  "17": {
+   "name": "Hall of Blackhand",
+   "zone": "blackhand"
+  },
+  "18": {
+   "name": "Stairs to the Hall of Blackhand",
+   "zone": "blackhand"
+  },
+  "19": {
+   "name": "Stairs to the Hall of Blackhand",
+   "zone": "blackhand"
+  },
+  "20": {
+   "name": "The Rookery",
+   "zone": "rookery"
+  },
+  "21": {
+   "name": "Side Stairs",
+   "zone": "rookery"
+  },
+  "22": {
+   "name": "Stairs to the Hall of Binding",
+   "zone": "binding"
+  },
+  "23": {
+   "name": "Passage behind the Stands",
+   "zone": "stadium"
+  },
+  "24": {
+   "name": "Halls round the Stadium",
+   "zone": "stadium"
+  },
+  "25": {
+   "name": "Halls round the Stadium",
+   "zone": "stadium"
+  },
+  "26": {
+   "name": "Halls round the Stadium",
+   "zone": "stadium"
+  },
+  "27": {
+   "name": "Halls round the Stadium",
+   "zone": "stadium"
+  },
+  "28": {
+   "name": "Halls round the Stadium",
+   "zone": "stadium"
+  },
+  "29": {
+   "name": "Halls round the Stadium",
+   "zone": "stadium"
+  },
+  "30": {
+   "name": "Halls round the Stadium",
+   "zone": "stadium"
+  },
+  "31": {
+   "name": "Halls round the Stadium",
+   "zone": "stadium"
+  },
+  "32": {
+   "name": "Side Room",
+   "zone": "dragonspire"
+  },
+  "33": {
+   "name": "Dragonspire Hall",
+   "zone": "dragonspire"
+  },
+  "34": {
+   "name": "Bridge to the Throne",
+   "zone": "throne"
+  },
+  "35": {
+   "name": "Passage to the Furnace",
+   "zone": "furnace"
+  },
+  "56": {
+   "name": "Spire Throne",
+   "zone": "throne"
+  },
+  "57": {
+   "name": "Spire Throne",
+   "zone": "throne"
+  },
+  "58": {
+   "name": "Entry to the Throne",
+   "zone": "throne"
+  },
+  "60": {
+   "name": "The Furnace",
+   "zone": "furnace"
+  },
+  "63": {
+   "name": "The Beast's Lair",
+   "zone": "furnace"
+  },
+  "64": {
+   "name": "Blackrock Stadium",
+   "zone": "stadium"
+  },
+  "65": {
+   "name": "Passage behind the Stands",
+   "zone": "stadium"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Upper Blackrock Spire",
+   "url": "https://wow.gg/guides/upper-blackrock-spire"
+  },
+  {
+   "label": "ExpCarry: Upper Blackrock Spire",
+   "url": "https://expcarry.com/wow-forever-ubrs"
+  },
+  {
+   "label": "LFCarry: Upper Blackrock Spire",
+   "url": "https://lfcarry.com/guides/wow-forever-upper-blackrock-spire"
+  },
+  {
+   "label": "Warcraft Wiki: Upper Blackrock Spire",
+   "url": "https://warcraft.wiki.gg/wiki/Upper_Blackrock_Spire_(Classic)"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -78.5,
+    49.8,
+    -226.8
+   ],
+   "notes": [
+    "One player needs the Seal of Ascension to open the door."
+   ]
+  },
+  {
+   "id": "emberseer",
+   "name": "Pyroguard Emberseer",
+   "kind": "boss",
+   "pos": [
+    -144.4,
+    96.4,
+    -258
+   ],
+   "notes": [
+    "Kill all the Incarcerators first, then pick him up.",
+    "Hold him away from ranged players and healers because of Fire Nova.",
+    "Flame Buffet makes you take more and more fire damage: do not drag the fight out."
+   ]
+  },
+  {
+   "id": "solakar",
+   "name": "Solakar Flamewreath",
+   "kind": "boss",
+   "pos": [
+    -76,
+    91.5,
+    -334.7
+   ],
+   "notes": [
+    "Optional. Taking the Father Flame starts waves of dragonkin, and he comes last.",
+    "Fight by the wall. Do not chase anything across the eggs.",
+    "He stuns everyone close to him."
+   ]
+  },
+  {
+   "id": "goraluk",
+   "name": "Goraluk Anvilcrack",
+   "kind": "boss",
+   "pos": [
+    -145.2,
+    110.9,
+    -242.7
+   ],
+   "notes": [
+    "Optional. Clear the packs near him and put your back to a wall.",
+    "Head Crack lowers your maximum health."
+   ]
+  },
+  {
+   "id": "jed",
+   "name": "Jed Runewatcher",
+   "kind": "rare",
+   "pos": [
+    -165.1,
+    111,
+    -342
+   ],
+   "notes": [
+    "Rare. He charges players far away: tank him at a wall and keep the group close."
+   ]
+  },
+  {
+   "id": "rend",
+   "name": "Gyth and Rend Blackhand",
+   "kind": "boss",
+   "pos": [
+    -165,
+    111,
+    -400
+   ],
+   "notes": [
+    "Waves come first. Kill the Dragon Handlers, who heal the dragons.",
+    "Face Gyth away from the group because of his breath.",
+    "Rend jumps off when Gyth is low: a second tank takes him at once.",
+    "Mortal Strike cuts healing on you: save a cooldown for it."
+   ]
+  },
+  {
+   "id": "awbee",
+   "name": "Awbee",
+   "kind": "npc",
+   "pos": [
+    -70.5,
+    110.8,
+    -420.4
+   ],
+   "notes": [
+    "Quest character."
+   ]
+  },
+  {
+   "id": "beast",
+   "name": "The Beast",
+   "kind": "boss",
+   "pos": [
+    -124.2,
+    107.4,
+    -563.8
+   ],
+   "notes": [
+    "Put your back to a wall. He knocks back, fears and charges.",
+    "Clear the packs near him first, so that nobody runs into them in fear.",
+    "Lord Valthalak can be called in this room with a special brazier."
+   ]
+  },
+  {
+   "id": "drakkisath",
+   "name": "General Drakkisath",
+   "kind": "boss",
+   "pos": [
+    -36.5,
+    111,
+    -286
+   ],
+   "notes": [
+    "Best with two tanks. Kill his two guards first while he is held or kited.",
+    "Face him away from the group because of Cleave and Flame Breath.",
+    "Conflagration takes you out for some seconds. The second tank must be next on threat."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss. Up to 10 players.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and go up the stairs.",
+     "title": "Entrance"
+    },
+    {
+     "title": "The Locked Door",
+     "pos": [
+      -112,
+      66.9,
+      -319
+     ],
+     "text": "Into the big hall, then left up the steps. The player with the Seal of Ascension opens the door."
+    },
+    {
+     "title": "First Four Rooms",
+     "pos": [
+      -150,
+      71,
+      -319.5
+     ],
+     "text": "Straight on. There are seven side rooms, each with a pack and a glowing rune. Kill the pack and the rune goes out. The first four are here, two on each side."
+    },
+    {
+     "title": "Last Three Rooms",
+     "pos": [
+      -208,
+      77,
+      -300
+     ],
+     "text": "Up the hall. One room is on the right, one straight ahead and one on the left. Pull patrols away from the rooms."
+    },
+    {
+     "at": "emberseer",
+     "text": "When all seven runes are out, the door in the left corner opens. Follow the stairs up and round to the left. Rest first: using the altar starts the fight."
+    },
+    {
+     "title": "Along the Wall",
+     "pos": [
+      -104,
+      91.7,
+      -328
+     ],
+     "text": "Out by the far door into the egg room, then at once left along the wall. Do not touch the eggs, because whelps come out."
+    },
+    {
+     "at": "solakar",
+     "text": "Right, along the end wall to the Father Flame. Taking it starts the fight. Many groups skip him."
+    },
+    {
+     "title": "Back along the Wall",
+     "pos": [
+      -104,
+      91.7,
+      -328
+     ],
+     "text": "Back the same way, away from the eggs."
+    },
+    {
+     "at": "goraluk",
+     "text": "On past the door you came in by and up the ramp in the corner. It doubles back to the right. Straight on along the landing and up the first stairs."
+    },
+    {
+     "at": "jed",
+     "text": "To the other end of the hall. If he is not here, go on."
+    },
+    {
+     "at": "rend",
+     "text": "Up the steps, then right along the passage to its end, left, and left again through the gate into the arena. Rest first, because the waves come without a break. Fight them in a corner by the gate."
+    },
+    {
+     "at": "beast",
+     "text": "Out by the gate and left through the next gate, which opens when Rend is dead. At the crossing go right, into the Furnace. There go left through the wide opening, and left again to him."
+    },
+    {
+     "at": "drakkisath",
+     "text": "Back to the Furnace, then right and over the bridge. He is at the far end of the hall behind it."
+    }
+   ]
+  },
+  {
+   "id": "direct",
+   "name": "Direct run",
+   "note": "Only the bosses you must kill: Emberseer, Rend and Drakkisath.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and go up the stairs.",
+     "title": "Entrance"
+    },
+    {
+     "title": "The Locked Door",
+     "pos": [
+      -112,
+      66.9,
+      -319
+     ],
+     "text": "Into the big hall, then left up the steps. The player with the Seal of Ascension opens the door."
+    },
+    {
+     "title": "First Four Rooms",
+     "pos": [
+      -150,
+      71,
+      -319.5
+     ],
+     "text": "Straight on. There are seven side rooms, each with a pack and a glowing rune. Kill the pack and the rune goes out. The first four are here, two on each side."
+    },
+    {
+     "title": "Last Three Rooms",
+     "pos": [
+      -208,
+      77,
+      -300
+     ],
+     "text": "Up the hall. One room is on the right, one straight ahead and one on the left. Pull patrols away from the rooms."
+    },
+    {
+     "at": "emberseer",
+     "text": "When all seven runes are out, the door in the left corner opens. Follow the stairs up and round to the left. Rest first: using the altar starts the fight."
+    },
+    {
+     "at": "rend",
+     "text": "Out by the far door into the egg room, then right and up the ramp in the corner. Do not touch the eggs. The ramp doubles back to the right. Go along the landing, left up the second stairs and right through the forge hall. Up the steps, right along the passage to its end, left, and left again through the gate into the arena. Rest first, because the waves come without a break."
+    },
+    {
+     "at": "drakkisath",
+     "text": "Out by the gate and left through the next gate, which opens when Rend is dead. At the crossing go right, into the Furnace, then right again and over the bridge. He is at the far end of the hall behind it."
+    }
+   ]
+  }
+ ]
+}

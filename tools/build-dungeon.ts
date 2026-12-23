@@ -21,6 +21,8 @@ interface Config {
   top?: number;
   /** For a `wmo`: groups to leave out, such as a copy of the land outside that players in the dungeon cannot reach. */
   skip?: number[];
+  /** For a `wmo`: per group, the lowest and highest y to keep, such as one bridge of a cavern that two dungeons share. */
+  crop?: Record<string, [number, number]>;
   terrain?: { wdt: number; rooms: TerrainRoom[]; margin: number /* yards of scenery kept around the ground you can reach from the entrance */ };
   zones: Zone[]; rooms: Record<string, { name: string; zone: string; outside?: boolean }>; markers: Marker[]; sources: Dungeon['sources'];
   routes: RouteConfig[];
@@ -40,7 +42,8 @@ const liquid = (lava: boolean) => w.groups.flatMap((g) => {
   const L = g.liquid; if (!L || cfg.rooms[g.index]?.outside || cfg.skip?.includes(g.index)) return [];
   return Array.from(L.tiles).flatMap((t, i): (WaterTile & { corners: number[] })[] => {
     if ((t & 15) === 15 || isLava(L.type, t) !== lava) return [];
-    const tx = i % (L.nx - 1), ty = Math.floor(i / (L.nx - 1));
+    const tx = i % (L.nx - 1), ty = Math.floor(i / (L.nx - 1)), crop = cfg.crop?.[g.index], h = L.heights[tx + ty * L.nx];
+    if (crop && (h < crop[0] || h > crop[1])) return [];
     return [{ x: L.corner[0] + tx * LIQUID_CELL, z: L.corner[2] - (ty + 1) * LIQUID_CELL, y: L.heights[tx + ty * L.nx], corners: [[0, 1], [0, 0], [1, 0], [1, 1]].map(([i, j]) => L.heights[tx + i + (ty + j) * L.nx]) }];
   });
 });
@@ -66,7 +69,8 @@ for (const g of w.groups) {
   if (cfg.skip?.includes(g.index)) continue;
   const keep: number[] = [];
   for (let t = 0; t < g.triMat.length; t++) {
-    const [a, b, c] = [0, 1, 2].map((k) => g.indices[t * 3 + k]), mid = (k: number) => (g.positions[a * 3 + k] + g.positions[b * 3 + k] + g.positions[c * 3 + k]) / 3;
+    const [a, b, c] = [0, 1, 2].map((k) => g.indices[t * 3 + k]), mid = (k: number) => (g.positions[a * 3 + k] + g.positions[b * 3 + k] + g.positions[c * 3 + k]) / 3, [least, most] = cfg.crop?.[g.index] ?? [-Infinity, Infinity];
+    if (mid(1) < least || mid(1) > most) continue;
     if (collidable(g.triFlags[t]) && kept(mid(0), mid(1), mid(2))) keep.push(a, b, c);
   }
   const map = new Map<number, number>(), pos: number[] = [];
@@ -86,7 +90,7 @@ for (const g of w.groups) {
   addMesh(node, new Float32Array(pos), idx);
   rooms.push({ id: g.index, node, name: rc?.name ?? g.name, zone: rc?.zone ?? cfg.zones[0].id, outside: rc?.outside, center: r2(c) });
 }
-for (const id of [...Object.keys(cfg.rooms), ...cfg.skip ?? []]) if (!w.groups[+id]) problems.push(`config names room ${id}, which does not exist`);
+for (const id of [...Object.keys(cfg.rooms), ...cfg.skip ?? [], ...Object.keys(cfg.crop ?? {})]) if (!w.groups[+id]) problems.push(`config names room ${id}, which does not exist`);
 water.forEach((t) => floor.addWater(t));
 // Game water runs on under the rock. Draw only the parts with a floor below, in thirds of a tile.
 const drawQuads = (name: string, corners: Vec3[][]) => { if (corners.length) addMesh(name, Float32Array.from(corners.flat(2)), Uint32Array.from(corners.flatMap((_, i) => [0, 1, 2, 0, 2, 3].map((k) => i * 4 + k)))); };
