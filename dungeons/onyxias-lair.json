@@ -1,0 +1,157 @@
+{
+ "name": "Onyxia's Lair",
+ "subtitle": "Dustwallow Marsh · 40 players, level 60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109474,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 25,
+ "skip": [
+  0,
+  3
+ ],
+ "zones": [
+  {
+   "id": "tunnel",
+   "name": "Entrance Tunnel",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "hall",
+   "name": "First Cave",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "cave",
+   "name": "Great Cave",
+   "color": "#a3e635"
+  },
+  {
+   "id": "lair",
+   "name": "Onyxia's Chamber",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "1": {
+   "name": "Great Cave",
+   "zone": "cave"
+  },
+  "2": {
+   "name": "Rock Bridge",
+   "zone": "hall"
+  },
+  "4": {
+   "name": "Entrance Tunnel",
+   "zone": "tunnel"
+  },
+  "5": {
+   "name": "First Cave",
+   "zone": "hall"
+  },
+  "6": {
+   "name": "Lower Tunnel",
+   "zone": "tunnel"
+  },
+  "7": {
+   "name": "Onyxia's Chamber",
+   "zone": "lair"
+  }
+ },
+ "sources": [
+  {
+   "label": "ExpCarry: Onyxia raid (WoW: Forever)",
+   "url": "https://expcarry.com/wow-forever-onyxia-raid"
+  },
+  {
+   "label": "GAMES.GG: Onyxia raid guide (WoW: Forever)",
+   "url": "https://games.gg/world-of-warcraft/guides/world-of-warcraft-forever-onyxia-raid-guide/"
+  },
+  {
+   "label": "Warcraft Wiki: Onyxia (Classic)",
+   "url": "https://warcraft.wiki.gg/wiki/Onyxia_(Classic)"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -29.2,
+    -8.2,
+    -71.3
+   ],
+   "notes": []
+  },
+  {
+   "id": "onyxia",
+   "name": "Onyxia",
+   "kind": "boss",
+   "pos": [
+    10.6,
+    -87.7,
+    -219.4
+   ],
+   "notes": [
+    "On the ground: turn her head to the wall and keep the raid at her sides, never behind her. Her tail throws players into the eggs.",
+    "At 65% health she takes off. Pick up the whelps and the Lair Guards, and get out of the line she faces: Deep Breath burns everything on it.",
+    "At 40% she lands. Take her back to the same wall. Her roar makes everyone run in fear, and the floor cracks burn.",
+    "Knock Away lowers your threat: build a good lead before the others start."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Raid route",
+   "note": "One way in and one boss. Onyxia and the Warders stand where older game data has them; no source for Forever gives exact positions. The tank spot comes from guides.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Everyone needs their own Drakefire Amulet to get in. The tunnel circles left and down."
+    },
+    {
+     "title": "First Warders",
+     "pos": [
+      56,
+      -38.8,
+      -98.2
+     ],
+     "text": "Two Onyxian Warders stand in this cave. Pull one at a time, back up the tunnel, and turn it away from the raid."
+    },
+    {
+     "title": "Third Warder",
+     "pos": [
+      165.5,
+      -66.3,
+      -205.5
+     ],
+     "text": "The path bends left and crosses a rock bridge with a pit on each side. The big cave opens behind it, and the third Warder stands in the middle."
+    },
+    {
+     "title": "Fourth Warder",
+     "pos": [
+      200.1,
+      -68.6,
+      -212.4
+     ],
+     "text": "The last Warder stands a little further on, on the lower ground at the south end. Kill it too, so that it cannot join the boss fight."
+    },
+    {
+     "at": "onyxia",
+     "text": "Go back past the third Warder and straight on: the wide passage in the north wall leads down to her chamber. Stop in the passage until everyone is ready. The tank goes in first."
+    },
+    {
+     "title": "Tank spot",
+     "pos": [
+      -27,
+      -84.5,
+      -215
+     ],
+     "text": "Run past her to the north wall, a few steps in front of it, and turn her so that she faces the wall. The egg caves open on both sides of the room behind her: keep the raid away from them."
+    }
+   ]
+  }
+ ]
+}
