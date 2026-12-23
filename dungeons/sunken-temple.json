@@ -1,0 +1,932 @@
+{
+ "name": "Sunken Temple",
+ "subtitle": "Swamp of Sorrows · levels 50–55",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 5742583,
+ "navRadius": 0.5,
+ "navCell": 0.25,
+ "margin": 25,
+ "zones": [
+  {
+   "id": "hall",
+   "name": "Entrance Hall",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "base",
+   "name": "Basement",
+   "color": "#34d399"
+  },
+  {
+   "id": "ring",
+   "name": "Upper Ring",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "floor",
+   "name": "Dragon Floor",
+   "color": "#a3e635"
+  },
+  {
+   "id": "jam",
+   "name": "Jammal'an's Sanctum",
+   "color": "#c084fc"
+  },
+  {
+   "id": "west",
+   "name": "Hall of the Avatar",
+   "color": "#f472b6"
+  },
+  {
+   "id": "south",
+   "name": "Eranikus's Lair",
+   "color": "#fb923c"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Avatar's Room",
+   "zone": "west"
+  },
+  "1": {
+   "name": "Eranikus's Room",
+   "zone": "south"
+  },
+  "2": {
+   "name": "Sanctum of the Prophet",
+   "zone": "jam"
+  },
+  "3": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "4": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "5": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "6": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "7": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "8": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "9": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "10": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "11": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "12": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "13": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "14": {
+   "name": "Statue Ring",
+   "zone": "base"
+  },
+  "15": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "16": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "17": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "18": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "19": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "20": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "21": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "22": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "23": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "24": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "25": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "26": {
+   "name": "Upper Ring",
+   "zone": "ring"
+  },
+  "27": {
+   "name": "Lower Stairs",
+   "zone": "base"
+  },
+  "28": {
+   "name": "Lower Stairs",
+   "zone": "base"
+  },
+  "29": {
+   "name": "Lower Stairs",
+   "zone": "base"
+  },
+  "30": {
+   "name": "Lower Stairs",
+   "zone": "base"
+  },
+  "31": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "32": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "33": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "34": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "35": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "36": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "37": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "38": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "39": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "40": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "41": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "42": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "43": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "44": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "45": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "46": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "47": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "48": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "49": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "50": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "51": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "52": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "53": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "54": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "55": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "56": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "57": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "58": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "59": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "60": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "61": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "62": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "63": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "64": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "65": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "66": {
+   "name": "Lower Stairs",
+   "zone": "base"
+  },
+  "67": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "68": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "69": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "70": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "71": {
+   "name": "Statue Tunnels",
+   "zone": "base"
+  },
+  "72": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "73": {
+   "name": "Lower Stairs",
+   "zone": "base"
+  },
+  "74": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "75": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "76": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "77": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "78": {
+   "name": "Lower Stairs",
+   "zone": "base"
+  },
+  "79": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "80": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "81": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "82": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "83": {
+   "name": "Lower Stairs",
+   "zone": "base"
+  },
+  "84": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "85": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "86": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "87": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "88": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "89": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "90": {
+   "name": "Stairs to the Balconies",
+   "zone": "ring"
+  },
+  "91": {
+   "name": "Dragon Floor",
+   "zone": "floor"
+  },
+  "92": {
+   "name": "North Hall",
+   "zone": "hall"
+  },
+  "93": {
+   "name": "Lower Hall",
+   "zone": "base"
+  },
+  "94": {
+   "name": "South-East Hall",
+   "zone": "jam"
+  },
+  "95": {
+   "name": "West Halls",
+   "zone": "west"
+  },
+  "96": {
+   "name": "West Halls",
+   "zone": "west"
+  },
+  "97": {
+   "name": "South Hall",
+   "zone": "south"
+  },
+  "98": {
+   "name": "Passages to the Stairs",
+   "zone": "hall"
+  },
+  "99": {
+   "name": "Passages to the Stairs",
+   "zone": "hall"
+  },
+  "100": {
+   "name": "Passages to the Stairs",
+   "zone": "hall"
+  },
+  "101": {
+   "name": "Atal'alarion's Pool",
+   "zone": "base"
+  },
+  "102": {
+   "name": "East Spiral Stairs",
+   "zone": "hall"
+  },
+  "103": {
+   "name": "North Hall",
+   "zone": "hall"
+  },
+  "104": {
+   "name": "Lower Hall",
+   "zone": "base"
+  },
+  "105": {
+   "name": "Lower Hall",
+   "zone": "base"
+  },
+  "106": {
+   "name": "Blocked Hall",
+   "zone": "floor"
+  },
+  "107": {
+   "name": "South-East Hall",
+   "zone": "jam"
+  },
+  "108": {
+   "name": "South Hall",
+   "zone": "south"
+  },
+  "109": {
+   "name": "West Halls",
+   "zone": "west"
+  },
+  "110": {
+   "name": "West Halls",
+   "zone": "west"
+  },
+  "111": {
+   "name": "East Spiral Stairs",
+   "zone": "hall"
+  },
+  "112": {
+   "name": "East Spiral Stairs",
+   "zone": "hall"
+  },
+  "113": {
+   "name": "East Spiral Stairs",
+   "zone": "hall"
+  },
+  "114": {
+   "name": "East Spiral Stairs",
+   "zone": "hall"
+  },
+  "115": {
+   "name": "East Spiral Stairs",
+   "zone": "hall"
+  },
+  "116": {
+   "name": "West Spiral Stairs",
+   "zone": "base"
+  },
+  "117": {
+   "name": "West Spiral Stairs",
+   "zone": "base"
+  },
+  "118": {
+   "name": "West Spiral Stairs",
+   "zone": "base"
+  },
+  "119": {
+   "name": "West Spiral Stairs",
+   "zone": "base"
+  },
+  "120": {
+   "name": "Entrance Hall",
+   "zone": "hall"
+  },
+  "121": {
+   "name": "Entrance Hall",
+   "zone": "hall"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: The Temple of Atal'Hakkar",
+   "url": "https://wow.gg/guides/the-temple-of-atalhakkar"
+  },
+  {
+   "label": "LFCarry: Temple of Atal'Hakkar guide",
+   "url": "https://lfcarry.com/guides/wow-forever-temple-of-atal-hakkar-guide"
+  },
+  {
+   "label": "Warcraft Wiki: Temple of Atal'Hakkar (Classic)",
+   "url": "https://warcraft.wiki.gg/wiki/Temple_of_Atal%27Hakkar_(Classic)"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    319.2,
+    -131.9,
+    99.9
+   ],
+   "notes": []
+  },
+  {
+   "id": "atalalarion",
+   "name": "Atal'alarion",
+   "kind": "boss",
+   "pos": [
+    480.4,
+    -189.7,
+    96.6
+   ],
+   "notes": [
+    "He appears after the six statues are clicked in the right order.",
+    "Sweeping Slam knocks you back and your threat drops: keep your back to a wall and taunt.",
+    "Pull the Murk Worms away from him first."
+   ]
+  },
+  {
+   "id": "hukku",
+   "name": "Hukku",
+   "kind": "boss",
+   "pos": [
+    405.5,
+    -67.1,
+    60.5
+   ],
+   "notes": [
+    "He calls adds: pick them up."
+   ]
+  },
+  {
+   "id": "mijan",
+   "name": "Mijan",
+   "kind": "boss",
+   "pos": [
+    406.2,
+    -66.9,
+    131.1
+   ],
+   "notes": [
+    "Destroy the healing totems."
+   ]
+  },
+  {
+   "id": "zullor",
+   "name": "Zul'Lor",
+   "kind": "boss",
+   "pos": [
+    467.4,
+    -66.7,
+    166
+   ],
+   "notes": []
+  },
+  {
+   "id": "zolo",
+   "name": "Zolo",
+   "kind": "boss",
+   "pos": [
+    528.6,
+    -66.8,
+    130.2
+   ],
+   "notes": [
+    "Interrupt Chain Lightning."
+   ]
+  },
+  {
+   "id": "gasher",
+   "name": "Gasher",
+   "kind": "boss",
+   "pos": [
+    528,
+    -66.7,
+    59.5
+   ],
+   "notes": []
+  },
+  {
+   "id": "loro",
+   "name": "Loro",
+   "kind": "boss",
+   "pos": [
+    466.7,
+    -66.8,
+    24.4
+   ],
+   "notes": []
+  },
+  {
+   "id": "jammalan",
+   "name": "Jammal'an the Prophet & Ogom",
+   "kind": "boss",
+   "pos": [
+    425.9,
+    -88.2,
+    -86.1
+   ],
+   "notes": [
+    "Interrupt Healing Wave and Flamestrike.",
+    "He turns a party member against you for a while: stun or sheep that player, do not kill them.",
+    "Ogom has less health. One guide kills him first; older guides differ."
+   ]
+  },
+  {
+   "id": "dreamscythe",
+   "name": "Dreamscythe & Weaver",
+   "kind": "boss",
+   "pos": [
+    453.4,
+    -90.8,
+    137.2
+   ],
+   "notes": [
+    "They fly around here only after Jammal'an and Ogom are dead.",
+    "Acid Breath: face both away from the group.",
+    "Wing Flap knocks you back: put your back to a wall, well away from the hole in the middle."
+   ]
+  },
+  {
+   "id": "avatar",
+   "name": "Avatar of Hakkar",
+   "kind": "boss",
+   "pos": [
+    467.1,
+    -90.5,
+    276.6
+   ],
+   "notes": [
+    "Only for groups with the Egg of Hakkar or Yeh'kinya's Scroll.",
+    "Kill the Hakkari Bloodkeepers, loot their blood and put out the four flames in the corners.",
+    "Cause Insanity takes control of a player: stun or sheep them."
+   ]
+  },
+  {
+   "id": "morphaz",
+   "name": "Morphaz & Hazzas",
+   "kind": "boss",
+   "pos": [
+    667.6,
+    -90.8,
+    92
+   ],
+   "notes": [
+    "Pull them back into the hall you have cleared, one at a time if you can.",
+    "Acid Breath: face them away. Wing Flap: back to a wall."
+   ]
+  },
+  {
+   "id": "eranikus",
+   "name": "Shade of Eranikus",
+   "kind": "boss",
+   "pos": [
+    658.4,
+    -90.8,
+    -35.8
+   ],
+   "notes": [
+    "Any dragonkin left alive on this floor joins him, so clear them all first.",
+    "Deep Slumber puts the player with the most threat to sleep: agree on a second tank.",
+    "Acid Breath: turn him sideways to the group. War Stomp stuns everyone near him."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "The basement first, then the six trolls, the dragons and Eranikus.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. Two passages lead ahead to the stairs, and both reach the same ring. Priests here heal: interrupt them. Big zombies hit hardest, so keep those on you."
+    },
+    {
+     "title": "South Statue",
+     "pos": [
+      515.6,
+      -148.7,
+      95.3
+     ],
+     "text": "Take the left passage and go down the stairs to the statue ring. Go left, half way round. A short tunnel on the inside leads to each statue. Clear the Murk Worms on the way, because they attack on sight."
+    },
+    {
+     "title": "North Statue",
+     "pos": [
+      419.8,
+      -148.7,
+      94.5
+     ],
+     "text": "Back to the ring, right, and round to the far side."
+    },
+    {
+     "title": "South-West Statue",
+     "pos": [
+      491.4,
+      -148.7,
+      136
+     ],
+     "text": "Left out of the tunnel and round the west side."
+    },
+    {
+     "title": "South-East Statue",
+     "pos": [
+      491.5,
+      -148.7,
+      53.5
+     ],
+     "text": "Left out of the tunnel and past the south statue."
+    },
+    {
+     "title": "North-West Statue",
+     "pos": [
+      443.9,
+      -148.7,
+      136.1
+     ],
+     "text": "Left out of the tunnel, up the east side and past the north statue."
+    },
+    {
+     "title": "North-East Statue",
+     "pos": [
+      443.4,
+      -148.7,
+      53.8
+     ],
+     "text": "Right out of the tunnel, past the north statue. This is the last one, and Atal'alarion appears in the pool below."
+    },
+    {
+     "title": "Jump to the Pool",
+     "pos": [
+      453.5,
+      -148.7,
+      45
+     ],
+     "text": "Jump off the left side of the balcony onto the walkway round the pool, 25 yards down. Clear the worms and heal up.",
+     "drop": [
+      459,
+      -173.2,
+      42.5
+     ]
+    },
+    {
+     "at": "atalalarion",
+     "text": "Step down into the shallow water. You can come back up by the ramp on the north side."
+    },
+    {
+     "at": "hukku",
+     "text": "Up the ramp on the north side, past the altar and along the hall. The spiral stairs take you up to the entrance. Now take the left passage and go up the stairs. On the third landing take the hallway to the balcony."
+    },
+    {
+     "at": "mijan",
+     "text": "Back to the landing and up the rest of the stairs to the ring. Turn right and keep going round this way for all six. Take the stairs down on the outside, then the hallway on that landing, back under the ring to his balcony. Do not go further down."
+    },
+    {
+     "at": "zullor",
+     "text": "Back up to the ring and right. His stairs are on the inside of the ring."
+    },
+    {
+     "at": "zolo",
+     "text": "Back up and on round the ring. Down on the outside, then the hallway on that landing."
+    },
+    {
+     "at": "gasher",
+     "text": "The same again: up, on round the ring, down on the outside and in through the hallway."
+    },
+    {
+     "at": "loro",
+     "text": "Up and on round the ring, then down the stairs on the inside. When all six are dead, the barrier to Jammal'an is gone."
+    },
+    {
+     "title": "The Jump",
+     "pos": [
+      466.7,
+      -66.4,
+      34.5
+     ],
+     "text": "From Loro's balcony you can jump to the dragon floor, 25 yards down. You go first, and everyone follows at once: a pack is close by. Do not go near the hole in the middle: it drops to the basement and will probably kill you.",
+     "drop": [
+      466.7,
+      -91.3,
+      43
+     ]
+    },
+    {
+     "at": "jammalan",
+     "text": "Turn left along the wall and take the south-east hall. It bends left through the broken barrier into a room full of pews. Clear all of the packs first. They fear you, so pull each one back to the corner. If a spirit rises and chases you, keep away from it: it fades after about 30 s."
+    },
+    {
+     "at": "dreamscythe",
+     "text": "Back to the big round floor. Clear the packs around it, and those in front of the north stairs."
+    },
+    {
+     "at": "avatar",
+     "text": "Optional, and you need the quest item. From the round floor take the north-west hall. It bends left into his room."
+    },
+    {
+     "at": "morphaz",
+     "text": "Leave by the far door and follow the hall back to the round floor, then right and down the south hall. Clear until you see them."
+    },
+    {
+     "at": "eranikus",
+     "text": "Left through the doorway into the last room. Check that no dragonkin are left behind you."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "name": "Without the basement",
+   "note": "The six trolls, Jammal'an, the dragons and Eranikus. The basement and the Avatar are optional.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. Two passages lead ahead to the stairs, and both reach the same ring. Priests here heal: interrupt them. Big zombies hit hardest, so keep those on you."
+    },
+    {
+     "at": "hukku",
+     "text": "Take the left passage and go up the stairs, not down. On the third landing take the hallway to the balcony."
+    },
+    {
+     "at": "mijan",
+     "text": "Back to the landing and up the rest of the stairs to the ring. Turn right and keep going round this way for all six. Take the stairs down on the outside, then the hallway on that landing, back under the ring to his balcony. Do not go further down."
+    },
+    {
+     "at": "zullor",
+     "text": "Back up to the ring and right. His stairs are on the inside of the ring."
+    },
+    {
+     "at": "zolo",
+     "text": "Back up and on round the ring. Down on the outside, then the hallway on that landing."
+    },
+    {
+     "at": "gasher",
+     "text": "The same again: up, on round the ring, down on the outside and in through the hallway."
+    },
+    {
+     "at": "loro",
+     "text": "Up and on round the ring, then down the stairs on the inside. When all six are dead, the barrier to Jammal'an is gone."
+    },
+    {
+     "title": "The Jump",
+     "pos": [
+      466.7,
+      -66.4,
+      34.5
+     ],
+     "text": "From Loro's balcony you can jump to the dragon floor, 25 yards down. You go first, and everyone follows at once: a pack is close by. Do not go near the hole in the middle: it drops to the basement and will probably kill you.",
+     "drop": [
+      466.7,
+      -91.3,
+      43
+     ]
+    },
+    {
+     "at": "jammalan",
+     "text": "Turn left along the wall and take the south-east hall. It bends left through the broken barrier into a room full of pews. Clear all of the packs first. They fear you, so pull each one back to the corner. If a spirit rises and chases you, keep away from it: it fades after about 30 s."
+    },
+    {
+     "at": "dreamscythe",
+     "text": "Back to the big round floor. Clear the packs around it, and those in front of the north stairs."
+    },
+    {
+     "at": "morphaz",
+     "text": "Clear your way down the south hall until you see them."
+    },
+    {
+     "at": "eranikus",
+     "text": "Left through the doorway into the last room. Check that no dragonkin are left behind you."
+    }
+   ]
+  }
+ ]
+}
