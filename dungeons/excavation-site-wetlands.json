@@ -157,9 +157,9 @@
    "name": "Highland Horror",
    "kind": "boss",
    "pos": [
-    3780,
-    134,
-    -1635
+    3935,
+    139.1,
+    -1655
    ],
    "approx": true,
    "notes": [
@@ -246,11 +246,11 @@
     },
     {
      "at": "horror",
-     "text": "Short detour into the dead end on the north side of the dig. Slimes surround him: clear those first."
+     "text": "Leave the dig by the south exit. He stands beside the small camp hut just outside it. Slimes surround him: clear those first."
     },
     {
      "at": "guardian",
-     "text": "Take the long south exit out of the dig, then east past the spiders to the ruins. It stays inactive until someone uses the Archival Panel, on the right, so set up first."
+     "text": "Follow the path south, then east past the spiders to the ruins. It stays inactive until someone uses the Archival Panel, on the right, so set up first."
     }
    ]
   }

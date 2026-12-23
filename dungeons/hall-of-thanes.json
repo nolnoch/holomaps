@@ -184,9 +184,9 @@
    "name": "Magmatus",
    "kind": "boss",
    "pos": [
-    -165,
+    -174.6,
     486.3,
-    -178
+    -204
    ],
    "notes": [
     "Kill the Dark Iron Summoner beside him first, and interrupt its spells.",
@@ -260,11 +260,11 @@
     },
     {
      "at": "magmatus",
-     "text": "Go through the hole and along the tunnel into the big cave. The Dark Iron dwarves start here. Clear them on your way in, and keep clear of the dynamite they throw."
+     "text": "Go through the hole and along the tunnel into the big cave. The Dark Iron dwarves start here. Clear them on your way in, and keep clear of the dynamite they throw. Magmatus waits at the far end, on the right."
     },
     {
      "at": "plunder",
-     "text": "Leave the cave by the tunnel on the left. It goes up into a hall with four pillars. Plunder walks up and down here, so look before you step in."
+     "text": "Go back across the cave and take the tunnel on its other side, not the way you came in. It goes up into a hall with four pillars. Plunder walks up and down here, so look before you step in."
     },
     {
      "at": "durgen",
