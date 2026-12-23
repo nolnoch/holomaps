@@ -1,0 +1,518 @@
+{
+ "name": "Zul'Farrak",
+ "subtitle": "Tanaris · levels 44–54",
+ "gameBuild": "1.60.1.71542",
+ "terrain": {
+  "wdt": 791169,
+  "margin": 25,
+  "boxed": true,
+  "rooms": [
+   {
+    "area": 1176,
+    "box": [
+     -1435,
+     700,
+     -1180,
+     960
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -1570,
+     740,
+     -1435,
+     935
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -1733,
+     850,
+     -1570,
+     1010
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -1705,
+     640,
+     -1570,
+     850
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -1900,
+     800,
+     -1705,
+     975
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -1960,
+     600,
+     -1705,
+     800
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -1833,
+     970,
+     -1700,
+     1133
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -1960,
+     975,
+     -1800,
+     1100
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -2020,
+     1100,
+     -1833,
+     1233
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -2020,
+     1233,
+     -1833,
+     1400
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -1833,
+     1133,
+     -1733,
+     1200
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -1833,
+     1133,
+     -1570,
+     1380
+    ]
+   },
+   {
+    "area": 1176,
+    "box": [
+     -1700,
+     935,
+     -1435,
+     1170
+    ]
+   }
+  ]
+ },
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "skip": [],
+ "zones": [
+  {
+   "id": "road",
+   "name": "Entrance Road",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "yard",
+   "name": "First Courtyards",
+   "color": "#a3e635"
+  },
+  {
+   "id": "antu",
+   "name": "Antu'sul's Valley",
+   "color": "#fb923c"
+  },
+  {
+   "id": "theka",
+   "name": "Theka's Court",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "grave",
+   "name": "Graveyard",
+   "color": "#c084fc"
+  },
+  {
+   "id": "stairs",
+   "name": "Pyramid",
+   "color": "#f472b6"
+  },
+  {
+   "id": "pool",
+   "name": "Sacred Pool",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "ukorz",
+   "name": "Ukorz's Terrace",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Entrance Road",
+   "zone": "road"
+  },
+  "1": {
+   "name": "First Courtyard",
+   "zone": "yard"
+  },
+  "2": {
+   "name": "Middle Courtyard",
+   "zone": "yard"
+  },
+  "3": {
+   "name": "East Courtyard",
+   "zone": "theka"
+  },
+  "4": {
+   "name": "Theka's Court",
+   "zone": "theka"
+  },
+  "5": {
+   "name": "Antu'sul's Lair",
+   "zone": "antu"
+  },
+  "6": {
+   "name": "Ukorz's Terrace",
+   "zone": "ukorz"
+  },
+  "7": {
+   "name": "Graveyard",
+   "zone": "grave"
+  },
+  "8": {
+   "name": "Pyramid Court",
+   "zone": "stairs"
+  },
+  "9": {
+   "name": "Pyramid",
+   "zone": "stairs"
+  },
+  "10": {
+   "name": "Way to the Pool",
+   "zone": "pool"
+  },
+  "11": {
+   "name": "Sacred Pool",
+   "zone": "pool"
+  },
+  "12": {
+   "name": "South Courtyard",
+   "zone": "pool"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Zul'Farrak",
+   "url": "https://wow.gg/guides/zulfarrak"
+  },
+  {
+   "label": "BlazingBoost: Zul'Farrak",
+   "url": "https://blazingboost.com/wow-forever-classic/wow-forever-zulfarrak-guide"
+  },
+  {
+   "label": "Warcraft Wiki: Zul'Farrak",
+   "url": "https://warcraft.wiki.gg/wiki/Zul%27Farrak"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -1213.52,
+    8.93,
+    841.59
+   ],
+   "notes": []
+  },
+  {
+   "id": "antusul",
+   "name": "Antu'sul",
+   "kind": "boss",
+   "pos": [
+    -1815.8,
+    15,
+    670.4
+   ],
+   "notes": [
+    "Optional. Basilisks run in at the pull, and again later: pick them up at once.",
+    "Kill his totems: Earthgrab holds you in place, Healing Ward heals him.",
+    "Interrupt Healing Wave."
+   ]
+  },
+  {
+   "id": "theka",
+   "name": "Theka the Martyr",
+   "kind": "boss",
+   "pos": [
+    -1778,
+    8.9,
+    859.7
+   ],
+   "notes": [
+    "Scarabs join the fight.",
+    "Remove Fevered Plague: it is a disease.",
+    "Late in the fight he is immune to some kinds of damage."
+   ]
+  },
+  {
+   "id": "zumrah",
+   "name": "Witch Doctor Zum'rah",
+   "kind": "boss",
+   "pos": [
+    -1912.2,
+    11.6,
+    1016.1
+   ],
+   "notes": [
+    "Zombies rise from the graves: pick them up.",
+    "Kill the ward he puts down.",
+    "Interrupt Shadow Bolt Volley and his heals."
+   ]
+  },
+  {
+   "id": "executioner",
+   "name": "Sandfury Executioner",
+   "kind": "npc",
+   "pos": [
+    -1886.8,
+    46,
+    1289.9
+   ],
+   "notes": [
+    "Cleaves: turn him away from the group.",
+    "The cages behind him start the stairs event."
+   ]
+  },
+  {
+   "id": "nekrum",
+   "name": "Nekrum and Sezz'ziz",
+   "kind": "boss",
+   "pos": [
+    -1883.7,
+    8.9,
+    1199.7
+   ],
+   "notes": [
+    "Kill Nekrum Gutchewer first.",
+    "Interrupt Shadowpriest Sezz'ziz's heals. His Psychic Scream makes players run in fear.",
+    "More trolls keep coming: pick them up."
+   ]
+  },
+  {
+   "id": "bly",
+   "name": "Sergeant Bly's crew",
+   "kind": "npc",
+   "pos": [
+    -1891.8,
+    8.9,
+    1206
+   ],
+   "notes": [
+    "Optional, for a quest item. They attack when you talk to Bly: drink first.",
+    "Kill Murta, the healer, and Oro first."
+   ]
+  },
+  {
+   "id": "enddoor",
+   "name": "End Door",
+   "kind": "npc",
+   "pos": [
+    -1854.5,
+    16.1,
+    1142.9
+   ],
+   "notes": [
+    "Closed until Weegli blows it up after the stairs event."
+   ]
+  },
+  {
+   "id": "velratha",
+   "name": "Hydromancer Velratha",
+   "kind": "boss",
+   "pos": [
+    -1698.2,
+    9.4,
+    1210.7
+   ],
+   "notes": [
+    "Walks beside the pool: pull her alone.",
+    "Interrupt her heals."
+   ]
+  },
+  {
+   "id": "gahzrilla",
+   "name": "Gahz'rilla",
+   "kind": "boss",
+   "pos": [
+    -1650.9,
+    10.9,
+    1171.9
+   ],
+   "notes": [
+    "Optional. Rises from the pool when someone strikes the gong with the Mallet of Zul'Farrak.",
+    "Fight with your back to a wall: Slam throws you back.",
+    "Freeze Solid stops players for a few seconds."
+   ]
+  },
+  {
+   "id": "ukorz",
+   "name": "Ukorz and Ruuzlu",
+   "kind": "boss",
+   "pos": [
+    -1727.5,
+    54.9,
+    1017.4
+   ],
+   "notes": [
+    "Turn both away from the group: Wide Slash and Cleave hit everyone in front.",
+    "Kill Ruuzlu first."
+   ]
+  },
+  {
+   "id": "zerillis",
+   "name": "Zerillis",
+   "kind": "rare",
+   "pos": [
+    -1674.2,
+    8.9,
+    904.9
+   ],
+   "notes": [
+    "Rare. Shoots and nets players: pull him round a corner."
+   ]
+  },
+  {
+   "id": "sandarr",
+   "name": "Sandarr Dunereaver",
+   "kind": "rare",
+   "pos": [
+    -1546.2,
+    8.9,
+    1015.5
+   ],
+   "notes": [
+    "Rare."
+   ]
+  },
+  {
+   "id": "dustwraith",
+   "name": "Dustwraith",
+   "kind": "rare",
+   "pos": [
+    -1863.9,
+    12.9,
+    1151.7
+   ],
+   "notes": [
+    "Rare."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Every boss",
+   "note": "Once round the city, with Antu'sul and the pool.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the road between the walls.",
+     "title": "Entrance"
+    },
+    {
+     "at": "antusul",
+     "text": "Go straight through the first courtyard and bear a little left into the next one. Towards its far end, take the opening on the right. It leads into the east courtyard: turn left there, out through the gap. The passage on the left goes to Theka. Go up the slope on the right instead, and straight across the valley to the cave."
+    },
+    {
+     "at": "theka",
+     "text": "Come out of the cave and go straight back across the valley, past the slope you came up by. The gap at the end leads down into the next court. He is on the left."
+    },
+    {
+     "at": "zumrah",
+     "text": "Go straight across the court and out by the passage on the far side. It leads into the graveyard. His hut is ahead, against the wall. Stay off the graves on the way."
+    },
+    {
+     "at": "executioner",
+     "text": "Out of the hut, bear right across the graveyard to the gap in the far right corner. Go straight across the big court to the pyramid, and clear the court first. Then go up the stairs and into the room at the top. Kill the Executioner. Do not open a cage before the group is rested.",
+     "title": "The Cages"
+    },
+    {
+     "at": "nekrum",
+     "text": "Open one cage. The prisoners walk out to the top of the stairs: fight there with them, and do not run down. After two waves, the last one waits at the foot with these two. The prisoners run down to them, so follow. Then talk to Weegli at once, and he blows up the End Door: the prisoners leave after a few minutes. Talk to Bly only if you want to fight him."
+    },
+    {
+     "at": "velratha",
+     "text": "With the stairs behind you, leave the court by the passage on the right. It opens into the court with the pool. She walks beside the pool, on the right."
+    },
+    {
+     "at": "gahzrilla",
+     "text": "Follow the edge of the pool to the gong at its left end. Clear the whole court before anyone strikes it. You need the Mallet of Zul'Farrak: without it, go on to the End Door."
+    },
+    {
+     "at": "ukorz",
+     "text": "Go back through the passage to the pyramid court. Turn sharp right there, up the slope to the End Door. Behind it a long ramp goes up to the terrace. They stand at the far end."
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "name": "Straight to Ukorz",
+   "note": "Without Antu'sul, Velratha and Gahz'rilla.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the road between the walls.",
+     "title": "Entrance"
+    },
+    {
+     "at": "theka",
+     "text": "Go straight through the first courtyard and bear a little left into the next one. Towards its far end, take the opening on the right. It leads into the east courtyard: turn left there, out through the gap, and take the passage on the left. He stands in the court at its end."
+    },
+    {
+     "at": "zumrah",
+     "text": "Go straight across the court and out by the passage on the far side. It leads into the graveyard. His hut is ahead, against the wall. Stay off the graves on the way."
+    },
+    {
+     "at": "executioner",
+     "text": "Out of the hut, bear right across the graveyard to the gap in the far right corner. Go straight across the big court to the pyramid, and clear the court first. Then go up the stairs and into the room at the top. Kill the Executioner. Do not open a cage before the group is rested.",
+     "title": "The Cages"
+    },
+    {
+     "at": "nekrum",
+     "text": "Open one cage. The prisoners walk out to the top of the stairs: fight there with them, and do not run down. After two waves, the last one waits at the foot with these two. The prisoners run down to them, so follow. Then talk to Weegli at once, and he blows up the End Door: the prisoners leave after a few minutes. Talk to Bly only if you want to fight him."
+    },
+    {
+     "at": "ukorz",
+     "text": "With the stairs behind you, go up the slope ahead on the right to the End Door. Behind it a long ramp goes up to the terrace. They stand at the far end."
+    }
+   ]
+  }
+ ]
+}

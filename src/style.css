@@ -12,6 +12,8 @@ button[aria-pressed=true] { border-color: var(--route); color: var(--route); }
 button:disabled { opacity: .35; cursor: default; }
 
 #head { position: fixed; top: 1.4rem; left: 1.6rem; max-width: min(25rem, calc(100vw - 3.2rem)); pointer-events: none; }
+/* A soft shade behind the title, so that bright walls do not wash it out. */
+#head::before { content: ""; position: absolute; z-index: -1; inset: -1.4rem -6rem -1.6rem -1.6rem; background: linear-gradient(90deg, #04090fd9 70%, #04090f00); mask: linear-gradient(#000 82%, #0000); }
 #head h1 { font-size: 2rem; font-weight: 600; line-height: 1.1; text-wrap: balance; }
 #where { display: flex; gap: .4rem; margin-bottom: .7rem; }
 #where > * { font: inherit; color: var(--dim); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: .35rem .6rem; max-width: 100%; text-decoration: none; cursor: pointer; pointer-events: auto; }
