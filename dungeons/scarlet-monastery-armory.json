@@ -1,0 +1,193 @@
+{
+ "name": "Scarlet Monastery: Armory",
+ "subtitle": "Tirisfal Glades · levels 35–37",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7958654,
+ "placedOn": 788662,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 20,
+ "top": 60,
+ "skip": [
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "zones": [
+  {
+   "id": "yard",
+   "name": "Training Grounds",
+   "color": "#a3e635"
+  },
+  {
+   "id": "foot",
+   "name": "Footman's Armory",
+   "color": "#fb923c"
+  },
+  {
+   "id": "crusader",
+   "name": "Crusader's Armory",
+   "color": "#f472b6"
+  },
+  {
+   "id": "hall",
+   "name": "Hall of Champions",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Hall of Champions",
+   "zone": "hall"
+  },
+  "1": {
+   "name": "Long Hall",
+   "zone": "crusader"
+  },
+  "2": {
+   "name": "Long Hall",
+   "zone": "crusader"
+  },
+  "3": {
+   "name": "Long Hall",
+   "zone": "crusader"
+  },
+  "4": {
+   "name": "Long Hall",
+   "zone": "crusader"
+  },
+  "5": {
+   "name": "Long Hall",
+   "zone": "crusader"
+  },
+  "6": {
+   "name": "Footman's Armory",
+   "zone": "foot"
+  },
+  "7": {
+   "name": "Stairs Down",
+   "zone": "foot"
+  },
+  "8": {
+   "name": "Training Grounds",
+   "zone": "yard"
+  },
+  "9": {
+   "name": "Entrance Hall",
+   "zone": "yard"
+  },
+  "10": {
+   "name": "Entrance Hall",
+   "zone": "yard"
+  },
+  "11": {
+   "name": "Crusader's Armory",
+   "zone": "crusader"
+  },
+  "12": {
+   "name": "Entrance",
+   "zone": "yard"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Scarlet Monastery Armory",
+   "url": "https://wow.gg/guides/scarlet-monastery-armory"
+  },
+  {
+   "label": "Gamer Guides: Scarlet Monastery",
+   "url": "https://gamer-guides.com/warcraft-forever/scarlet-monastery-guide/"
+  },
+  {
+   "label": "Warcraft Wiki: Scarlet Monastery Armory",
+   "url": "https://warcraft.wiki.gg/wiki/Scarlet_Monastery_Armory"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -1610.8,
+    18.7,
+    -323.4
+   ],
+   "notes": []
+  },
+  {
+   "id": "herod",
+   "name": "Herod",
+   "kind": "boss",
+   "pos": [
+    -1965.1,
+    6.3,
+    -431.6
+   ],
+   "notes": [
+    "He opens with a charge and hits hard at once.",
+    "Whirlwind comes every 15 to 25 seconds and lasts 10. Everyone in melee runs out, you too.",
+    "He enrages at 30%: save a cooldown for it.",
+    "When he dies, about 20 weak Trainees run in. Stay together and use area damage."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "One way to one boss.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the passage.",
+     "title": "Entrance"
+    },
+    {
+     "title": "Training Grounds",
+     "pos": [
+      -1677,
+      18.7,
+      -338
+     ],
+     "text": "The passage ends in a short hall. The door to the courtyard is on the other side of it, a little to the right."
+    },
+    {
+     "title": "Footman's Armory",
+     "pos": [
+      -1751,
+      8,
+      -373
+     ],
+     "text": "Straight on to the far wall, then right to the door in its middle. Go down the stairs. Enemies walk the narrow halls: wait for them before you pull. Guardsmen can disarm you."
+    },
+    {
+     "title": "Crusader's Armory",
+     "pos": [
+      -1845,
+      18.8,
+      -422
+     ],
+     "text": "Cross the hall to the far right corner and go up the stairs. Conjurors bring a fire elemental, and Myrmidons enrage when they are low on health."
+    },
+    {
+     "title": "Herod's Door",
+     "pos": [
+      -1928,
+      18.6,
+      -431.5
+     ],
+     "text": "Cross this hall to the far left corner. The door there leads into a long hall: turn right and follow it to its end. His door is on the left."
+    },
+    {
+     "at": "herod",
+     "text": "Through the door you stand above his arena. The walkway leads down round the side to the floor. Rest before you go in: his first hits are the hardest."
+    }
+   ]
+  }
+ ]
+}
