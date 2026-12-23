@@ -5,7 +5,7 @@ import type { Vec3 } from '../../src/shared/format.ts';
 import { LIQUID_CELL, type WaterTile } from '../../src/shared/paths.ts';
 import { getFile, getFiles } from './casc.ts';
 import { collidable } from './navmesh.ts';
-import { fromWow, loadWmo, TRI_COLLISION, type Group, type Wmo } from './wmo.ts';
+import { fromWow, loadWmo, TRI_COLLISION, type Group, type Liquid, type Wmo } from './wmo.ts';
 
 export const CHUNK = 100 / 3; // yards
 const TILE = CHUNK * 16, MID = 32 * TILE;
@@ -52,15 +52,39 @@ export async function loadTerrain(wdt: number, areas: Set<number>): Promise<Terr
   return { chunks, ...await placements(used) };
 }
 
-/** One building that stands on a terrain map, moved to its place there. Its groups stay the rooms; the land around it is left out. */
-export async function loadPlacedWmo(wdt: number, wmo: number): Promise<Wmo> {
-  const at = (await placements((await tileList(wdt)).map((t) => t.obj).filter(Boolean))).wmos.filter((p) => p.file === wmo);
-  if (at.length !== 1) throw new Error(`WDT ${wdt}: building ${wmo} is placed ${at.length} times, expected once`);
-  const w = await loadWmo(wmo), wet = w.groups.find((g) => g.liquid);
-  if (wet) throw new Error(`building ${wmo}: group ${wet.index} has water, which is not supported for a placed building`);
-  for (const g of w.groups) for (let i = 0; i < g.positions.length; i += 3) g.positions.set(local(at[0], g.positions, i), i);
-  for (const p of w.portals) p.verts = p.verts.map((v) => local(at[0], v, 0));
-  return w;
+/** Buildings that stand on a terrain map, moved to their places there. Their groups stay the rooms, numbered on from the first building's; the land around them is left out, except the patches in `ground`: one more group each, with the sea and everything that stands there. */
+export async function loadPlacedWmo(wdt: number, wmo: number, more: number[] = [], ground: TerrainRoom[] = []): Promise<Wmo & { water: WaterTile[] }> {
+  const all = (await placements((await tileList(wdt)).map((t) => t.obj).filter(Boolean))).wmos, out = { groups: [], materials: [], portals: [], water: [] } as Wmo & { water: WaterTile[] };
+  for (const id of [wmo, ...more]) {
+    const at = all.filter((p) => p.file === id), w = await loadWmo(id), first = out.groups.length;
+    if (at.length !== 1) throw new Error(`WDT ${wdt}: building ${id} is placed ${at.length} times, expected once`);
+    for (const g of w.groups) {
+      for (let i = 0; i < g.positions.length; i += 3) g.positions.set(local(at[0], g.positions, i), i);
+      out.groups.push({ ...g, index: first + g.index, liquid: g.liquid && placedLiquid(at[0], g.liquid) });
+    }
+    if (id === wmo) out.materials = w.materials;
+    out.portals.push(...w.portals.map((p) => ({ a: first + p.a, b: first + p.b, verts: p.verts.map((v) => local(at[0], v, 0)) })));
+  }
+  if (ground.length) {
+    const land = await loadAdt(wdt, ground, { without: [wmo, ...more] }), first = out.groups.length;
+    out.groups.push(...land.groups.map((g) => ({ ...g, index: first + g.index })));
+    out.water = land.water;
+  }
+  return out;
+}
+/** Water squares must stay in line with the map's axes, but the building may be turned: lay a new grid over the turned water and look up every square. */
+function placedLiquid(p: Placement, L: Liquid): Liquid {
+  const S = LIQUID_CELL, W = L.nx - 1, H = L.ny - 1, at = (u: number, v: number) => local(p, [L.corner[0] + u * S, 0, L.corner[2] - v * S], 0), o = at(0, 0), du = at(1, 0), dv = at(0, 1);
+  if (Math.abs(du[1] - o[1]) + Math.abs(dv[1] - o[1]) > 0.01 || Math.abs(p.scale - 1) > 0.001) throw new Error(`building ${p.file}: its water is tilted or scaled, which is not supported`);
+  const ends = [o, at(W, 0), at(0, H), at(W, H)], x0 = Math.min(...ends.map((e) => e[0])), x1 = Math.max(...ends.map((e) => e[0])), z0 = Math.min(...ends.map((e) => e[2])), z1 = Math.max(...ends.map((e) => e[2]));
+  const nx = Math.ceil((x1 - x0) / S - 0.01) + 1, ny = Math.ceil((z1 - z0) / S - 0.01) + 1, dot = (d: Vec3, x: number, z: number) => ((x - o[0]) * (d[0] - o[0]) + (z - o[2]) * (d[2] - o[2])) / (S * S);
+  const back = (i: number, j: number) => { const x = x0 + i * S, z = z1 - j * S; return [dot(du, x, z), dot(dv, x, z)]; }, clamp = (v: number, n: number) => Math.min(n, Math.max(0, v));
+  const tiles = Uint8Array.from({ length: (nx - 1) * (ny - 1) }, (_, k) => { const [u, v] = back(k % (nx - 1) + 0.5, Math.floor(k / (nx - 1)) + 0.5).map(Math.floor); return u >= 0 && v >= 0 && u < W && v < H ? L.tiles[u + v * W] : 15; });
+  const heights = Float32Array.from({ length: nx * ny }, (_, k) => {
+    const [u, v] = back(k % nx, Math.floor(k / nx)), a = clamp(u, W), b = clamp(v, H), i = Math.min(W - 1, Math.floor(a)), j = Math.min(H - 1, Math.floor(b)), h = (m: number, n: number) => L.heights[i + m + (j + n) * L.nx], fu = a - i, fv = b - j;
+    return o[1] + (h(0, 0) * (1 - fu) + h(1, 0) * fu) * (1 - fv) + (h(0, 1) * (1 - fu) + h(1, 1) * fu) * fv;
+  });
+  return { nx, ny, corner: [x0, o[1], z1], heights, tiles, type: L.type };
 }
 /** loadWmo already turned (x, y, z) into (x, z, -y): turn back to local axes before placing. */
 const local = (p: Placement, v: ArrayLike<number>, i: number) => p.toApp(v[i], -v[i + 2], v[i + 1]);
@@ -131,8 +155,8 @@ export function modelCollision(file: Buffer): { pos: Vec3[]; idx: number[] } | u
 export interface TerrainRoom { area: number; box?: [number, number, number, number] }
 
 /** One group per room: the ground, buildings and models that stand in it. The first room that matches a chunk gets it;
- *  chunks that have a listed area id but are in no box go to the nearest room. */
-export async function loadAdt(wdt: number, rooms: TerrainRoom[]): Promise<Wmo & { water: WaterTile[] }> {
+ *  chunks that have a listed area id but are in no box go to the nearest room, or are left out of a `patch`. */
+export async function loadAdt(wdt: number, rooms: TerrainRoom[], patch?: { without: number[] /* buildings that are loaded on their own */ }): Promise<Wmo & { water: WaterTile[] }> {
   const t = await loadTerrain(wdt, new Set(rooms.map((r) => r.area))), room = new Map<string, number>(), water: WaterTile[] = [];
   const build = rooms.map(() => ({ pos: [] as number[], idx: [] as number[] }));
   const direct = t.chunks.map((c) => { const x = c.corner[0] + CHUNK / 2, z = c.corner[2] - CHUNK / 2; return rooms.findIndex((r) => r.area === c.area && (!r.box || (x >= r.box[0] && z >= r.box[1] && x <= r.box[2] && z <= r.box[3]))); });
@@ -140,6 +164,7 @@ export async function loadAdt(wdt: number, rooms: TerrainRoom[]): Promise<Wmo & 
   rooms.forEach((r, i) => { if (!direct.includes(i)) throw new Error(`room ${i}: no chunk of area ${r.area} is in it`); });
   const add = (r: number, pts: Vec3[]) => { const b = build[r]; for (const p of pts) { b.idx.push(b.pos.length / 3); b.pos.push(...p); } };
   for (const [i, c] of t.chunks.entries()) {
+    if (patch && direct[i] < 0) continue;
     const r = direct[i] >= 0 ? direct[i] : nearestRoom(c);
     room.set(`${c.cx},${c.cy}`, r); water.push(...c.water);
     const m = chunkMesh(c), base = build[r].pos.length / 3;
@@ -156,7 +181,7 @@ export async function loadAdt(wdt: number, rooms: TerrainRoom[]): Promise<Wmo & 
     const v = s.pos.map((q) => p.toApp(...q));
     for (let k = 0; k < s.idx.length; k += 3) put(v[s.idx[k]], v[s.idx[k + 1]], v[s.idx[k + 2]]);
   }
-  for (const p of t.wmos.filter((q) => near(q.pos, CHUNK * 4))) for (const g of (await loadWmo(p.file)).groups) {
+  for (const p of t.wmos.filter((q) => near(q.pos, CHUNK * 4) && !patch?.without.includes(q.file))) for (const g of (await loadWmo(p.file)).groups) {
     const v = (i: number) => local(p, g.positions, i * 3);
     for (let k = 0; k < g.triFlags.length; k++) if (collidable(g.triFlags[k])) put(v(g.indices[k * 3]), v(g.indices[k * 3 + 1]), v(g.indices[k * 3 + 2]));
   }

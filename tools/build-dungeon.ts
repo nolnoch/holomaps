@@ -15,6 +15,10 @@ interface Config {
   wmo?: number;
   /** The terrain map (WDT) that `wmo` stands on, if it is not a map of its own. */
   placedOn?: number;
+  /** With `placedOn`: more buildings on that map that belong to the dungeon. Their groups are numbered on from the last group of `wmo`. */
+  more?: number[];
+  /** With `placedOn`: patches of the map's land that belong to the dungeon, such as a cove. Numbered on after the buildings' groups. */
+  ground?: TerrainRoom[];
   /** For a `wmo`: leave out whatever is farther than this many yards from ground you can reach from the entrance. */
   margin?: number;
   /** For a `wmo`: leave out whatever is higher than this, such as bare rock far above the rooms. */
@@ -35,7 +39,7 @@ const problems: string[] = [];
 const r2 = (p: ArrayLike<number>): Vec3 => [0, 1, 2].map((k) => Math.round(p[k] * 100) / 100) as Vec3;
 
 if (!cfg.wmo === !cfg.terrain) throw new Error(`${id}: the config needs either "wmo" or "terrain"`);
-const land = cfg.terrain && await loadAdt(cfg.terrain.wdt, cfg.terrain.rooms), w = land ?? await (cfg.placedOn ? loadPlacedWmo(cfg.placedOn, cfg.wmo!) : loadWmo(cfg.wmo!));
+const land = cfg.terrain && await loadAdt(cfg.terrain.wdt, cfg.terrain.rooms), placed = cfg.placedOn ? await loadPlacedWmo(cfg.placedOn, cfg.wmo!, cfg.more, cfg.ground) : undefined, w = land ?? placed ?? await loadWmo(cfg.wmo!);
 // Lava is liquid type 7, or a tile whose own low bits say so (Ragefire Chasm).
 const isLava = (type: number, tile: number) => type === 7 || (tile & 3) === 2;
 const liquid = (lava: boolean) => w.groups.flatMap((g) => {
@@ -47,7 +51,7 @@ const liquid = (lava: boolean) => w.groups.flatMap((g) => {
     return [{ x: L.corner[0] + tx * LIQUID_CELL, z: L.corner[2] - (ty + 1) * LIQUID_CELL, y: L.heights[tx + ty * L.nx], corners: [[0, 1], [0, 0], [1, 0], [1, 1]].map(([i, j]) => L.heights[tx + i + (ty + j) * L.nx]) }];
   });
 });
-const water: WaterTile[] = land?.water ?? liquid(false), lava = land ? [] : liquid(true);
+const water: WaterTile[] = land?.water ?? [...liquid(false), ...placed?.water ?? []], lava = land ? [] : liquid(true);
 // Terrain runs on far behind the hills: keep only what stands near ground a player can reach from the entrance.
 const entrance = cfg.markers.find((m) => m.kind === 'entrance');
 if (!entrance) throw new Error(`${id}: the config has no entrance marker`);

@@ -1,0 +1,485 @@
+{
+ "name": "The Deadmines",
+ "subtitle": "Westfall · levels 18–23",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 108483,
+ "placedOn": 780605,
+ "more": [
+  108538
+ ],
+ "ground": [
+  {
+   "area": 1582,
+   "box": [
+    -60,
+    -1060,
+    200,
+    -640
+   ]
+  }
+ ],
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 20,
+ "crop": {
+  "53": [
+   -20,
+   44
+  ]
+ },
+ "skip": [
+  11,
+  25,
+  28,
+  36,
+  37,
+  38,
+  39,
+  44,
+  45,
+  48,
+  49,
+  50
+ ],
+ "zones": [
+  {
+   "id": "mines",
+   "name": "Defias Mines",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "mast",
+   "name": "Mast Room",
+   "color": "#a3e635"
+  },
+  {
+   "id": "foundry",
+   "name": "Goblin Foundry",
+   "color": "#fb923c"
+  },
+  {
+   "id": "cannon",
+   "name": "Cannon Tunnel",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "cove",
+   "name": "Ironclad Cove",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "ship",
+   "name": "The Ship",
+   "color": "#c084fc"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Mine Tunnel",
+   "zone": "mines"
+  },
+  "1": {
+   "name": "Mine Tunnel",
+   "zone": "mast"
+  },
+  "2": {
+   "name": "Miner Johnson's Tunnel",
+   "zone": "mast"
+  },
+  "3": {
+   "name": "Miner Johnson's Tunnel",
+   "zone": "mast"
+  },
+  "4": {
+   "name": "First Cave",
+   "zone": "mines"
+  },
+  "5": {
+   "name": "Third Cave",
+   "zone": "mines"
+  },
+  "6": {
+   "name": "Mine Tunnel",
+   "zone": "mines"
+  },
+  "7": {
+   "name": "Mine Tunnel",
+   "zone": "mast"
+  },
+  "8": {
+   "name": "First Cave",
+   "zone": "mines"
+  },
+  "9": {
+   "name": "Second Cave",
+   "zone": "mines"
+  },
+  "10": {
+   "name": "Rhahk'Zor's Cave",
+   "zone": "mines"
+  },
+  "12": {
+   "name": "Passage to the Mast Room",
+   "zone": "mast"
+  },
+  "13": {
+   "name": "Passage to the Cannon",
+   "zone": "cannon"
+  },
+  "14": {
+   "name": "Passage to the Cannon",
+   "zone": "cannon"
+  },
+  "15": {
+   "name": "Gunpowder Alcove",
+   "zone": "cannon"
+  },
+  "16": {
+   "name": "Cannon Tunnel",
+   "zone": "cannon"
+  },
+  "17": {
+   "name": "VanCleef's Cabin",
+   "zone": "ship"
+  },
+  "18": {
+   "name": "Passage to the Foundry",
+   "zone": "foundry"
+  },
+  "19": {
+   "name": "Passage to the Foundry",
+   "zone": "foundry"
+  },
+  "20": {
+   "name": "Passage to the Foundry",
+   "zone": "foundry"
+  },
+  "21": {
+   "name": "Goblin Foundry",
+   "zone": "foundry"
+  },
+  "22": {
+   "name": "The Ship",
+   "zone": "ship"
+  },
+  "23": {
+   "name": "The Ship",
+   "zone": "ship"
+  },
+  "24": {
+   "name": "The Ship",
+   "zone": "ship"
+  },
+  "26": {
+   "name": "The Ship",
+   "zone": "ship"
+  },
+  "27": {
+   "name": "The Ship",
+   "zone": "ship"
+  },
+  "29": {
+   "name": "The Ship",
+   "zone": "ship"
+  },
+  "30": {
+   "name": "The Ship",
+   "zone": "ship"
+  },
+  "31": {
+   "name": "The Ship",
+   "zone": "ship"
+  },
+  "32": {
+   "name": "Front Gangplank",
+   "zone": "ship"
+  },
+  "33": {
+   "name": "The Ship",
+   "zone": "ship"
+  },
+  "34": {
+   "name": "Iron Clad Door",
+   "zone": "cove"
+  },
+  "35": {
+   "name": "Entrance Tunnel",
+   "zone": "mines"
+  },
+  "40": {
+   "name": "Back Gangplank",
+   "zone": "ship"
+  },
+  "41": {
+   "name": "Mast Room",
+   "zone": "mast"
+  },
+  "42": {
+   "name": "Pier",
+   "zone": "cove"
+  },
+  "43": {
+   "name": "Ship Ramps",
+   "zone": "ship"
+  },
+  "46": {
+   "name": "Way Out",
+   "zone": "cove"
+  },
+  "47": {
+   "name": "Way Out",
+   "zone": "cove"
+  },
+  "51": {
+   "name": "Way Out",
+   "zone": "cove"
+  },
+  "52": {
+   "name": "Way Out",
+   "zone": "cove"
+  },
+  "53": {
+   "name": "Ironclad Cove",
+   "zone": "cove"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: The Deadmines",
+   "url": "https://wow.gg/guides/deadmines"
+  },
+  {
+   "label": "Worst Guides Ever: The Deadmines",
+   "url": "https://worstguidesever.com/wow-forever-deadmines-guide/"
+  },
+  {
+   "label": "WoW-Pro: The Deadmines",
+   "url": "https://www.wow-pro.com/15-21-james-the-deadmines-guide/"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    16.4,
+    61.8,
+    -383.1
+   ],
+   "notes": []
+  },
+  {
+   "id": "rhahkzor",
+   "name": "Rhahk'Zor",
+   "kind": "boss",
+   "pos": [
+    192.9,
+    54.4,
+    -448.2
+   ],
+   "notes": [
+    "Pull his two Watchmen first, away from him.",
+    "His slam stuns: start the fight at full health.",
+    "A patrol can come from behind after the fight."
+   ]
+  },
+  {
+   "id": "johnson",
+   "name": "Miner Johnson",
+   "kind": "rare",
+   "pos": [
+    152.5,
+    51.1,
+    -526.4
+   ],
+   "notes": [
+    "Rare. He lowers your armor.",
+    "Do not drag him through other packs."
+   ]
+  },
+  {
+   "id": "sneed",
+   "name": "Sneed's Shredder",
+   "kind": "boss",
+   "pos": [
+    289.5,
+    49.7,
+    -513
+   ],
+   "notes": [
+    "Clear the whole room first, because Terrify makes players run.",
+    "Stay close when the Shredder dies: Sneed jumps out at once.",
+    "Sneed disarms you. The others must wait until you have threat."
+   ]
+  },
+  {
+   "id": "gilnid",
+   "name": "Gilnid",
+   "kind": "boss",
+   "pos": [
+    177.4,
+    19.3,
+    -574.5
+   ],
+   "notes": [
+    "Clear the engineers round him first. They call golems.",
+    "Molten Metal slows and burns.",
+    "The door behind him opens when he dies."
+   ]
+  },
+  {
+   "id": "smite",
+   "name": "Mr. Smite",
+   "kind": "boss",
+   "pos": [
+    22.8,
+    20.4,
+    -797.3
+   ],
+   "notes": [
+    "Kill the two stealthed Blackguards at the foot of the plank first.",
+    "He stuns the group near two thirds and one third of his health, then takes new weapons.",
+    "Be at full health before each stun. Save a cooldown for the last part."
+   ]
+  },
+  {
+   "id": "greenskin",
+   "name": "Captain Greenskin",
+   "kind": "boss",
+   "pos": [
+    59.6,
+    41.6,
+    -820.1
+   ],
+   "notes": [
+    "Face him away from the group because of Cleave.",
+    "Control the caster, then kill the guards before him.",
+    "His harpoon is poisoned: remove the poison if you can."
+   ]
+  },
+  {
+   "id": "vancleef",
+   "name": "Edwin VanCleef",
+   "kind": "boss",
+   "pos": [
+    87.4,
+    39.3,
+    -819.9
+   ],
+   "notes": [
+    "Two Blackguards stand with him and two more come at half health. Pick them up at once."
+   ]
+  },
+  {
+   "id": "cookie",
+   "name": "Cookie",
+   "kind": "boss",
+   "pos": [
+    67.6,
+    17.1,
+    -853.7
+   ],
+   "notes": [
+    "Clear the pirates round him first.",
+    "Interrupt his heal. He also spits acid."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the mine tunnel straight on.",
+     "title": "Entrance"
+    },
+    {
+     "at": "rhahkzor",
+     "text": "Through three caves full of miners, one after the other. Clear as you go, because patrols walk here. After the third cave the tunnel bends left into his cave. The door on the left opens when he dies."
+    },
+    {
+     "at": "johnson",
+     "text": "Through the door. The first side tunnel on the left leads to him. He is not always there: if you skip him, stay on the main tunnel."
+    },
+    {
+     "at": "sneed",
+     "text": "Back to the main tunnel and left, on through the heavy door. Clear the woodcarvers on the floor and on the platforms before you touch the Shredder."
+    },
+    {
+     "at": "gilnid",
+     "text": "The door across the room opens when Sneed dies. The tunnel bends left to another heavy door. Behind it a ramp winds down to the right. Keep to the outer wall on the left and pull small groups up onto the ramp. He is on the floor at the bottom, near the next door."
+    },
+    {
+     "title": "Defias Gunpowder",
+     "pos": [
+      107.4,
+      13.8,
+      -618.3
+     ],
+     "text": "Through the door behind him. The tunnel bends right. One player takes the gunpowder from the alcove on the left."
+    },
+    {
+     "title": "The Cannon",
+     "pos": [
+      109.5,
+      7.2,
+      -656.5
+     ],
+     "text": "Out of the alcove and left to the cannon. Use the gunpowder on it to blow the iron door open. Pirates run at you: the group stands behind you, and you fight them here, not in the cove."
+    },
+    {
+     "title": "End of the Pier",
+     "pos": [
+      9.5,
+      8,
+      -754.5
+     ],
+     "text": "Through the broken door and along the pier. It bends left, then right at the end. Stop before you step off: two Blackguards wait in stealth at the foot of the gangplank."
+    },
+    {
+     "at": "smite",
+     "text": "Kill the two Blackguards, then go up the gangplank on the right. Rest before you pull him."
+    },
+    {
+     "at": "greenskin",
+     "text": "Right along the side of the ship to the far end, then sharp right up the first ramp. At its top turn right, then left up the next one. Go along the gallery to its other end, then right onto the top deck. Pull the pirates in small groups, because the ramps are narrow."
+    },
+    {
+     "at": "vancleef",
+     "text": "Straight on into the cabin on the same deck."
+    },
+    {
+     "title": "Jump to Cookie",
+     "pos": [
+      67.6,
+      41,
+      -838
+     ],
+     "text": "Out of the cabin and right, to the edge of the deck. Hop down to the ledge 8 yards below, then down again to the lowest deck. Clear the top deck first, and do not jump early: the pirates below are still there.",
+     "drop": [
+      67.6,
+      17,
+      -849.8
+     ]
+    },
+    {
+     "at": "cookie",
+     "text": "He stands right where you land, with pirates near him."
+    },
+    {
+     "title": "Way Out",
+     "pos": [
+      93,
+      36,
+      -985
+     ],
+     "text": "Down the gangplank behind him, straight up the shore and into the tunnel on the right. It leads out to Westfall, and you cannot come back in this way."
+    }
+   ]
+  }
+ ]
+}
