@@ -1,0 +1,399 @@
+{
+ "name": "Stratholme: Undead Side",
+ "subtitle": "Eastern Plaguelands · levels 58–60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7956013,
+ "placedOn": 791063,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 20,
+ "skip": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  13,
+  14,
+  15,
+  16,
+  18,
+  19,
+  32,
+  33,
+  34,
+  35,
+  36,
+  42,
+  43,
+  45,
+  46,
+  47,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74
+ ],
+ "zones": [
+  {
+   "id": "elders",
+   "name": "Elders' Square",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "gauntlet",
+   "name": "The Gauntlet",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "nerub",
+   "name": "Nerub'enkan's Ziggurat",
+   "color": "#a3e635"
+  },
+  {
+   "id": "anastari",
+   "name": "Anastari's Ziggurat",
+   "color": "#f472b6"
+  },
+  {
+   "id": "maleki",
+   "name": "Maleki's Ziggurat",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "slaughter",
+   "name": "Slaughter Square",
+   "color": "#fb923c"
+  },
+  {
+   "id": "house",
+   "name": "The Slaughter House",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "12": {
+   "name": "Elders' Square",
+   "zone": "elders"
+  },
+  "17": {
+   "name": "The Gauntlet",
+   "zone": "gauntlet"
+  },
+  "20": {
+   "name": "Rat Trap",
+   "zone": "gauntlet"
+  },
+  "21": {
+   "name": "Gauntlet Gate",
+   "zone": "gauntlet"
+  },
+  "22": {
+   "name": "Gauntlet Gate",
+   "zone": "gauntlet"
+  },
+  "23": {
+   "name": "Gauntlet Gate",
+   "zone": "gauntlet"
+  },
+  "24": {
+   "name": "Slaughter Square",
+   "zone": "slaughter"
+  },
+  "25": {
+   "name": "Slaughter Square",
+   "zone": "slaughter"
+  },
+  "26": {
+   "name": "Nerub'enkan's Ziggurat",
+   "zone": "nerub"
+  },
+  "27": {
+   "name": "The Gauntlet",
+   "zone": "gauntlet"
+  },
+  "28": {
+   "name": "Anastari's Ziggurat",
+   "zone": "anastari"
+  },
+  "29": {
+   "name": "Maleki's Ziggurat",
+   "zone": "maleki"
+  },
+  "30": {
+   "name": "The Gauntlet",
+   "zone": "gauntlet"
+  },
+  "31": {
+   "name": "The Gauntlet",
+   "zone": "gauntlet"
+  },
+  "37": {
+   "name": "Alonsus Chapel",
+   "zone": "elders"
+  },
+  "38": {
+   "name": "Elders' Square",
+   "zone": "elders"
+  },
+  "39": {
+   "name": "Elders' Square",
+   "zone": "elders"
+  },
+  "40": {
+   "name": "Service Entrance",
+   "zone": "elders"
+  },
+  "41": {
+   "name": "Service Entrance",
+   "zone": "elders"
+  },
+  "44": {
+   "name": "Elders' Square",
+   "zone": "elders"
+  },
+  "48": {
+   "name": "Elders' Square",
+   "zone": "elders"
+  },
+  "49": {
+   "name": "The Slaughter House",
+   "zone": "house"
+  },
+  "50": {
+   "name": "The Slaughter House",
+   "zone": "house"
+  },
+  "51": {
+   "name": "The Slaughter House",
+   "zone": "house"
+  },
+  "52": {
+   "name": "The Slaughter House",
+   "zone": "house"
+  },
+  "53": {
+   "name": "The Slaughter House",
+   "zone": "house"
+  },
+  "75": {
+   "name": "Slaughter Square",
+   "zone": "slaughter"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Stratholme, undead side",
+   "url": "https://wow.gg/guides/stratholme-undead"
+  },
+  {
+   "label": "WoW Forever Belgium: undead side",
+   "url": "https://wowforever.be/guides/dungeons/stratholme-undead/guide/"
+  },
+  {
+   "label": "Bulwark Guides: undead side",
+   "url": "https://bulwarkguides.com/wow-forever/dungeons/stratholme-undead-guide/"
+  },
+  {
+   "label": "WoW-Pro: Stratholme",
+   "url": "https://www.wow-pro.com/42-56-james-stratholme-guide/"
+  },
+  {
+   "label": "Warcraft Wiki: Stratholme",
+   "url": "https://warcraft.wiki.gg/wiki/Stratholme_(original)"
+  }
+ ],
+ "markers": [
+  {
+   "id": "service",
+   "name": "Service Entrance",
+   "kind": "entrance",
+   "pos": [
+    -3593.15,
+    138.5,
+    -3646.56
+   ],
+   "notes": []
+  },
+  {
+   "id": "aurius",
+   "name": "Aurius",
+   "kind": "npc",
+   "pos": [
+    -3680.5,
+    140,
+    -3643.8
+   ],
+   "notes": [
+    "Optional. Give him the Medallion of Faith from Malor's room on the live side, and he helps against the Baron."
+   ]
+  },
+  {
+   "id": "nerub",
+   "name": "Nerub'enkan",
+   "kind": "boss",
+   "pos": [
+    -3855,
+    144.3,
+    -3528.8
+   ],
+   "notes": [
+    "Pierce Armor cuts your armor: use a cooldown.",
+    "Pick up the scarabs he calls.",
+    "Encasing Webs hold you in place."
+   ]
+  },
+  {
+   "id": "anastari",
+   "name": "Baroness Anastari",
+   "kind": "boss",
+   "pos": [
+    -3855.3,
+    148.2,
+    -3715.8
+   ],
+   "notes": [
+    "She takes over a player: hit that player down to half health, then stop.",
+    "Remove Banshee Curse.",
+    "Her silence stops the healer: save a cooldown."
+   ]
+  },
+  {
+   "id": "maleki",
+   "name": "Maleki the Pallid",
+   "kind": "boss",
+   "pos": [
+    -4035.8,
+    135.7,
+    -3647.8
+   ],
+   "notes": [
+    "Interrupt Frostbolt and Drain Life.",
+    "Ice Tomb freezes you and he turns to the next player: pick him up again."
+   ]
+  },
+  {
+   "id": "stonespine",
+   "name": "Stonespine",
+   "kind": "rare",
+   "pos": [
+    -4001.2,
+    128.8,
+    -3585.2
+   ],
+   "notes": [
+    "Rare: not there in every run.",
+    "Vicious Rend makes you bleed."
+   ]
+  },
+  {
+   "id": "barthilas",
+   "name": "Magistrate Barthilas",
+   "kind": "boss",
+   "pos": [
+    -4068.7,
+    122.8,
+    -3536
+   ],
+   "notes": [
+    "Fight with your back to a wall: Mighty Blow knocks you back and costs threat.",
+    "He gets stronger the longer the fight takes."
+   ]
+  },
+  {
+   "id": "ramstein",
+   "name": "Ramstein the Gorger",
+   "kind": "boss",
+   "pos": [
+    -4032.2,
+    115.3,
+    -3402
+   ],
+   "notes": [
+    "Knockout takes your threat: the next player on threat gets him, so taunt him back.",
+    "Trample hits everyone near him: ranged players stay away."
+   ]
+  },
+  {
+   "id": "rivendare",
+   "name": "Baron Rivendare",
+   "kind": "boss",
+   "pos": [
+    -4035.8,
+    115.1,
+    -3336.3
+   ],
+   "notes": [
+    "Tank him against the wall on one side and turn him away from the group: he cleaves.",
+    "The others stay on the far side, out of his aura.",
+    "Kill the skeletons he raises before he uses them to heal."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Service Entrance to the Baron",
+   "note": "All three ziggurats, then Slaughter Square.",
+   "stops": [
+    {
+     "at": "service",
+     "text": "This door needs the Key to the City or a rogue. Go through the gate into Elders' Square. Magistrate Barthilas runs away when the gate opens: do not chase him.",
+     "title": "Service Entrance"
+    },
+    {
+     "at": "nerub",
+     "text": "Cross the square to the gate on the far side. The same key opens it, and it starts the 45 minutes of the Baron quest. Go up the passage into the Gauntlet and turn left. Take one pack at a time. He stands at the door of the ziggurat. Then go in and kill all the Acolytes."
+    },
+    {
+     "at": "anastari",
+     "text": "Go back the way you came and straight on past the passage from the gate, to the other side. She stands on the steps of the second ziggurat, in front of the door. Then go in and kill all the Acolytes."
+    },
+    {
+     "at": "maleki",
+     "text": "Leave by the passage on the right as you come away from the ziggurat. It leads to the third one. Kill the enemies on his stairs first: he does not join in. Then go in and kill all the Acolytes. When the third set is dead, the gates of Slaughter Square open."
+    },
+    {
+     "at": "stonespine",
+     "text": "Go down from the ziggurat and straight on. He flies over the crossing, and he is only sometimes there. Pull him back to where you have cleared."
+    },
+    {
+     "at": "barthilas",
+     "text": "Go on down the street on the right. He waits near the gate of Slaughter Square."
+    },
+    {
+     "at": "ramstein",
+     "text": "Rest first, and go through the gate together: it shuts when you pull the first abomination. Pull them one or two at a time. When all are dead, he comes out of the Slaughter House."
+    },
+    {
+     "at": "rivendare",
+     "text": "After Ramstein a crowd of weak undead runs in, then a group of Black Guards. Kill them and rest. Go in together: the door shuts when the fight starts."
+    }
+   ]
+  }
+ ]
+}
