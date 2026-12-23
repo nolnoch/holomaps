@@ -1,0 +1,363 @@
+{
+ "name": "Alcaz Prison",
+ "subtitle": "Dustwallow Marsh · levels 48–53",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7490002,
+ "placedOn": 7244526,
+ "navRadius": 0.4,
+ "navCell": 0.2,
+ "margin": 30,
+ "skip": [],
+ "zones": [
+  {
+   "id": "entry",
+   "name": "Entrance",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "west",
+   "name": "West Wing",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "south",
+   "name": "South Wing",
+   "color": "#fb923c"
+  },
+  {
+   "id": "north",
+   "name": "North Wing",
+   "color": "#c084fc"
+  },
+  {
+   "id": "stairs",
+   "name": "Stairs Down",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "max",
+   "name": "Maximum Security",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "lower",
+   "name": "Lower Cells",
+   "color": "#a3e635"
+  },
+  {
+   "id": "hall",
+   "name": "Great Hall",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Great Hall",
+   "zone": "hall"
+  },
+  "1": {
+   "name": "South Corridor Cells",
+   "zone": "south"
+  },
+  "2": {
+   "name": "Questioner's Room",
+   "zone": "north"
+  },
+  "3": {
+   "name": "Locked Door",
+   "zone": "max"
+  },
+  "4": {
+   "name": "Small Cell",
+   "zone": "max"
+  },
+  "5": {
+   "name": "West Round Room",
+   "zone": "west"
+  },
+  "6": {
+   "name": "Lower Round Room",
+   "zone": "lower"
+  },
+  "7": {
+   "name": "South Round Room",
+   "zone": "south"
+  },
+  "8": {
+   "name": "North Corridor",
+   "zone": "north"
+  },
+  "9": {
+   "name": "South Corridor",
+   "zone": "south"
+  },
+  "10": {
+   "name": "Foot of the Stairs",
+   "zone": "stairs"
+  },
+  "11": {
+   "name": "West Corridor",
+   "zone": "west"
+  },
+  "12": {
+   "name": "Maximum Security Corridor",
+   "zone": "max"
+  },
+  "13": {
+   "name": "Lower Corridor",
+   "zone": "lower"
+  },
+  "14": {
+   "name": "Side Rooms",
+   "zone": "south"
+  },
+  "15": {
+   "name": "Side Rooms",
+   "zone": "south"
+  },
+  "16": {
+   "name": "Side Rooms",
+   "zone": "south"
+  },
+  "17": {
+   "name": "South Corridor Cells",
+   "zone": "south"
+  },
+  "18": {
+   "name": "North Cell",
+   "zone": "north"
+  },
+  "19": {
+   "name": "West Wing Cells",
+   "zone": "west"
+  },
+  "20": {
+   "name": "Lower Corridor Cells",
+   "zone": "lower"
+  },
+  "21": {
+   "name": "Crossing",
+   "zone": "entry"
+  },
+  "22": {
+   "name": "Entrance Ramp",
+   "zone": "entry"
+  },
+  "23": {
+   "name": "West Wing Cells",
+   "zone": "west"
+  },
+  "24": {
+   "name": "West Wing Cells",
+   "zone": "west"
+  },
+  "25": {
+   "name": "Lower Corridor Cells",
+   "zone": "lower"
+  },
+  "26": {
+   "name": "South Corridor Cells",
+   "zone": "south"
+  },
+  "27": {
+   "name": "South Corridor Cells",
+   "zone": "south"
+  },
+  "28": {
+   "name": "East Cell",
+   "zone": "max"
+  },
+  "29": {
+   "name": "Lower North Cell",
+   "zone": "stairs"
+  }
+ },
+ "sources": [
+  {
+   "label": "ForG: Alcaz Prison",
+   "url": "https://forg.gg/en/forever/dungeons/alcaz-prison"
+  },
+  {
+   "label": "InstanceGPS: Alcaz Prison",
+   "url": "https://instancegps.app/r/alcaz_prison"
+  },
+  {
+   "label": "Gamingcy: Alcaz Prison",
+   "url": "https://gamingcy.com/blog/wow-forever-alcaz-prison-guide"
+  },
+  {
+   "label": "WoWF.io: Alcaz Prison",
+   "url": "https://wowf.io/en/dungeons/alcaz-prison/guide"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    8796.5,
+    32,
+    2829.5
+   ],
+   "notes": [],
+   "approx": true
+  },
+  {
+   "id": "cazass",
+   "name": "Tidemistress Ca'zass",
+   "kind": "boss",
+   "pos": [
+    8797,
+    17.4,
+    2966
+   ],
+   "notes": [
+    "Pick up both Strashaz Enchantresses. The group kills them first: they turn players into sheep.",
+    "Interrupt Frostbolt Volley, and move the fight out of Blizzard.",
+    "Frost Nova holds you in place for up to 8 seconds."
+   ],
+   "approx": true
+  },
+  {
+   "id": "wrex",
+   "name": "Overseer Wrex",
+   "kind": "boss",
+   "pos": [
+    8886,
+    13.2,
+    2888
+   ],
+   "notes": [
+    "Clear the three side rooms first, while he walks away from you. If you don't, everyone in them joins the fight.",
+    "Mortal Strike halves the healing you get for 5 seconds: save a defensive cooldown for it.",
+    "Take the Overseer's Keyring from him: you need it to get down to Maximum Security."
+   ],
+   "approx": true
+  },
+  {
+   "id": "katerina",
+   "name": "Katerina the Cleaner",
+   "kind": "boss",
+   "pos": [
+    8810.5,
+    6,
+    2935.5
+   ],
+   "notes": [
+    "Pick up both Alcaz Chaplains. The group kills them first: they heal.",
+    "She jumps behind random players, so be ready to pick her up again.",
+    "Her garrote bleeds until that player is healed above 90%. Her poison stays on you.",
+    "Don't hit the chained orc behind her, Commander Folkar: he belongs to a Horde quest."
+   ],
+   "approx": true
+  },
+  {
+   "id": "zarla",
+   "name": "Zarla Ober",
+   "kind": "boss",
+   "pos": [
+    8893,
+    5.8,
+    2966
+   ],
+   "notes": [
+    "She starts as a mage. Low on health, at about 30%, she turns into the dragon Blazeroar and heals herself.",
+    "Turn the dragon away from the group: Flame Breath.",
+    "Her fear hits everyone but you.",
+    "Save a defensive cooldown for the end: she hits twice with Thrash and then enrages."
+   ],
+   "approx": true
+  },
+  {
+   "id": "questioner",
+   "name": "The Questioner",
+   "kind": "boss",
+   "pos": [
+    8763,
+    13.2,
+    2854
+   ],
+   "notes": [
+    "Pull the guards in his room first, without him.",
+    "Interrupt Drain Life every time.",
+    "Everyone on the quest takes an Ornate Shackle Key from him."
+   ],
+   "approx": true
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss, with the Questioner last so that Mason Connery's quest works. The game files do not hold boss positions: the rooms come from guides, the exact spots are estimates.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Walk down the ramp. The corridor at the bottom leads to a crossing, and every fight on this floor starts from there."
+    },
+    {
+     "at": "cazass",
+     "text": "Go straight over the crossing to the round room at the end of the corridor. Clear the corridor first, so nothing joins the fight."
+    },
+    {
+     "at": "wrex",
+     "text": "Go back to the crossing and turn right. Clear the cells on both sides of the corridor as you pass. The round room at the end is his."
+    },
+    {
+     "title": "Stairs Down",
+     "pos": [
+      8764,
+      12.1,
+      2905
+     ],
+     "text": "Go back and straight over the first crossing. At the next one the stairs down are on the left. The Questioner is in the round room on the right: leave him alone for now. If he dies first, you can't do Mason Connery's quest in this run."
+    },
+    {
+     "at": "katerina",
+     "text": "At the bottom of the stairs, turn left. Wrex's keyring opens the locked door. Katerina is in the corridor behind it, on the right."
+    },
+    {
+     "at": "zarla",
+     "text": "Follow the corridor to the right into a round room, then take the door on the left. Clear the cells on both sides. A pack of five guards the big hall: pull it back into the corridor."
+    },
+    {
+     "at": "questioner",
+     "text": "Before you leave, take Mason Connery's quest at his cell in Zarla's hall. Then go back up the stairs and straight on into the round room. He has the key for Mason: bring it down to the cell."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "name": "Quick run",
+   "note": "Only the bosses you need to reach the last one: Wrex for his keyring, Katerina and Zarla.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Walk down the ramp. The corridor at the bottom leads to a crossing, and every fight on this floor starts from there."
+    },
+    {
+     "at": "wrex",
+     "text": "Turn left at the crossing. Clear the cells on both sides of the corridor as you pass. The round room at the end is his."
+    },
+    {
+     "title": "Stairs Down",
+     "pos": [
+      8764,
+      12.1,
+      2905
+     ],
+     "text": "Go back and straight over the first crossing. At the next one the stairs down are on the left. The Questioner is in the round room on the right: walk past him."
+    },
+    {
+     "at": "katerina",
+     "text": "At the bottom of the stairs, turn left. Wrex's keyring opens the locked door. Katerina is in the corridor behind it, on the right."
+    },
+    {
+     "at": "zarla",
+     "text": "Follow the corridor to the right into a round room, then take the door on the left. Clear the cells on both sides. A pack of five guards the big hall: pull it back into the corridor."
+    }
+   ]
+  }
+ ]
+}
