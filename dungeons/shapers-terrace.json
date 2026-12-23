@@ -1,0 +1,436 @@
+{
+ "name": "The Shaper's Terrace",
+ "subtitle": "Un'Goro Crater · levels 58–60",
+ "gameBuild": "1.60.1.71542",
+ "terrain": {
+  "wdt": 7278158,
+  "margin": 25,
+  "boxed": true,
+  "rooms": [
+   {
+    "area": 0,
+    "box": [
+     5540,
+     -540,
+     5820,
+     -345
+    ]
+   },
+   {
+    "area": 17036
+   },
+   {
+    "area": 16934
+   },
+   {
+    "area": 16932
+   },
+   {
+    "area": 16935
+   },
+   {
+    "area": 16933
+   },
+   {
+    "area": 16937
+   },
+   {
+    "area": 16930
+   },
+   {
+    "area": 16929
+   },
+   {
+    "area": 16928
+   },
+   {
+    "area": 16667,
+    "box": [
+     5380,
+     -1850,
+     6080,
+     -533
+    ]
+   }
+  ]
+ },
+ "navRadius": 0.6,
+ "navCell": 0.5,
+ "skip": [],
+ "zones": [
+  {
+   "id": "pond",
+   "name": "Entrance pond",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "high",
+   "name": "Crystalline Highlands",
+   "color": "#a3e635"
+  },
+  {
+   "id": "cause",
+   "name": "Highlands Causeway",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby Spring",
+   "color": "#f87171"
+  },
+  {
+   "id": "watch",
+   "name": "Watcher's Overlook",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "walk",
+   "name": "Walk of Communion",
+   "color": "#4ade80"
+  },
+  {
+   "id": "botan",
+   "name": "Botanical Grounds",
+   "color": "#2dd4bf"
+  },
+  {
+   "id": "plains",
+   "name": "Verdant Plains",
+   "color": "#fb923c"
+  },
+  {
+   "id": "pillar",
+   "name": "Pillar of Assimilation",
+   "color": "#c084fc"
+  },
+  {
+   "id": "plateau",
+   "name": "Shaper's Plateau",
+   "color": "#f472b6"
+  },
+  {
+   "id": "edge",
+   "name": "The Shaper's Terrace",
+   "color": "#94a3b8"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Entrance pond",
+   "zone": "pond"
+  },
+  "1": {
+   "name": "Crystalline Highlands",
+   "zone": "high"
+  },
+  "2": {
+   "name": "Highlands Causeway",
+   "zone": "cause"
+  },
+  "3": {
+   "name": "Ruby Spring",
+   "zone": "ruby"
+  },
+  "4": {
+   "name": "Watcher's Overlook",
+   "zone": "watch"
+  },
+  "5": {
+   "name": "Walk of Communion",
+   "zone": "walk"
+  },
+  "6": {
+   "name": "Botanical Grounds",
+   "zone": "botan"
+  },
+  "7": {
+   "name": "Verdant Plains",
+   "zone": "plains"
+  },
+  "8": {
+   "name": "Pillar of Assimilation",
+   "zone": "pillar"
+  },
+  "9": {
+   "name": "Shaper's Plateau",
+   "zone": "plateau"
+  },
+  "10": {
+   "name": "The Shaper's Terrace",
+   "zone": "edge"
+  }
+ },
+ "sources": [
+  {
+   "label": "ForG: The Shaper's Terrace",
+   "url": "https://forg.gg/en/forever/dungeons/shapers-terrace"
+  },
+  {
+   "label": "InstanceGPS: The Shaper's Terrace",
+   "url": "https://instancegps.app/r/shapers_terrace"
+  },
+  {
+   "label": "WoW.gg: The Shaper's Terrace",
+   "url": "https://wow.gg/guides/the-shapers-terrace"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    5690,
+    -0.9,
+    -482
+   ],
+   "notes": [],
+   "approx": true
+  },
+  {
+   "id": "cinder",
+   "name": "Cinder",
+   "kind": "boss",
+   "pos": [
+    5890,
+    112.6,
+    -851
+   ],
+   "notes": [
+    "Fire hits everyone within 7 yards of him.",
+    "Conflagration makes you run in panic for 4 seconds. He turns on the second player on threat, so take him back at once."
+   ],
+   "approx": true
+  },
+  {
+   "id": "titanosaur",
+   "name": "Titanosaur",
+   "kind": "boss",
+   "pos": [
+    5686,
+    20.1,
+    -876
+   ],
+   "notes": [
+    "Fight him by the gate, away from the raptor packs on the road.",
+    "Terrifying Roar makes everyone run for 5 seconds.",
+    "Mighty Blow knocks you far back."
+   ],
+   "approx": true
+  },
+  {
+   "id": "snowtalon",
+   "name": "Snowtalon",
+   "kind": "boss",
+   "pos": [
+    5460,
+    20.8,
+    -799
+   ],
+   "notes": [
+    "Pull him out of the cave.",
+    "Frost Nova holds you in place for up to 8 seconds."
+   ],
+   "approx": true
+  },
+  {
+   "id": "hunters",
+   "name": "Ravasaur Hunters",
+   "kind": "boss",
+   "pos": [
+    5656,
+    38.5,
+    -1469
+   ],
+   "notes": [
+    "Hold both at once.",
+    "At low health they call raptors. Pick those up."
+   ],
+   "approx": true
+  },
+  {
+   "id": "vitrix",
+   "name": "Vitrix",
+   "kind": "boss",
+   "pos": [
+    5585,
+    36.3,
+    -1320
+   ],
+   "notes": [
+    "He hits extremely hard. Start at full health.",
+    "Turn him away from the group.",
+    "Poison Shock hits everyone within 10 yards of you."
+   ],
+   "approx": true
+  },
+  {
+   "id": "venomridge",
+   "name": "Venomridge",
+   "kind": "boss",
+   "pos": [
+    5899,
+    4.9,
+    -1194
+   ],
+   "notes": [
+    "Poison Bolt Volley poisons the whole group.",
+    "Tendon Rip slows you for 8 seconds."
+   ],
+   "approx": true
+  },
+  {
+   "id": "bolt",
+   "name": "Bolt",
+   "kind": "boss",
+   "pos": [
+    5877.5,
+    -3.7,
+    -1218.5
+   ],
+   "notes": [
+    "Hold him away from the healer and the ranged players.",
+    "Thunderclap slows your attacks."
+   ],
+   "approx": true
+  },
+  {
+   "id": "thunderhoof",
+   "name": "Thunderhoof",
+   "kind": "boss",
+   "pos": [
+    5953,
+    8.2,
+    -1471
+   ],
+   "notes": [
+    "Interrupt Lightning Cloud. If it gets through, move him out of it."
+   ],
+   "approx": true
+  },
+  {
+   "id": "direhorn",
+   "name": "Direhorn Matriarch",
+   "kind": "boss",
+   "pos": [
+    5850,
+    14.3,
+    -1732
+   ],
+   "notes": [
+    "Clear the packs nearby first. Keep your back away from the cliff: a fall puts you outside the dungeon.",
+    "Puncture hits harder with every stack.",
+    "Hold her still. Her tail hits everyone behind her."
+   ],
+   "approx": true
+  },
+  {
+   "id": "nanaya",
+   "name": "Nanaya",
+   "kind": "boss",
+   "pos": [
+    5828,
+    37.1,
+    -1597
+   ],
+   "notes": [
+    "Turn her away from the group: Sonic Screech hits everyone in its path.",
+    "Powerful Slam stuns everyone within 15 yards for 2 seconds.",
+    "She draws a new power from each corner crystal."
+   ],
+   "approx": true
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "All ten bosses. The game files do not hold boss positions: the places come from guides, the exact spots are estimates.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "You start on a hill at the west end. Jump down into the pond at its foot: the line begins there. You can use your mount here. Bring 15 red, 15 blue, 15 green and 15 yellow Power Crystals: they feed the panels that call four of the bosses."
+    },
+    {
+     "at": "cinder",
+     "text": "Go east through the west gate. Turn right behind it and follow the slope up past the fire elementals to the red panel at the top. Clear around it, then feed it 15 red crystals."
+    },
+    {
+     "at": "titanosaur",
+     "text": "Go back down the slope to the wide stone road. He appears as you come near the gate and walks along the road."
+    },
+    {
+     "at": "snowtalon",
+     "text": "Go north to the two waterfalls. The blue panel is in the cave behind the left one. Kill the white dinosaur in the way, then feed the panel 15 blue crystals."
+    },
+    {
+     "at": "hunters",
+     "text": "Follow the north wall east and go up the ramp. Two raptor riders, Tor'Rel and Izha'Rel, walk here with a pack of raptors."
+    },
+    {
+     "at": "vitrix",
+     "text": "Go back west a short way. The green panel is in the cave under the big tree on the north wall. Feed it 15 green crystals."
+    },
+    {
+     "at": "venomridge",
+     "text": "Cross the plain south past the tar pits. He walks in front of the big double gate."
+    },
+    {
+     "at": "bolt",
+     "text": "The yellow panel is a few steps away. Feed it 15 yellow crystals."
+    },
+    {
+     "at": "thunderhoof",
+     "text": "Go east along the south side, toward the lake. He stands among the stegodons."
+    },
+    {
+     "at": "direhorn",
+     "text": "Go on east. Swim past the south side of the island to the far bank."
+    },
+    {
+     "at": "nanaya",
+     "text": "Go round the lake to its north side and cross the bridge to the island. Kill the Stone Guardians first, then click the Titan Panel. All four crystal panels must be fed before she comes."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "name": "Quick run",
+   "note": "The four crystal panels that Nanaya needs, and the bosses beside the way. Without the Hunters, Thunderhoof and the Direhorn Matriarch.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "You start on a hill at the west end. Jump down into the pond at its foot: the line begins there. You can use your mount here. Bring 15 red, 15 blue, 15 green and 15 yellow Power Crystals: they feed the panels that call four of the bosses."
+    },
+    {
+     "at": "cinder",
+     "text": "Go east through the west gate. Turn right behind it and follow the slope up past the fire elementals to the red panel at the top. Clear around it, then feed it 15 red crystals."
+    },
+    {
+     "at": "titanosaur",
+     "text": "Go back down the slope to the wide stone road. He appears as you come near the gate and walks along the road."
+    },
+    {
+     "at": "snowtalon",
+     "text": "Go north to the two waterfalls. The blue panel is in the cave behind the left one. Kill the white dinosaur in the way, then feed the panel 15 blue crystals."
+    },
+    {
+     "at": "vitrix",
+     "text": "Follow the north wall east and go up the ramp. The green panel is in the cave under the big tree on the north wall. Feed it 15 green crystals. Two hunters with a raptor pack walk near here."
+    },
+    {
+     "at": "venomridge",
+     "text": "Cross the plain south past the tar pits. He walks in front of the big double gate."
+    },
+    {
+     "at": "bolt",
+     "text": "The yellow panel is a few steps away. Feed it 15 yellow crystals."
+    },
+    {
+     "at": "nanaya",
+     "text": "Go round the west side of the lake to its north side and cross the bridge to the island. Kill the Stone Guardians first, then click the Titan Panel. All four crystal panels must be fed before she comes."
+    }
+   ]
+  }
+ ]
+}
