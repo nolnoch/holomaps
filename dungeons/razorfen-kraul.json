@@ -1,0 +1,399 @@
+{
+ "name": "Razorfen Kraul",
+ "subtitle": "Southern Barrens · levels 29–38",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109523,
+ "placedOn": 790640,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 20,
+ "skip": [
+  19
+ ],
+ "zones": [
+  {
+   "id": "front",
+   "name": "Kraul Entrance",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "roogug",
+   "name": "Roogug's Camp",
+   "color": "#fb923c"
+  },
+  {
+   "id": "heads",
+   "name": "Death's Head Camps",
+   "color": "#f472b6"
+  },
+  {
+   "id": "ramtusk",
+   "name": "Ramtusk's Camp",
+   "color": "#ef4444"
+  },
+  {
+   "id": "vines",
+   "name": "Vine Bridges",
+   "color": "#a3e635"
+  },
+  {
+   "id": "caves",
+   "name": "Bat Caves",
+   "color": "#94a3b8"
+  },
+  {
+   "id": "charlga",
+   "name": "Charlga's Camp",
+   "color": "#c084fc"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Ramtusk's Camp",
+   "zone": "ramtusk"
+  },
+  "1": {
+   "name": "Thorn Passage",
+   "zone": "front"
+  },
+  "2": {
+   "name": "Halmgar's Bridge",
+   "zone": "vines"
+  },
+  "3": {
+   "name": "Bat Cave",
+   "zone": "caves"
+  },
+  "4": {
+   "name": "Blind Hunter's Cave",
+   "zone": "caves"
+  },
+  "5": {
+   "name": "Aggem and Jargba's Camps",
+   "zone": "heads"
+  },
+  "6": {
+   "name": "Passage to Ramtusk",
+   "zone": "heads"
+  },
+  "7": {
+   "name": "Passage to Roogug",
+   "zone": "roogug"
+  },
+  "8": {
+   "name": "Passage to Roogug",
+   "zone": "front"
+  },
+  "9": {
+   "name": "Vine Bridges",
+   "zone": "vines"
+  },
+  "10": {
+   "name": "Trench Bend",
+   "zone": "vines"
+  },
+  "11": {
+   "name": "Charlga's Camp",
+   "zone": "charlga"
+  },
+  "12": {
+   "name": "Long Vine",
+   "zone": "vines"
+  },
+  "13": {
+   "name": "Agathelos's Tunnel",
+   "zone": "caves"
+  },
+  "14": {
+   "name": "Way to the Bat Caves",
+   "zone": "caves"
+  },
+  "15": {
+   "name": "Willix's Camp",
+   "zone": "charlga"
+  },
+  "16": {
+   "name": "Entrance",
+   "zone": "front"
+  },
+  "17": {
+   "name": "First Camp",
+   "zone": "front"
+  },
+  "18": {
+   "name": "Entrance",
+   "zone": "front"
+  },
+  "20": {
+   "name": "Death's Head Camps",
+   "zone": "heads"
+  },
+  "21": {
+   "name": "Passage to Roogug",
+   "zone": "roogug"
+  },
+  "22": {
+   "name": "Roogug's Camp",
+   "zone": "roogug"
+  },
+  "23": {
+   "name": "Quilguard Camp",
+   "zone": "ramtusk"
+  },
+  "24": {
+   "name": "Vine Bridges",
+   "zone": "vines"
+  },
+  "25": {
+   "name": "Way to the Bat Caves",
+   "zone": "caves"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Razorfen Kraul",
+   "url": "https://wow.gg/guides/razorfen-kraul"
+  },
+  {
+   "label": "Gamer Guides: Razorfen Kraul",
+   "url": "https://gamer-guides.com/warcraft-forever/razorfen-kraul-guide/"
+  },
+  {
+   "label": "BlazingBoost: Razorfen Kraul",
+   "url": "https://blazingboost.com/wow-forever-classic/wow-forever-razorfen-kraul-guide"
+  },
+  {
+   "label": "Warcraft Wiki: Razorfen Kraul",
+   "url": "https://warcraft.wiki.gg/wiki/Razorfen_Kraul_(Classic)"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -1943,
+    82,
+    1544.6
+   ],
+   "notes": []
+  },
+  {
+   "id": "roogug",
+   "name": "Roogug",
+   "kind": "boss",
+   "pos": [
+    -2143,
+    80.4,
+    1581.6
+   ],
+   "notes": [
+    "Optional.",
+    "Clear his platform first.",
+    "Kill, hold or banish the Stone Rumbler beside him.",
+    "Interrupt Lightning Bolt and kill the Earthgrab Totem, which roots."
+   ]
+  },
+  {
+   "id": "aggem",
+   "name": "Aggem Thorncurse",
+   "kind": "boss",
+   "pos": [
+    -2082.3,
+    73.2,
+    1463.5
+   ],
+   "notes": [
+    "He calls a Boar Spirit every 30 to 45 seconds. Pick each one up and kill it before the next.",
+    "Below three quarters of his health he heals: interrupt it."
+   ]
+  },
+  {
+   "id": "jargba",
+   "name": "Death Speaker Jargba",
+   "kind": "boss",
+   "pos": [
+    -2146.4,
+    74,
+    1411.2
+   ],
+   "notes": [
+    "Two casters stand near him: control at least one.",
+    "He takes control of a player who is not the tank: interrupt or dispel it.",
+    "Interrupt Shadow Bolt."
+   ]
+  },
+  {
+   "id": "ramtusk",
+   "name": "Overlord Ramtusk",
+   "kind": "boss",
+   "pos": [
+    -2203.1,
+    85.9,
+    1640
+   ],
+   "notes": [
+    "Everything within 15 yards comes with him, two Spearhides too. Control one.",
+    "His Thunderclap slows you. Save a cooldown for the start."
+   ]
+  },
+  {
+   "id": "halmgar",
+   "name": "Earthcaller Halmgar",
+   "kind": "rare",
+   "pos": [
+    -2118.6,
+    80.3,
+    1695.3
+   ],
+   "notes": [
+    "Rare. Kill or banish the Stone Rumbler first.",
+    "He runs for help when he is nearly dead."
+   ]
+  },
+  {
+   "id": "agathelos",
+   "name": "Agathelos the Raging",
+   "kind": "boss",
+   "pos": [
+    -1994.4,
+    63.3,
+    1976.4
+   ],
+   "notes": [
+    "Start with a full healer, and stay in cleared space because he charges.",
+    "Rampage stuns players close to him.",
+    "He enrages at 60% and at 40%: use a cooldown or kite him."
+   ]
+  },
+  {
+   "id": "blind",
+   "name": "Blind Hunter",
+   "kind": "rare",
+   "pos": [
+    -2200.8,
+    56.7,
+    1978.2
+   ],
+   "notes": [
+    "Rare. Clear the bats round him first.",
+    "Sonic Burst silences players close to him."
+   ]
+  },
+  {
+   "id": "charlga",
+   "name": "Charlga Razorflank",
+   "kind": "boss",
+   "pos": [
+    -2190.4,
+    79.1,
+    1864.3
+   ],
+   "notes": [
+    "Pull her out of the hut and spread out.",
+    "Interrupt Chain Bolt and dispel Renew.",
+    "Purity makes her immune for 2 seconds."
+   ]
+  },
+  {
+   "id": "willix",
+   "name": "Willix the Importer",
+   "kind": "npc",
+   "pos": [
+    -2194.4,
+    65.6,
+    1791.7
+   ],
+   "notes": [
+    "Gives an escort quest out of the Kraul. Clear the way before you start it."
+   ]
+  },
+  {
+   "id": "heralath",
+   "name": "Heralath Fallowbrook",
+   "kind": "npc",
+   "pos": [
+    -2186.8,
+    65.1,
+    1789.5
+   ],
+   "notes": [
+    "Alliance quest character."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the thorn tunnel.",
+     "title": "Entrance"
+    },
+    {
+     "at": "roogug",
+     "text": "The tunnel bends right to a fork. Take the left branch and stay on the high path: it curves right, all the way round. Cross the camp at the end, then bear left onto his platform. You can skip him: take the right branch at the fork instead."
+    },
+    {
+     "at": "aggem",
+     "text": "Back to the fork. Go straight on, past the way to the entrance on the right, and through the first camp. The path drops at the far end and curves left in a wide half circle. When it comes up again, turn sharp left into the row of camps. He is at the far end, on the right."
+    },
+    {
+     "at": "jargba",
+     "text": "Back to where the low path came up. Turn right, and right again into the second row of camps. He is at the far end. Clear the camps one at a time: the next one is close."
+    },
+    {
+     "at": "ramtusk",
+     "text": "Back out of the camps to the junction, straight on and up the slope. Clear the whole platform round him first."
+    },
+    {
+     "at": "halmgar",
+     "text": "Back down the slope, then sharp right at its foot. Go through the Quilguards' camp and out onto the vine bridge. He is not always there. Fight in the middle of the vine: whoever is knocked off falls into the trench and pulls what is down there."
+    },
+    {
+     "at": "agathelos",
+     "text": "Straight on over the bridges and along the long vine. At its end bear left into the bat cave. Cross it to the far end, where Ward Keepers and Ward Guardians stand at a magic ward. Clear them. The tunnel behind the ward bends left to him."
+    },
+    {
+     "at": "blind",
+     "text": "Back past the ward, then right and straight on through the whole bat cave. His cave is at the end of the passage, on the left. He is not always there: if you skip him, bear right up the slope."
+    },
+    {
+     "at": "charlga",
+     "text": "Out of his cave and up the slope. It bends left, then right over a vine to her hut."
+    },
+    {
+     "title": "Jump to the Trench",
+     "pos": [
+      -2184,
+      71.7,
+      1880
+     ],
+     "text": "Back over the vine. At its foot turn left to the edge, and drop 11 yards into the trench. Look before you drop: Priests and Wardens stand below.",
+     "drop": [
+      -2184,
+      60.4,
+      1875
+     ]
+    },
+    {
+     "at": "willix",
+     "text": "Straight on through the trench, under her hut. He is in the tent at the far end."
+    },
+    {
+     "title": "Way Out",
+     "pos": [
+      -1944,
+      82,
+      1545.5
+     ],
+     "text": "Out of the tent and left into the deep part of the trench. Follow it under the vines, first left, then back to the right. Boars wait along the last part. The ramp at the end comes up in the first camp: turn sharp right, and at the fork left to the entrance. Willix walks out too if you took his quest."
+    }
+   ]
+  }
+ ]
+}
