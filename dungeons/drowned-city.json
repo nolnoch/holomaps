@@ -1,0 +1,865 @@
+{
+ "name": "The Drowned City",
+ "subtitle": "Stranglethorn Vale · levels 35–40",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 7748971,
+ "placedOn": 6992746,
+ "ground": [
+  {
+   "area": 17037
+  },
+  {
+   "area": 17040
+  },
+  {
+   "area": 17039
+  },
+  {
+   "area": 17038
+  },
+  {
+   "area": 17041
+  },
+  {
+   "area": 17042
+  },
+  {
+   "area": 16550,
+   "box": [
+    13100,
+    2500,
+    13500,
+    3067
+   ]
+  }
+ ],
+ "waterTop": -10,
+ "navRadius": 0.4,
+ "navCell": 0.4,
+ "margin": 30,
+ "reach": [
+  [
+   13490,
+   -58,
+   2607
+  ]
+ ],
+ "skip": [],
+ "zones": [
+  {
+   "id": "hollow",
+   "name": "Sunken Hollow",
+   "color": "#a3e635"
+  },
+  {
+   "id": "shrine",
+   "name": "Flooded Shrine",
+   "color": "#60a5fa"
+  },
+  {
+   "id": "archives",
+   "name": "Deep Archives",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "byzal",
+   "name": "Atal'Byzal",
+   "color": "#c084fc"
+  },
+  {
+   "id": "altar",
+   "name": "Altar of the Serpent",
+   "color": "#fb923c"
+  },
+  {
+   "id": "amphi",
+   "name": "Eternal Amphitheater",
+   "color": "#f472b6"
+  },
+  {
+   "id": "dais",
+   "name": "Abyssal Dais",
+   "color": "#2dd4bf"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Atal'Byzal",
+   "zone": "byzal"
+  },
+  "1": {
+   "name": "Atal'Byzal",
+   "zone": "byzal"
+  },
+  "2": {
+   "name": "Atal'Byzal",
+   "zone": "byzal"
+  },
+  "3": {
+   "name": "Atal'Byzal",
+   "zone": "byzal"
+  },
+  "4": {
+   "name": "Atal'Byzal",
+   "zone": "byzal"
+  },
+  "5": {
+   "name": "Atal'Byzal",
+   "zone": "byzal"
+  },
+  "6": {
+   "name": "Atal'Byzal",
+   "zone": "byzal"
+  },
+  "7": {
+   "name": "Atal'Byzal",
+   "zone": "byzal"
+  },
+  "8": {
+   "name": "Atal'Byzal",
+   "zone": "byzal"
+  },
+  "9": {
+   "name": "Atal'Byzal",
+   "zone": "byzal"
+  },
+  "10": {
+   "name": "Atal'Byzal",
+   "zone": "byzal"
+  },
+  "11": {
+   "name": "Sunken Hollow",
+   "zone": "hollow"
+  },
+  "12": {
+   "name": "Altar of the Serpent",
+   "zone": "altar"
+  },
+  "13": {
+   "name": "Deep Archives",
+   "zone": "archives"
+  },
+  "14": {
+   "name": "Flooded Shrine",
+   "zone": "shrine"
+  },
+  "15": {
+   "name": "Eternal Amphitheater",
+   "zone": "amphi"
+  },
+  "16": {
+   "name": "Abyssal Dais",
+   "zone": "dais"
+  },
+  "17": {
+   "name": "Flooded Shrine",
+   "zone": "shrine"
+  }
+ },
+ "sources": [
+  {
+   "label": "ForG: The Drowned City",
+   "url": "https://forg.gg/en/forever/dungeons/drowned-city"
+  },
+  {
+   "label": "Wow-Pro: The Drowned City",
+   "url": "https://www.wow-pro.com/the-drowned-city-guide-wow-forever/"
+  },
+  {
+   "label": "InstanceGPS: The Drowned City",
+   "url": "https://instancegps.app/r/drowned_city"
+  },
+  {
+   "label": "OutputLag: The Drowned City",
+   "url": "https://outputlag.com/guides/wow-forever-drowned-city-dungeon-guide/"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    13280,
+    -51,
+    2207
+   ],
+   "notes": []
+  },
+  {
+   "id": "zulalai",
+   "name": "Zul'Alai",
+   "kind": "boss",
+   "pos": [
+    13335,
+    0.5,
+    2470
+   ],
+   "notes": [
+    "Monstrous Slam stuns everyone near him.",
+    "At 30% health he uses Undying Oath. Save your big defensive cooldown for that."
+   ],
+   "approx": true
+  },
+  {
+   "id": "vartaka",
+   "name": "Var'Taka",
+   "kind": "boss",
+   "pos": [
+    13530.6,
+    -11,
+    2799.7
+   ],
+   "notes": [
+    "Turn him away from the group: Cleave hits everyone in front of him.",
+    "Two priestesses heal him. The group kills them first.",
+    "Harpoon pulls a player to him."
+   ],
+   "approx": true
+  },
+  {
+   "id": "primeval",
+   "name": "Primeval Elemental",
+   "kind": "boss",
+   "pos": [
+    13490,
+    -58,
+    2607
+   ],
+   "notes": [
+    "Interrupt Waterbolt and Freeze Water."
+   ],
+   "approx": true
+  },
+  {
+   "id": "dreadrise",
+   "name": "Captain Dreadrise",
+   "kind": "boss",
+   "pos": [
+    13095,
+    -33,
+    2712
+   ],
+   "notes": [
+    "Interrupt Waterbolt Volley every time.",
+    "When he puts a bubble around himself, everyone hits it until it breaks."
+   ],
+   "approx": true
+  },
+  {
+   "id": "deathless",
+   "name": "Deathless Guardians",
+   "kind": "boss",
+   "pos": [
+    13351.5,
+    -7.6,
+    3073.7
+   ],
+   "notes": [
+    "Waves come first, then the boss. Pick up each wave as it arrives.",
+    "Shield Slam stuns you."
+   ],
+   "approx": true
+  },
+  {
+   "id": "minloth",
+   "name": "Min'loth the Serpent",
+   "kind": "boss",
+   "pos": [
+    13377.5,
+    -0.6,
+    3338.3
+   ],
+   "notes": [
+    "Interrupt Deluge.",
+    "When he dies a giant serpent comes with full health. Pick it up at once: it uses poison and Fear."
+   ],
+   "approx": true
+  },
+  {
+   "id": "umbra",
+   "name": "Umbra",
+   "kind": "rare",
+   "pos": [
+    13606,
+    -36,
+    2788
+   ],
+   "notes": [
+    "Rare. May wait near the stairs up to Var'Taka."
+   ],
+   "approx": true
+  },
+  {
+   "id": "gill",
+   "name": "Gill",
+   "kind": "rare",
+   "pos": [
+    13508,
+    -57.9,
+    2662
+   ],
+   "notes": [
+    "Rare. May swim on the way to the Primeval Elemental."
+   ],
+   "approx": true
+  },
+  {
+   "id": "braxton",
+   "name": "Braxton",
+   "kind": "rare",
+   "pos": [
+    13110,
+    -33,
+    2745
+   ],
+   "notes": [
+    "Rare. May stand with the pirates near Captain Dreadrise."
+   ],
+   "approx": true
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "All six bosses, with the optional dive to the Primeval Elemental. The game files do not hold boss positions: the rooms come from guides, the exact spots are estimates.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "You start in a cave at the east end. The way out is up through the rocks to the west."
+    },
+    {
+     "at": "zulalai",
+     "text": "Climb west out of the cave and on up the hill, bending left near the top. Zul'Alai waits on the hilltop."
+    },
+    {
+     "at": "vartaka",
+     "text": "Go west through the gate and down the steps on the left, then across the terrace and down the stairs to the floor around the big pool. Turn left there, away from the pool, and follow the lane between the walls south. Go down the ramp into the low yard, turn right up the short steps, then climb the long stairs to Var'Taka. Take the pearl next to him after the fight.",
+     "via": [
+      [
+       13552.4,
+       -33,
+       2720.5
+      ],
+      [
+       13561.2,
+       -41.4,
+       2726.8
+      ],
+      [
+       13563,
+       -42.1,
+       2728.1
+      ],
+      [
+       13566.6,
+       -45.6,
+       2730.6
+      ],
+      [
+       13604,
+       -47.6,
+       2743
+      ],
+      [
+       13621,
+       -48,
+       2748.5
+      ],
+      [
+       13621,
+       -48.1,
+       2754.6
+      ],
+      [
+       13621,
+       -40.1,
+       2765.6
+      ],
+      [
+       13621,
+       -38.9,
+       2774
+      ],
+      [
+       13619,
+       -37.2,
+       2785
+      ],
+      [
+       13606,
+       -37.4,
+       2788.2
+      ],
+      [
+       13603,
+       -37.4,
+       2788.2
+      ],
+      [
+       13571.2,
+       -13.8,
+       2788.2
+      ]
+     ]
+    },
+    {
+     "at": "primeval",
+     "text": "Optional. Go back down to the low yard and dive into the pool at its far end. Swim through the gap in the wall and on through the flooded hall, left at its end, then right into the round room. Air pockets sit along the ceiling. Kill all the Undying Offerings in the room to bring out the Elemental.",
+     "via": [
+      [
+       13571.2,
+       -13.8,
+       2788.2
+      ],
+      [
+       13603,
+       -37.4,
+       2788.2
+      ],
+      [
+       13606,
+       -37.4,
+       2788.2
+      ],
+      [
+       13619,
+       -37.2,
+       2785
+      ],
+      [
+       13621,
+       -38.9,
+       2774
+      ],
+      [
+       13621,
+       -40.1,
+       2765.6
+      ],
+      [
+       13621,
+       -48.1,
+       2754.6
+      ],
+      [
+       13625,
+       -48.3,
+       2740
+      ],
+      [
+       13629,
+       -49,
+       2718
+      ],
+      [
+       13636,
+       -48.5,
+       2711
+      ],
+      [
+       13650,
+       -55,
+       2697.5
+      ],
+      [
+       13664,
+       -59,
+       2680
+      ],
+      [
+       13674,
+       -61,
+       2664
+      ],
+      [
+       13650,
+       -62.7,
+       2655
+      ],
+      [
+       13634,
+       -62.7,
+       2647
+      ],
+      [
+       13629,
+       -63.4,
+       2641
+      ],
+      [
+       13624,
+       -63.4,
+       2640
+      ],
+      [
+       13612,
+       -63,
+       2637
+      ],
+      [
+       13598,
+       -63,
+       2622
+      ],
+      [
+       13576,
+       -62.5,
+       2613
+      ],
+      [
+       13556,
+       -63,
+       2628
+      ],
+      [
+       13552,
+       -63,
+       2650
+      ],
+      [
+       13551,
+       -63,
+       2664
+      ],
+      [
+       13543,
+       -63.8,
+       2665
+      ],
+      [
+       13524,
+       -56.7,
+       2667
+      ],
+      [
+       13510,
+       -56.7,
+       2655
+      ],
+      [
+       13498,
+       -56.7,
+       2634
+      ],
+      [
+       13495.5,
+       -56.3,
+       2627
+      ],
+      [
+       13490,
+       -56.5,
+       2607
+      ]
+     ]
+    },
+    {
+     "at": "dreadrise",
+     "text": "Swim back the same way and go up the ramp to the big pool. Walk round its right side to the north, onto the open ground in front of the shipwreck. Stay out of the big pool: the shark Zin'aka swims in it. Take the second pearl after the fight.",
+     "via": [
+      [
+       13490,
+       -56.5,
+       2607
+      ],
+      [
+       13495.5,
+       -56.3,
+       2627
+      ],
+      [
+       13498,
+       -56.7,
+       2634
+      ],
+      [
+       13510,
+       -56.7,
+       2655
+      ],
+      [
+       13524,
+       -56.7,
+       2667
+      ],
+      [
+       13543,
+       -63.8,
+       2665
+      ],
+      [
+       13551,
+       -63,
+       2664
+      ],
+      [
+       13552,
+       -63,
+       2650
+      ],
+      [
+       13556,
+       -63,
+       2628
+      ],
+      [
+       13576,
+       -62.5,
+       2613
+      ],
+      [
+       13598,
+       -63,
+       2622
+      ],
+      [
+       13612,
+       -63,
+       2637
+      ],
+      [
+       13624,
+       -63.4,
+       2640
+      ],
+      [
+       13629,
+       -63.4,
+       2641
+      ],
+      [
+       13634,
+       -62.7,
+       2647
+      ],
+      [
+       13650,
+       -62.7,
+       2655
+      ],
+      [
+       13674,
+       -61,
+       2664
+      ],
+      [
+       13664,
+       -59,
+       2680
+      ],
+      [
+       13650,
+       -55,
+       2697.5
+      ],
+      [
+       13636,
+       -48.5,
+       2711
+      ],
+      [
+       13629,
+       -49,
+       2718
+      ],
+      [
+       13566.6,
+       -45.6,
+       2730.6
+      ],
+      [
+       13563,
+       -42.1,
+       2728.1
+      ],
+      [
+       13561.2,
+       -41.4,
+       2726.8
+      ],
+      [
+       13552.4,
+       -33,
+       2720.5
+      ]
+     ]
+    },
+    {
+     "at": "deathless",
+     "text": "The two pearls open the barrier in the west. Go round the pool to its west side and up the wide stairs, then straight on to the altar."
+    },
+    {
+     "at": "minloth",
+     "text": "Take the passage behind the altar and follow the long hall west to its end. Min'loth waits there, above the shipwrecks."
+    }
+   ]
+  },
+  {
+   "id": "quick",
+   "name": "Quick run",
+   "note": "Without the dive to the Primeval Elemental. You need the pearls of both Var'Taka and Dreadrise: they open the way west.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "You start in a cave at the east end. The way out is up through the rocks to the west."
+    },
+    {
+     "at": "zulalai",
+     "text": "Climb west out of the cave and on up the hill, bending left near the top. Zul'Alai waits on the hilltop."
+    },
+    {
+     "at": "vartaka",
+     "text": "Go west through the gate and down the steps on the left, then across the terrace and down the stairs to the floor around the big pool. Turn left there, away from the pool, and follow the lane between the walls south. Go down the ramp into the low yard, turn right up the short steps, then climb the long stairs to Var'Taka. Take the pearl next to him after the fight.",
+     "via": [
+      [
+       13552.4,
+       -33,
+       2720.5
+      ],
+      [
+       13561.2,
+       -41.4,
+       2726.8
+      ],
+      [
+       13563,
+       -42.1,
+       2728.1
+      ],
+      [
+       13566.6,
+       -45.6,
+       2730.6
+      ],
+      [
+       13604,
+       -47.6,
+       2743
+      ],
+      [
+       13621,
+       -48,
+       2748.5
+      ],
+      [
+       13621,
+       -48.1,
+       2754.6
+      ],
+      [
+       13621,
+       -40.1,
+       2765.6
+      ],
+      [
+       13621,
+       -38.9,
+       2774
+      ],
+      [
+       13619,
+       -37.2,
+       2785
+      ],
+      [
+       13606,
+       -37.4,
+       2788.2
+      ],
+      [
+       13603,
+       -37.4,
+       2788.2
+      ],
+      [
+       13571.2,
+       -13.8,
+       2788.2
+      ]
+     ]
+    },
+    {
+     "at": "dreadrise",
+     "text": "Go back down the stairs, through the low yard and up the ramp to the big pool. Walk round its right side to the north, onto the open ground in front of the shipwreck. Stay out of the big pool: the shark Zin'aka swims in it. Take the second pearl after the fight.",
+     "via": [
+      [
+       13571.2,
+       -13.8,
+       2788.2
+      ],
+      [
+       13603,
+       -37.4,
+       2788.2
+      ],
+      [
+       13606,
+       -37.4,
+       2788.2
+      ],
+      [
+       13619,
+       -37.2,
+       2785
+      ],
+      [
+       13621,
+       -38.9,
+       2774
+      ],
+      [
+       13621,
+       -40.1,
+       2765.6
+      ],
+      [
+       13621,
+       -48.1,
+       2754.6
+      ],
+      [
+       13621,
+       -48,
+       2748.5
+      ],
+      [
+       13604,
+       -47.6,
+       2743
+      ],
+      [
+       13566.6,
+       -45.6,
+       2730.6
+      ],
+      [
+       13563,
+       -42.1,
+       2728.1
+      ],
+      [
+       13561.2,
+       -41.4,
+       2726.8
+      ],
+      [
+       13552.4,
+       -33,
+       2720.5
+      ]
+     ]
+    },
+    {
+     "at": "deathless",
+     "text": "The two pearls open the barrier in the west. Go round the pool to its west side and up the wide stairs, then straight on to the altar."
+    },
+    {
+     "at": "minloth",
+     "text": "Take the passage behind the altar and follow the long hall west to its end. Min'loth waits there, above the shipwrecks."
+    }
+   ]
+  }
+ ]
+}

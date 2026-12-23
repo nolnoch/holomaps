@@ -11,8 +11,8 @@ export const collidable = (f: number) => !!(f & TRI_COLLISION) || (!!(f & TRI_RE
 export const NODES = 32768;
 
 /** radius is how far the walkable area stays from walls. The cache file name is a hash of the geometry and every setting.
- *  Ground under lava is switched off. With `start`, so is ground that cannot be reached from there. */
-export async function buildNav(w: Wmo, water: WaterTile[], radius: number, start?: Vec3, { cs = 0.4, slope = 50, climb = 1, lava = [] as WaterTile[] } = {}): Promise<{ data: Uint8Array; mesh: NavMesh; query: NavMeshQuery }> {
+ *  Ground under lava is switched off. With `start`, so is ground that cannot be reached from there or from one of the `also` points. */
+export async function buildNav(w: Wmo, water: WaterTile[], radius: number, start?: Vec3, { cs = 0.4, slope = 50, climb = 1, lava = [] as WaterTile[], also = [] as Vec3[] } = {}): Promise<{ data: Uint8Array; mesh: NavMesh; query: NavMeshQuery }> {
   await init();
   const pos: number[] = [], idx: number[] = [];
   for (const g of w.groups) {
@@ -43,9 +43,8 @@ export async function buildNav(w: Wmo, water: WaterTile[], radius: number, start
     eachPoly(mesh, (ref, p) => { const c = [0, 1, 2].map((k) => p.reduce((s, v) => s + v[k], 0) / p.length); if (hot.surface(c[0], c[1], c[2]) !== undefined) mesh.setPolyFlags(ref, 0); });
   }
   if (start) {
-    const s = nearest(query, start);
-    if (!s) throw new Error(`the entrance ${start} is not on walkable ground`);
-    const on = new Set<number>(), seen = new Set([s.ref]), open = [s.ref];
+    const from = [start, ...also].map((p) => { const s = nearest(query, p); if (!s) throw new Error(`${p === start ? 'the entrance' : 'the "reach" point'} ${p} is not on walkable ground`); return s.ref; });
+    const on = new Set<number>(), seen = new Set(from), open = [...seen];
     eachPoly(mesh, (ref) => on.add(ref));
     while (open.length) {
       const { poly, tile } = mesh.getTileAndPolyByRefUnsafe(open.pop()!);

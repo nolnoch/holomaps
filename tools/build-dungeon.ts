@@ -21,6 +21,8 @@ interface Config {
   ground?: TerrainRoom[];
   /** For a `wmo`: leave out whatever is farther than this many yards from ground you can reach from the entrance. */
   margin?: number;
+  /** Points on ground to keep although you cannot walk there from the entrance, such as halls behind a dive. */
+  reach?: Vec3[];
   /** For a `wmo`: leave out whatever is higher than this, such as bare rock far above the rooms. */
   top?: number;
   /** For a `wmo`: groups to leave out, such as a copy of the land outside that players in the dungeon cannot reach. */
@@ -55,7 +57,7 @@ const water: WaterTile[] = (land?.water ?? [...liquid(false), ...placed?.water ?
 // Terrain runs on far behind the hills: keep only what stands near ground a player can reach from the entrance.
 const entrance = cfg.markers.find((m) => m.kind === 'entrance');
 if (!entrance) throw new Error(`${id}: the config has no entrance marker`);
-const nav = await buildNav(w, water, cfg.navRadius, land || cfg.placedOn || cfg.margin ? entrance.pos : undefined, { cs: cfg.navCell, lava });
+const nav = await buildNav(w, water, cfg.navRadius, land || cfg.placedOn || cfg.margin ? entrance.pos : undefined, { cs: cfg.navCell, lava, also: cfg.reach });
 const margin = cfg.terrain?.margin ?? cfg.margin, near = margin ? nearWalkable(nav.mesh, margin) : () => true, top = cfg.top ?? Infinity;
 const kept = (x: number, y: number, z: number) => y < top && near(x, y, z);
 const doc = new Document(), buf = doc.createBuffer(), scene = doc.createScene(id), floor = new Floor();

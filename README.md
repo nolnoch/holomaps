@@ -2,7 +2,7 @@
 
 Second-monitor dungeon maps for World of Warcraft: Forever tanks. Each dungeon is a translucent 3D hologram seen from outside, with coloured areas, boss markers and a glowing route line that you step through stop by stop.
 
-So far: **Ragefire Chasm**, **Hall of Thanes**, **Ruins of Lordaeron**, **Wailing Caverns**, **The Deadmines**, **Shadowfang Keep**, **The Stockade**, **Blackfathom Deeps**, **Excavation Site: Wetlands**, **Gnomeregan**, **Razorfen Kraul**, **Scarlet Monastery** (Graveyard, Library, Armory and Cathedral), **Razorfen Downs**, **Uldaman**, **Zul'Farrak**, **Maraudon**, **Alcaz Prison**, **Sunken Temple**, **Blackrock Depths**, **Dire Maul** (East, West and North), **Blackrock Spire** (Lower and Upper), **Scholomance** and **Stratholme** (Live Side and Undead Side). More dungeons are on the way.
+So far: **Ragefire Chasm**, **Hall of Thanes**, **Ruins of Lordaeron**, **Wailing Caverns**, **The Deadmines**, **Shadowfang Keep**, **The Stockade**, **Blackfathom Deeps**, **Excavation Site: Wetlands**, **Gnomeregan**, **Razorfen Kraul**, **The Drowned City**, **Scarlet Monastery** (Graveyard, Library, Armory and Cathedral), **Razorfen Downs**, **Uldaman**, **Zul'Farrak**, **Maraudon**, **Alcaz Prison**, **Sunken Temple**, **Blackrock Depths**, **Dire Maul** (East, West and North), **Blackrock Spire** (Lower and Upper), **Scholomance** and **Stratholme** (Live Side and Undead Side). More dungeons are on the way.
 
 `/` is a landing page that explains the site and lists the dungeons, lowest level first. It is plain HTML: `vite.config.ts` writes the list into `index.html` from `dungeons/*.json` at build time, and the 3D code loads only for a map.
 
