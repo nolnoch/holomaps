@@ -280,9 +280,9 @@
    "name": "Chillhowl",
    "kind": "boss",
    "pos": [
-    -745,
-    606.5,
-    385
+    -780,
+    598.5,
+    262
    ],
    "notes": [
     "Hold him near a wall. After each slam, walk him 25 to 30 yards along it to clean floor, always the same way.",
@@ -432,7 +432,7 @@
     },
     {
      "at": "chillhowl",
-     "text": "Follow the snow tunnel east, then bear left into the Shimmering Cavern. Chillhowl's place is the big frozen pool."
+     "text": "Follow the snow tunnel east, then bear left into the Shimmering Cavern. Go past the big frozen pool. Chillhowl is on the open snow behind it."
     },
     {
      "title": "Blackmaw Den",
@@ -441,7 +441,7 @@
       624,
       245
      ],
-     "text": "Leave the pool on its south side and take the tunnel there. It turns right, loops back to the left and climbs into the Blackmaw Den, the furbolg village."
+     "text": "Turn back toward the frozen pool. Just before it, a tunnel opens in the south wall, on your left. Take it. It turns right, loops back to the left and climbs into the Blackmaw Den, the furbolg village."
     },
     {
      "at": "tangleclaw",
