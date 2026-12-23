@@ -37,7 +37,7 @@ const land = cfg.terrain && await loadAdt(cfg.terrain.wdt, cfg.terrain.rooms), w
 // Lava is liquid type 7, or a tile whose own low bits say so (Ragefire Chasm).
 const isLava = (type: number, tile: number) => type === 7 || (tile & 3) === 2;
 const liquid = (lava: boolean) => w.groups.flatMap((g) => {
-  const L = g.liquid; if (!L || cfg.rooms[g.index]?.outside) return [];
+  const L = g.liquid; if (!L || cfg.rooms[g.index]?.outside || cfg.skip?.includes(g.index)) return [];
   return Array.from(L.tiles).flatMap((t, i): (WaterTile & { corners: number[] })[] => {
     if ((t & 15) === 15 || isLava(L.type, t) !== lava) return [];
     const tx = i % (L.nx - 1), ty = Math.floor(i / (L.nx - 1));

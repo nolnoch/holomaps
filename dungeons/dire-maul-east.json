@@ -1,0 +1,537 @@
+{
+ "name": "Dire Maul East",
+ "subtitle": "Feralas · levels 54–60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109280,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 25,
+ "skip": [
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  35,
+  36,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  80,
+  98,
+  99
+ ],
+ "zones": [
+  {
+   "id": "ring",
+   "name": "Warpwood Quarter",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "reach",
+   "name": "The Hidden Reach",
+   "color": "#c084fc"
+  },
+  {
+   "id": "shrine",
+   "name": "Lethtendris's Hall",
+   "color": "#f472b6"
+  },
+  {
+   "id": "pool",
+   "name": "Hydrospawn's Hall",
+   "color": "#22d3ee"
+  },
+  {
+   "id": "garden",
+   "name": "The Conservatory",
+   "color": "#a3e635"
+  },
+  {
+   "id": "alzzin",
+   "name": "Alzzin's Cavern",
+   "color": "#fb923c"
+  }
+ ],
+ "rooms": {
+  "0": {
+   "name": "Back Entrance",
+   "zone": "reach"
+  },
+  "1": {
+   "name": "Back Entrance",
+   "zone": "reach"
+  },
+  "2": {
+   "name": "Back Entrance",
+   "zone": "reach"
+  },
+  "3": {
+   "name": "Back Entrance",
+   "zone": "reach"
+  },
+  "4": {
+   "name": "The Hidden Reach",
+   "zone": "reach"
+  },
+  "5": {
+   "name": "Hallway",
+   "zone": "reach"
+  },
+  "6": {
+   "name": "Hallway",
+   "zone": "reach"
+  },
+  "7": {
+   "name": "Hallway",
+   "zone": "reach"
+  },
+  "8": {
+   "name": "Hallway",
+   "zone": "reach"
+  },
+  "9": {
+   "name": "Hallway",
+   "zone": "reach"
+  },
+  "10": {
+   "name": "Hallway",
+   "zone": "reach"
+  },
+  "34": {
+   "name": "South Entrance",
+   "zone": "ring"
+  },
+  "37": {
+   "name": "The Conservatory",
+   "zone": "garden"
+  },
+  "75": {
+   "name": "Tunnel behind the Wall",
+   "zone": "alzzin"
+  },
+  "76": {
+   "name": "Tunnel behind the Wall",
+   "zone": "alzzin"
+  },
+  "77": {
+   "name": "Tunnel behind the Wall",
+   "zone": "alzzin"
+  },
+  "78": {
+   "name": "Tunnel behind the Wall",
+   "zone": "alzzin"
+  },
+  "79": {
+   "name": "Tunnel behind the Wall",
+   "zone": "alzzin"
+  },
+  "81": {
+   "name": "Warpwood Quarter",
+   "zone": "ring"
+  },
+  "82": {
+   "name": "Tunnel to Alzzin",
+   "zone": "alzzin"
+  },
+  "83": {
+   "name": "Alzzin's Cavern",
+   "zone": "alzzin"
+  },
+  "84": {
+   "name": "Hallway",
+   "zone": "reach"
+  },
+  "85": {
+   "name": "Side Passage",
+   "zone": "shrine"
+  },
+  "86": {
+   "name": "Way to the Conservatory",
+   "zone": "garden"
+  },
+  "87": {
+   "name": "Way to the Conservatory",
+   "zone": "garden"
+  },
+  "88": {
+   "name": "Hydrospawn's Hall",
+   "zone": "pool"
+  },
+  "89": {
+   "name": "Curved Ramp",
+   "zone": "pool"
+  },
+  "90": {
+   "name": "Lethtendris's Hall",
+   "zone": "shrine"
+  },
+  "91": {
+   "name": "Way to the Conservatory",
+   "zone": "garden"
+  },
+  "92": {
+   "name": "Ramp to the Altar",
+   "zone": "pool"
+  },
+  "93": {
+   "name": "Ramp to the Altar",
+   "zone": "pool"
+  },
+  "94": {
+   "name": "Tunnel to Alzzin",
+   "zone": "alzzin"
+  },
+  "95": {
+   "name": "Tunnel to Alzzin",
+   "zone": "alzzin"
+  },
+  "96": {
+   "name": "Tunnel to Alzzin",
+   "zone": "alzzin"
+  },
+  "97": {
+   "name": "Main Entrance",
+   "zone": "ring"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Dire Maul East",
+   "url": "https://wow.gg/guides/dire-maul-east"
+  },
+  {
+   "label": "GAMES.GG: Dire Maul East",
+   "url": "https://games.gg/world-of-warcraft/guides/wow-forever-dire-maul-east-guide/"
+  },
+  {
+   "label": "ExpCarry: Dire Maul wings, keys and Tribute",
+   "url": "https://expcarry.com/wow-forever-dire-maul-wings-keys-tribute-guide"
+  },
+  {
+   "label": "Warcraft Wiki: Dire Maul",
+   "url": "https://warcraft.wiki.gg/wiki/Dire_Maul"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Main entrance",
+   "kind": "entrance",
+   "pos": [
+    -44.4,
+    -2.7,
+    -154.8
+   ],
+   "notes": [
+    "From the Broken Commons. No key needed."
+   ]
+  },
+  {
+   "id": "south",
+   "name": "South entrance",
+   "kind": "entrance",
+   "pos": [
+    201.1,
+    -2.7,
+    -328.7
+   ],
+   "notes": [
+    "From Eldreth Row."
+   ]
+  },
+  {
+   "id": "back",
+   "name": "Back entrance",
+   "kind": "entrance",
+   "pos": [
+    -9.3,
+    -32.5,
+    -837.1
+   ],
+   "notes": [
+    "Needs the Crescent Key."
+   ]
+  },
+  {
+   "id": "pusillin",
+   "name": "Pusillin",
+   "kind": "boss",
+   "pos": [
+    -16.3,
+    -12.6,
+    -701.4
+   ],
+   "notes": [
+    "Drops the Crescent Key, which opens the West and North wings.",
+    "He calls imps: pick them up. Interrupt Fireball.",
+    "Casters stop while Spirit of Runn Tum is on him, because it reflects spells."
+   ]
+  },
+  {
+   "id": "lethtendris",
+   "name": "Lethtendris",
+   "kind": "boss",
+   "pos": [
+    5.5,
+    16.4,
+    -441.1
+   ],
+   "notes": [
+    "Kill her imp Pimgib first.",
+    "Interrupt Void Bolt."
+   ]
+  },
+  {
+   "id": "hydrospawn",
+   "name": "Hydrospawn",
+   "kind": "boss",
+   "pos": [
+    -4.6,
+    -59,
+    -438.4
+   ],
+   "notes": [
+    "Clear the room before you pull.",
+    "He summons Hydrolings: pick them up."
+   ]
+  },
+  {
+   "id": "zevrim",
+   "name": "Zevrim Thornhoof",
+   "kind": "boss",
+   "pos": [
+    35,
+    -37.9,
+    -448
+   ],
+   "notes": [
+    "Sacrifice teleports a player onto the altar and hurts them badly: tell your healer."
+   ]
+  },
+  {
+   "id": "ironbark",
+   "name": "Old Ironbark",
+   "kind": "npc",
+   "pos": [
+    72.2,
+    -57.7,
+    -283.3
+   ],
+   "notes": [
+    "Friendly once Zevrim is dead. Talk to him and he breaks open the door to Alzzin."
+   ]
+  },
+  {
+   "id": "alzzin",
+   "name": "Alzzin the Wildshaper",
+   "kind": "boss",
+   "pos": [
+    -274.8,
+    -120,
+    -427.3
+   ],
+   "notes": [
+    "He changes form, and each change resets threat: taunt right after it.",
+    "Knock Away throws you back and drops threat.",
+    "Near the end adds come through the broken wall. Pick them up."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Chases Pusillin for the Crescent Key, then every boss.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. Satyrs here are stealthed, so go first and go slowly.",
+     "title": "Main Entrance"
+    },
+    {
+     "title": "Find Pusillin",
+     "pos": [
+      -86.2,
+      -4.1,
+      -197.9
+     ],
+     "text": "Left of the entrance. Talk to him and he runs. You must chase him for the Crescent Key."
+    },
+    {
+     "title": "Round the Ring",
+     "pos": [
+      154.5,
+      -4.1,
+      -276.2
+     ],
+     "text": "Back past the entrance, along this side and round the corner. He stops here. Treants and Tanglers heal each other: kill one group at a time."
+    },
+    {
+     "title": "North End",
+     "pos": [
+      -113.5,
+      -4.1,
+      -372.4
+     ],
+     "text": "Go on round the ring and up the other side. He stops by the doorway at the end."
+    },
+    {
+     "title": "Down the Hallway",
+     "pos": [
+      -49.3,
+      -25.1,
+      -636.4
+     ],
+     "text": "Through the doorway and down the long hallway. It bends right on the way."
+    },
+    {
+     "at": "pusillin",
+     "text": "Go round to the right and up to the platform. He stops running and fights here."
+    },
+    {
+     "at": "lethtendris",
+     "text": "Back up the hallway and left through the side door near its top. Go down the hall to its far end, then turn back right and up the ramp to her platform."
+    },
+    {
+     "at": "hydrospawn",
+     "text": "Back down the ramp and left through the door. The way curves right and down into his hall."
+    },
+    {
+     "at": "zevrim",
+     "text": "Go on to the doorway at the far end of the hall. The ramp behind it curves right and up to his altar."
+    },
+    {
+     "title": "Jump to the Pool",
+     "pos": [
+      38,
+      -37.8,
+      -422
+     ],
+     "text": "From the ramp, go straight across the altar to the left end of the far edge. Hop over the low rim and drop into the shallow water. It is 21 yards down, so it may cost a little health.",
+     "drop": [
+      38,
+      -59,
+      -414
+     ]
+    },
+    {
+     "at": "ironbark",
+     "text": "Turn left to the door at the end of the hall. Behind it go right, into the Conservatory. He stands out in the open."
+    },
+    {
+     "at": "alzzin",
+     "text": "Out by the north door that Ironbark opens. The tunnel bends right to a ramp that winds down round the cavern, always to the right. Warpwood Crushers see you from far away: fight them one at a time. When he is dead, the broken wall behind him leads out."
+    }
+   ]
+  },
+  {
+   "id": "jump",
+   "name": "Jump run",
+   "note": "Jumps from the entrance into the Conservatory. Skips Pusillin and Lethtendris.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. This way skips Pusillin, so you get no Crescent Key, and Lethtendris too.",
+     "title": "Main Entrance"
+    },
+    {
+     "title": "Over the Edge",
+     "pos": [
+      -44,
+      -4,
+      -212.5
+     ],
+     "text": "Straight on to the low rim. Heal to full first: it is more than 50 yards down and costs well over half your health. Look before you jump, because packs walk below.",
+     "drop": [
+      -44,
+      -55.8,
+      -223
+     ]
+    },
+    {
+     "at": "hydrospawn",
+     "text": "Right, across the Conservatory to the door in the far right corner. Behind it go left into his hall."
+    },
+    {
+     "at": "zevrim",
+     "text": "Go on to the doorway at the far end of the hall. The ramp behind it curves right and up to his altar."
+    },
+    {
+     "title": "Jump to the Pool",
+     "pos": [
+      38,
+      -37.8,
+      -422
+     ],
+     "text": "From the ramp, go straight across the altar to the left end of the far edge. Hop over the low rim and drop into the shallow water. It is 21 yards down, so it may cost a little health.",
+     "drop": [
+      38,
+      -59,
+      -414
+     ]
+    },
+    {
+     "at": "ironbark",
+     "text": "Turn left to the door at the end of the hall. Behind it go right, into the Conservatory. He stands out in the open."
+    },
+    {
+     "at": "alzzin",
+     "text": "Out by the north door that Ironbark opens. The tunnel bends right to a ramp that winds down round the cavern, always to the right. Warpwood Crushers see you from far away: fight them one at a time. When he is dead, the broken wall behind him leads out."
+    }
+   ]
+  }
+ ]
+}

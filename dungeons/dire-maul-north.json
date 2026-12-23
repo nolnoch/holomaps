@@ -1,0 +1,455 @@
+{
+ "name": "Dire Maul North",
+ "subtitle": "Feralas · levels 56–60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109280,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "margin": 25,
+ "skip": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  13,
+  15,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99
+ ],
+ "zones": [
+  {
+   "id": "first",
+   "name": "First Courtyard",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "second",
+   "name": "Fengus's Courtyard",
+   "color": "#a3e635"
+  },
+  {
+   "id": "halls",
+   "name": "Halls of Destruction",
+   "color": "#c084fc"
+  },
+  {
+   "id": "throne",
+   "name": "Gordok's Seat",
+   "color": "#ef4444"
+  }
+ ],
+ "rooms": {
+  "12": {
+   "name": "Entrance",
+   "zone": "first"
+  },
+  "14": {
+   "name": "Side Entrance",
+   "zone": "first"
+  },
+  "16": {
+   "name": "First Courtyard",
+   "zone": "first"
+  },
+  "17": {
+   "name": "Openings between the Courtyards",
+   "zone": "second"
+  },
+  "18": {
+   "name": "Openings between the Courtyards",
+   "zone": "second"
+  },
+  "19": {
+   "name": "Openings between the Courtyards",
+   "zone": "second"
+  },
+  "20": {
+   "name": "Fengus's Courtyard",
+   "zone": "second"
+  },
+  "21": {
+   "name": "Hall behind the Courtyard Door",
+   "zone": "halls"
+  },
+  "22": {
+   "name": "Hall behind the Courtyard Door",
+   "zone": "halls"
+  },
+  "23": {
+   "name": "Hall behind the Courtyard Door",
+   "zone": "halls"
+  },
+  "24": {
+   "name": "Halls of Destruction",
+   "zone": "halls"
+  },
+  "25": {
+   "name": "Stairs to the Inner Door",
+   "zone": "throne"
+  },
+  "26": {
+   "name": "Kromcrush's Hall",
+   "zone": "throne"
+  },
+  "27": {
+   "name": "Gordok's Seat",
+   "zone": "throne"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Dire Maul North",
+   "url": "https://wow.gg/guides/dire-maul-north"
+  },
+  {
+   "label": "GAMES.GG: Dire Maul North",
+   "url": "https://games.gg/world-of-warcraft/guides/wow-forever-dire-maul-north-guide/"
+  },
+  {
+   "label": "ExpCarry: Dire Maul wings, keys and Tribute",
+   "url": "https://expcarry.com/wow-forever-dire-maul-wings-keys-tribute-guide"
+  },
+  {
+   "label": "Warcraft Wiki: Dire Maul",
+   "url": "https://warcraft.wiki.gg/wiki/Dire_Maul"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "kind": "entrance",
+   "pos": [
+    -255.2,
+    -2.6,
+    -16.1
+   ],
+   "notes": [
+    "Needs the Crescent Key from Pusillin in the East wing, or a rogue with 300 Lockpicking."
+   ]
+  },
+  {
+   "id": "moldar",
+   "name": "Guard Mol'dar",
+   "kind": "boss",
+   "pos": [
+    -410.7,
+    -24.6,
+    -3.2
+   ],
+   "notes": [
+    "Knock Away throws you back: put your back to a wall.",
+    "Calls mastiffs near half health.",
+    "Can drop the Gordok Inner Door Key."
+   ]
+  },
+  {
+   "id": "kreeg",
+   "name": "Stomper Kreeg",
+   "kind": "boss",
+   "pos": [
+    -491.2,
+    -2.5,
+    97.4
+   ],
+   "notes": [
+    "Booze Spit is a cone: face him away from the group.",
+    "He passes out drunk now and then. A Tribute run walks past him while he sleeps."
+   ]
+  },
+  {
+   "id": "fengus",
+   "name": "Guard Fengus",
+   "kind": "boss",
+   "pos": [
+    -356.8,
+    11.7,
+    258.3
+   ],
+   "notes": [
+    "Knock Away throws you back: put your back to a wall.",
+    "Calls mastiffs near half health.",
+    "He patrols, so the marker is only where he starts."
+   ]
+  },
+  {
+   "id": "chest",
+   "name": "Fengus's Chest",
+   "kind": "npc",
+   "pos": [
+    -385,
+    11.4,
+    260.3
+   ],
+   "notes": [
+    "Holds the Gordok Courtyard Key."
+   ]
+  },
+  {
+   "id": "slipkik",
+   "name": "Guard Slip'kik",
+   "kind": "boss",
+   "pos": [
+    -550.4,
+    -25.3,
+    533.7
+   ],
+   "notes": [
+    "Knock Away throws you back: put your back to a wall.",
+    "Calls mastiffs near half health."
+   ]
+  },
+  {
+   "id": "trap",
+   "name": "Broken Trap",
+   "kind": "npc",
+   "pos": [
+    -558.8,
+    -25.4,
+    550.1
+   ],
+   "notes": [
+    "Repair it with 1 Frost Oil and 1 Thorium Widget. It freezes Slip'kik when he walks into it."
+   ]
+  },
+  {
+   "id": "knot",
+   "name": "Knot Thimblejack",
+   "kind": "npc",
+   "pos": [
+    -580.9,
+    -25.4,
+    523.7
+   ],
+   "notes": [
+    "Makes the Gordok Ogre Suit from 4 Bolts of Runecloth, 8 Rugged Leather, 2 Rune Thread and 1 Ogre Tannin.",
+    "Get the suit before you free him. Freeing him first sends him home."
+   ]
+  },
+  {
+   "id": "basket",
+   "name": "Ogre Tannin Basket",
+   "kind": "npc",
+   "pos": [
+    -599.5,
+    -4.8,
+    606.5
+   ],
+   "notes": [
+    "The Ogre Tannin for the suit. An ogre comes when you take it."
+   ]
+  },
+  {
+   "id": "kromcrush",
+   "name": "Captain Kromcrush",
+   "kind": "boss",
+   "pos": [
+    -627.6,
+    29.5,
+    481.7
+   ],
+   "notes": [
+    "He fears the group: clear the packs near him first.",
+    "Calls two Reavers near half health.",
+    "Stop hitting him during Retaliation."
+   ]
+  },
+  {
+   "id": "chorush",
+   "name": "Cho'Rush the Observer",
+   "kind": "boss",
+   "pos": [
+    -834,
+    37.4,
+    489.5
+   ],
+   "notes": [
+    "Interrupt his heals.",
+    "In a normal run kill him first. In a Tribute run he must live."
+   ]
+  },
+  {
+   "id": "king",
+   "name": "King Gordok",
+   "kind": "boss",
+   "pos": [
+    -828.1,
+    37.3,
+    480.8
+   ],
+   "notes": [
+    "Mortal Strike cuts healing on you. War Stomp stuns everyone near him.",
+    "He charges players far away: clear the packs around first, so the charge does not pull them."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "Every boss.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. Kill the Wandering Eye from range, because it calls demons.",
+     "title": "Entrance"
+    },
+    {
+     "at": "moldar",
+     "text": "Straight on and down the ramp into the pit. Pull him back towards the entrance."
+    },
+    {
+     "at": "kreeg",
+     "text": "Out by the ramp on the far side, then left along the walk to the corner."
+    },
+    {
+     "at": "fengus",
+     "text": "Through the opening next to him into the next courtyard, then right, up to the middle. Take the key from the chest there."
+    },
+    {
+     "at": "slipkik",
+     "text": "Through the Courtyard Door on the far side. The hall runs down, bends right and opens into the big room. Kill Mage-Lords first."
+    },
+    {
+     "at": "kromcrush",
+     "text": "Left to the wall, then left along it to the foot of the ramp, which doubles back to the right. At the corner go right, and right again up the second ramp. At the top go left through the Inner Door, then left to him. If Mol'dar had no key, a rogue with 300 Lockpicking or a Seaforium Charge opens it."
+    },
+    {
+     "at": "chorush",
+     "text": "Straight on into the throne room. Clear the packs, then pull him with the King and kill him first."
+    },
+    {
+     "at": "king",
+     "text": "He stands beside Cho'Rush."
+    }
+   ]
+  },
+  {
+   "id": "tribute",
+   "name": "Tribute run",
+   "note": "Only the King dies. Each guard left alive makes the chest better.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in. Kill the Wandering Eye from range. Mastiffs smell stealthed players.",
+     "title": "Entrance"
+    },
+    {
+     "title": "Along the Walk",
+     "pos": [
+      -300,
+      -3.5,
+      -115
+     ],
+     "text": "Turn right and stay on the upper walk. Never go down into the pit: Mol'dar must live."
+    },
+    {
+     "at": "kreeg",
+     "text": "Follow the walk round. Wait until he falls asleep, then walk past quietly."
+    },
+    {
+     "at": "chest",
+     "text": "Into the next courtyard. Wait until Fengus walks down the ramp, then go up and take the Courtyard Key."
+    },
+    {
+     "at": "trap",
+     "text": "Through the Courtyard Door and down the hall into the big room. Repair the trap while Slip'kik is away, and let him walk into it."
+    },
+    {
+     "at": "basket",
+     "text": "Up the first ramp, at the south end of the room, and straight on to the basket."
+    },
+    {
+     "at": "knot",
+     "text": "Back down the same ramp to the goblin. Hand in the suit quest first, and only then free him."
+    },
+    {
+     "at": "kromcrush",
+     "text": "Up the first ramp again, then right and right again up the second one. At the top go left through the Inner Door, with a rogue (300 Lockpicking) or a Seaforium Charge. Put the suit on out of his sight, then talk to him and he leaves."
+    },
+    {
+     "at": "king",
+     "text": "Clear the mastiffs. Kill only the King and keep Cho'Rush alive but busy. Then talk to Mizzle the Crafty for the chest."
+    }
+   ]
+  }
+ ]
+}

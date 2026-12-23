@@ -1,0 +1,483 @@
+{
+ "name": "Dire Maul West",
+ "subtitle": "Feralas · levels 56–60",
+ "gameBuild": "1.60.1.71542",
+ "wmo": 109280,
+ "navRadius": 0.6,
+ "navCell": 0.3,
+ "skip": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  49,
+  51,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  61,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99
+ ],
+ "zones": [
+  {
+   "id": "garden",
+   "name": "Capital Gardens",
+   "color": "#a3e635"
+  },
+  {
+   "id": "court",
+   "name": "Court of the Highborne",
+   "color": "#c084fc"
+  },
+  {
+   "id": "halls",
+   "name": "North and South Halls",
+   "color": "#fbbf24"
+  },
+  {
+   "id": "prison",
+   "name": "Prison of Immol'thar",
+   "color": "#ef4444"
+  },
+  {
+   "id": "library",
+   "name": "The Athenaeum",
+   "color": "#22d3ee"
+  }
+ ],
+ "rooms": {
+  "38": {
+   "name": "Capital Gardens",
+   "zone": "garden"
+  },
+  "39": {
+   "name": "Court of the Highborne",
+   "zone": "court"
+  },
+  "40": {
+   "name": "Upper Passage",
+   "zone": "court"
+  },
+  "41": {
+   "name": "Tunnel to the Prison",
+   "zone": "prison"
+  },
+  "42": {
+   "name": "Tunnel to the Prison",
+   "zone": "prison"
+  },
+  "43": {
+   "name": "Tunnel to the Prison",
+   "zone": "prison"
+  },
+  "44": {
+   "name": "Tunnel to the Prison",
+   "zone": "prison"
+  },
+  "45": {
+   "name": "Prison of Immol'thar",
+   "zone": "prison"
+  },
+  "46": {
+   "name": "Upper Passage",
+   "zone": "court"
+  },
+  "47": {
+   "name": "South Hall",
+   "zone": "halls"
+  },
+  "48": {
+   "name": "North Hall",
+   "zone": "halls"
+  },
+  "50": {
+   "name": "North Entrance",
+   "zone": "garden"
+  },
+  "52": {
+   "name": "South Entrance",
+   "zone": "garden"
+  },
+  "60": {
+   "name": "Passage to the Athenaeum",
+   "zone": "library"
+  },
+  "62": {
+   "name": "The Athenaeum",
+   "zone": "library"
+  }
+ },
+ "sources": [
+  {
+   "label": "WoW.gg: Dire Maul West",
+   "url": "https://wow.gg/guides/dire-maul-west"
+  },
+  {
+   "label": "GAMES.GG: Dire Maul West",
+   "url": "https://games.gg/world-of-warcraft/guides/wow-forever-dire-maul-west-guide/"
+  },
+  {
+   "label": "ExpCarry: Dire Maul wings, keys and Tribute",
+   "url": "https://expcarry.com/wow-forever-dire-maul-wings-keys-tribute-guide"
+  },
+  {
+   "label": "Warcraft Wiki: Dire Maul",
+   "url": "https://warcraft.wiki.gg/wiki/Dire_Maul"
+  }
+ ],
+ "markers": [
+  {
+   "id": "entrance",
+   "name": "North entrance",
+   "kind": "entrance",
+   "pos": [
+    -31.6,
+    -3.5,
+    159.5
+   ],
+   "notes": [
+    "Needs the Crescent Key from Pusillin in the East wing, or a rogue with 300 Lockpicking."
+   ]
+  },
+  {
+   "id": "south",
+   "name": "South entrance",
+   "kind": "entrance",
+   "pos": [
+    63,
+    -3.5,
+    159.9
+   ],
+   "notes": [
+    "Needs the Crescent Key too."
+   ]
+  },
+  {
+   "id": "p1",
+   "name": "Pylon 1",
+   "kind": "npc",
+   "pos": [
+    -12.9,
+    -8.9,
+    277.9
+   ],
+   "notes": [
+    "Kill every guardian at the pylon. All five must be off before Immol'thar's force field drops."
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Pylon 2",
+   "kind": "npc",
+   "pos": [
+    -121.2,
+    28.5,
+    429.1
+   ],
+   "notes": [
+    "Kill every guardian at the pylon. All five must be off before Immol'thar's force field drops."
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Pylon 3",
+   "kind": "npc",
+   "pos": [
+    92.3,
+    28.5,
+    442.7
+   ],
+   "notes": [
+    "Kill every guardian at the pylon. All five must be off before Immol'thar's force field drops."
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Pylon 4",
+   "kind": "npc",
+   "pos": [
+    -78.1,
+    -24.6,
+    737.4
+   ],
+   "notes": [
+    "Kill every guardian at the pylon. All five must be off before Immol'thar's force field drops."
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Pylon 5",
+   "kind": "npc",
+   "pos": [
+    155.4,
+    -24.6,
+    734.2
+   ],
+   "notes": [
+    "Kill every guardian at the pylon. All five must be off before Immol'thar's force field drops."
+   ]
+  },
+  {
+   "id": "tendris",
+   "name": "Tendris Warpwood",
+   "kind": "boss",
+   "pos": [
+    -14.4,
+    -23.3,
+    475.8
+   ],
+   "notes": [
+    "Kill all the ancients around him first.",
+    "Uppercut throws you back: stand with something solid behind you."
+   ]
+  },
+  {
+   "id": "kalendris",
+   "name": "Magister Kalendris",
+   "kind": "boss",
+   "pos": [
+    -33.1,
+    -4.3,
+    575.6
+   ],
+   "notes": [
+    "Interrupt Dominate Mind. Control the player he takes over."
+   ]
+  },
+  {
+   "id": "tsuzee",
+   "name": "Tsu'zee",
+   "kind": "rare",
+   "pos": [
+    -128.6,
+    -4.3,
+    561.8
+   ],
+   "notes": [
+    "Rare spawn, near the ramp up. If she is not there, go on."
+   ]
+  },
+  {
+   "id": "illyanna",
+   "name": "Illyanna Ravenoak",
+   "kind": "boss",
+   "pos": [
+    84.3,
+    28.6,
+    544
+   ],
+   "notes": [
+    "Kill her before her bear Ferra, and hold both.",
+    "Stay close to her. Watch for the fire trap."
+   ]
+  },
+  {
+   "id": "immolthar",
+   "name": "Immol'thar",
+   "kind": "boss",
+   "pos": [
+    38.1,
+    -29.5,
+    812.4
+   ],
+   "notes": [
+    "His portal teleports you to him. The others stop until you have threat again.",
+    "Ranged players kill the eyes he summons."
+   ]
+  },
+  {
+   "id": "tortheldrin",
+   "name": "Prince Tortheldrin",
+   "kind": "boss",
+   "pos": [
+    -132.6,
+    -48.4,
+    625.9
+   ],
+   "notes": [
+    "Attacks once Immol'thar is dead.",
+    "Arcane Blast throws you back and wipes threat: put your back to a wall and keep Taunt ready.",
+    "Whirlwind: melee players step away."
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "full",
+   "name": "Full clear",
+   "note": "All five pylons and every boss.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Open the north door of the hall and zone in.",
+     "title": "North Entrance"
+    },
+    {
+     "at": "p1",
+     "text": "Straight on into the gardens. The pylon is in the dip in the middle."
+    },
+    {
+     "at": "tendris",
+     "text": "Go on out of the dip to the far side and down the centre ramp into the court. The ghosts here are invisible until they attack."
+    },
+    {
+     "at": "kalendris",
+     "text": "Back up the ramp, left round the walk, and through the first doorway on the right. Follow the hall round to the left."
+    },
+    {
+     "at": "tsuzee",
+     "text": "Back along the hall to its north corner, by the ramp."
+    },
+    {
+     "at": "p2",
+     "text": "Round to the foot of the ramp and up. At the top turn back to the right."
+    },
+    {
+     "at": "illyanna",
+     "text": "Back along the upper floor, then left to the corner on the far side."
+    },
+    {
+     "at": "p3",
+     "text": "Left along the south side of the upper floor. Arcane Aberrations drain mana when they die."
+    },
+    {
+     "title": "Off the Bridge",
+     "pos": [
+      30,
+      25.1,
+      402.5
+     ],
+     "text": "Straight on, then left down the short ramp onto the bridge. Its left side is open here: drop off to the walk below. It costs about a quarter of your health. Walking back the way you came works too, but it is long.",
+     "drop": [
+      30,
+      -3.6,
+      412
+     ]
+    },
+    {
+     "title": "Locked Door",
+     "pos": [
+      -46,
+      -23.1,
+      501
+     ],
+     "text": "Round the walk to the centre ramp and down. The door is in the far wall, on the right. Use the Crescent Key or a rogue."
+    },
+    {
+     "at": "p5",
+     "text": "Follow the tunnel down to the prison. Go left along the outer ring."
+    },
+    {
+     "at": "p4",
+     "text": "Back past the tunnel and on along the ring to the other side."
+    },
+    {
+     "at": "immolthar",
+     "text": "Back to the tunnel, then right and down to the middle. The force field is gone when all five pylons are off.",
+     "via": [
+      [
+       38.9,
+       -31.7,
+       764.4
+      ],
+      [
+       38.9,
+       -33.1,
+       767.9
+      ]
+     ]
+    },
+    {
+     "at": "tortheldrin",
+     "text": "Out of the middle and into the passage in the north-east. It comes out on a gallery above him. Go along it, down the ramp at its end, and turn back to him.",
+     "via": [
+      [
+       13.2,
+       -33.1,
+       776
+      ],
+      [
+       11.3,
+       -31.7,
+       773.1
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
