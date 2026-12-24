@@ -438,26 +438,53 @@
      "text": "Round the walk to the centre ramp and down. The door is in the far wall, on the right. Use the Crescent Key or a rogue."
     },
     {
-     "at": "p5",
-     "text": "Follow the tunnel down to the prison. Go left along the outer ring."
+     "at": "p4",
+     "text": "Follow the tunnel down to the prison. Go right along the outer ring."
     },
     {
-     "at": "p4",
-     "text": "Back past the tunnel and on along the ring to the other side."
+     "at": "p5",
+     "text": "Back along the outer ring, past the tunnel and on to the other side. Do not cut through the middle: the force field still blocks it.",
+     "via": [
+      [
+       -51.0,
+       -25,
+       706.5
+      ],
+      [
+       -8.9,
+       -25,
+       682.1
+      ],
+      [
+       39.0,
+       -25,
+       673.7
+      ],
+      [
+       86.9,
+       -25,
+       682.1
+      ],
+      [
+       129.0,
+       -25,
+       706.5
+      ]
+     ]
     },
     {
      "at": "immolthar",
-     "text": "Back to the tunnel, then right and down to the middle. The force field is gone when all five pylons are off.",
+     "text": "All five pylons are off, so the force field is gone. Turn right, go in between the pillars and down to the middle.",
      "via": [
       [
-       38.9,
+       79.7,
        -31.7,
-       764.4
+       785.9
       ],
       [
-       38.9,
+       76.8,
        -33.1,
-       767.9
+       787.9
       ]
      ]
     },
