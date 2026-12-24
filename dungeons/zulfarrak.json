@@ -278,7 +278,8 @@
    "notes": [
     "Scarabs join the fight.",
     "Remove Fevered Plague: it is a disease.",
-    "Late in the fight he is immune to some kinds of damage."
+    "Late in the fight he is immune to some kinds of damage.",
+    "He walks round the graves, so the marker is only where he starts."
    ]
   },
   {
@@ -405,7 +406,8 @@
     904.9
    ],
    "notes": [
-    "Rare. Shoots and nets players: pull him round a corner."
+    "Rare. Shoots and nets players: pull him round a corner.",
+    "He patrols, so the marker is only where he starts."
    ]
   },
   {
@@ -418,7 +420,8 @@
     1015.5
    ],
    "notes": [
-    "Rare."
+    "Rare.",
+    "He patrols, so the marker is only where he starts."
    ]
   },
   {
@@ -431,7 +434,8 @@
     1151.7
    ],
    "notes": [
-    "Rare."
+    "Rare.",
+    "He is not always in this place: guides also name the pool of Gahz'rilla."
    ]
   }
  ],

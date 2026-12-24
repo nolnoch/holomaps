@@ -301,13 +301,14 @@
    "name": "Stonespine",
    "kind": "rare",
    "pos": [
-    -4001.2,
-    128.8,
-    -3585.2
+    -3842,
+    145.1,
+    -3615
    ],
    "notes": [
     "Rare: not there in every run.",
-    "Vicious Rend makes you bleed."
+    "Vicious Rend makes you bleed.",
+    "He patrols, so the marker is only where he starts."
    ]
   },
   {
@@ -370,20 +371,20 @@
      "text": "Cross the square to the gate on the far side. The same key opens it, and it starts the 45 minutes of the Baron quest. Go up the passage into the Gauntlet and turn left. Take one pack at a time. He stands at the door of the ziggurat. Then go in and kill all the Acolytes."
     },
     {
+     "at": "stonespine",
+     "text": "Go back the way you came, towards the passage from the gate. He flies up and down the street between the two ziggurats, and he is only sometimes there. Pull him back to where you have cleared."
+    },
+    {
      "at": "anastari",
-     "text": "Go back the way you came and straight on past the passage from the gate, to the other side. She stands on the steps of the second ziggurat, in front of the door. Then go in and kill all the Acolytes."
+     "text": "Go straight on past the passage from the gate, to the other side. She stands on the steps of the second ziggurat, in front of the door. Then go in and kill all the Acolytes."
     },
     {
      "at": "maleki",
      "text": "Leave by the passage on the right as you come away from the ziggurat. It leads to the third one. Kill the enemies on his stairs first: he does not join in. Then go in and kill all the Acolytes. When the third set is dead, the gates of Slaughter Square open."
     },
     {
-     "at": "stonespine",
-     "text": "Go down from the ziggurat and straight on. He flies over the crossing, and he is only sometimes there. Pull him back to where you have cleared."
-    },
-    {
      "at": "barthilas",
-     "text": "Go on down the street on the right. He waits near the gate of Slaughter Square."
+     "text": "Go down from the ziggurat and straight on to the crossing, then down the street on the right. He waits near the gate of Slaughter Square."
     },
     {
      "at": "ramstein",

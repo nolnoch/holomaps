@@ -329,13 +329,14 @@
    "name": "Meshlok the Harvester",
    "kind": "rare",
    "pos": [
-    -769.6,
-    -56.2,
-    -74.3
+    -691,
+    -57.5,
+    -92
    ],
    "notes": [
     "Rare spawn. Type /target Meshlok to see if he is up.",
-    "War Stomp stuns everyone near him: casters stay back. Pull him away from the other packs."
+    "War Stomp stuns everyone near him: casters stay back. Pull him away from the other packs.",
+    "He walks up and down here, so the marker is only one place on his way."
    ]
   },
   {
@@ -378,7 +379,8 @@
    "notes": [
     "She fears the whole group: clear everything near her first.",
     "She throws you back 20–30 yards. Put your back to a wall, away from the edge.",
-    "Healer and ranged stay as far away as they can. Area attacks also wake the turtles."
+    "Healer and ranged stay as far away as they can. Area attacks also wake the turtles.",
+    "She walks a small round beside the pool."
    ]
   },
   {
@@ -392,7 +394,8 @@
    ],
    "notes": [
     "He hits hard and makes you bleed. You go in first.",
-    "Clear the hydras near him. Fight at the surface so nobody runs out of air."
+    "Clear the hydras near him. Fight at the surface so nobody runs out of air.",
+    "He swims up and down the river, so the marker is only where he starts."
    ]
   },
   {
@@ -439,7 +442,7 @@
     },
     {
      "at": "celebras",
-     "text": "Right along the ledge until you find the ramp on the left. It takes you down to the lower floor. Turn back along the poison water and follow the wide tunnel round to the left."
+     "text": "Go on along the ledge, bearing right, until you find the ramp on the left. It takes you down to the lower floor. Turn back along the poison water and follow the wide tunnel round to the left."
     },
     {
      "title": "The Waterfall",
@@ -529,7 +532,7 @@
     },
     {
      "at": "celebras",
-     "text": "Right along the ledge until you find the ramp on the left. It takes you down to the lower floor. Turn back along the poison water and follow the wide tunnel round to the left."
+     "text": "Go on along the ledge, bearing right, until you find the ramp on the left. It takes you down to the lower floor. Turn back along the poison water and follow the wide tunnel round to the left."
     },
     {
      "title": "The Waterfall",

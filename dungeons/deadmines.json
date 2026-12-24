@@ -355,7 +355,8 @@
    "notes": [
     "Face him away from the group because of Cleave.",
     "Control the caster, then kill the guards before him.",
-    "His harpoon is poisoned: remove the poison if you can."
+    "His harpoon is poisoned: remove the poison if you can.",
+    "He patrols the deck, so the marker is only where he starts."
    ]
   },
   {
@@ -382,7 +383,8 @@
    ],
    "notes": [
     "Clear the pirates round him first.",
-    "Interrupt his heal. He also spits acid."
+    "Interrupt his heal. He also spits acid.",
+    "He patrols round the ship, so the marker is only where he starts."
    ]
   }
  ],
