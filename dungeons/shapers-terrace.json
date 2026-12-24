@@ -8,15 +8,6 @@
   "boxed": true,
   "rooms": [
    {
-    "area": 0,
-    "box": [
-     5540,
-     -540,
-     5820,
-     -345
-    ]
-   },
-   {
     "area": 17036
    },
    {
@@ -56,13 +47,15 @@
  },
  "navRadius": 0.6,
  "navCell": 0.5,
+ "reach": [
+  [
+   5686,
+   20.1,
+   -876
+  ]
+ ],
  "skip": [],
  "zones": [
-  {
-   "id": "pond",
-   "name": "Entrance pond",
-   "color": "#94a3b8"
-  },
   {
    "id": "high",
    "name": "Crystalline Highlands",
@@ -116,46 +109,42 @@
  ],
  "rooms": {
   "0": {
-   "name": "Entrance pond",
-   "zone": "pond"
-  },
-  "1": {
    "name": "Crystalline Highlands",
    "zone": "high"
   },
-  "2": {
+  "1": {
    "name": "Highlands Causeway",
    "zone": "cause"
   },
-  "3": {
+  "2": {
    "name": "Ruby Spring",
    "zone": "ruby"
   },
-  "4": {
+  "3": {
    "name": "Watcher's Overlook",
    "zone": "watch"
   },
-  "5": {
+  "4": {
    "name": "Walk of Communion",
    "zone": "walk"
   },
-  "6": {
+  "5": {
    "name": "Botanical Grounds",
    "zone": "botan"
   },
-  "7": {
+  "6": {
    "name": "Verdant Plains",
    "zone": "plains"
   },
-  "8": {
+  "7": {
    "name": "Pillar of Assimilation",
    "zone": "pillar"
   },
-  "9": {
+  "8": {
    "name": "Shaper's Plateau",
    "zone": "plateau"
   },
-  "10": {
+  "9": {
    "name": "The Shaper's Terrace",
    "zone": "edge"
   }
@@ -180,9 +169,9 @@
    "name": "Entrance",
    "kind": "entrance",
    "pos": [
-    5690,
-    -0.9,
-    -482
+    5929,
+    63.3,
+    -955
    ],
    "notes": [],
    "approx": true
@@ -192,9 +181,9 @@
    "name": "Cinder",
    "kind": "boss",
    "pos": [
-    5890,
-    112.6,
-    -851
+    5884,
+    112.3,
+    -876
    ],
    "notes": [
     "Fire hits everyone within 7 yards of him.",
@@ -208,8 +197,8 @@
    "kind": "boss",
    "pos": [
     5686,
-    20.1,
-    -876
+    25.6,
+    -755
    ],
    "notes": [
     "Fight him by the gate, away from the raptor packs on the road.",
@@ -253,9 +242,9 @@
    "name": "Vitrix",
    "kind": "boss",
    "pos": [
-    5585,
-    36.3,
-    -1320
+    5530,
+    32.8,
+    -1325
    ],
    "notes": [
     "He hits extremely hard. Start at full health.",
@@ -284,9 +273,9 @@
    "name": "Bolt",
    "kind": "boss",
    "pos": [
-    5877.5,
-    -3.7,
-    -1218.5
+    5926,
+    9.5,
+    -1222
    ],
    "notes": [
     "Hold him away from the healer and the ranged players.",
@@ -349,15 +338,29 @@
    "stops": [
     {
      "at": "entrance",
-     "text": "You start on a hill at the west end. Jump down into the pond at its foot: the line begins there. You can use your mount here. Bring 15 red, 15 blue, 15 green and 15 yellow Power Crystals: they feed the panels that call four of the bosses."
+     "text": "You start in a stone hall high on a hill at the south edge of the valley. Bring 15 red, 15 blue, 15 green and 15 yellow Power Crystals: they feed the panels that call four of the bosses."
+    },
+    {
+     "title": "The Ledge",
+     "pos": [
+      5911.5,
+      63.6,
+      -978
+     ],
+     "text": "Walk out of the hall to the ledge and jump down into the pond below. You can use your mount from there.",
+     "drop": [
+      5895,
+      12,
+      -1005
+     ]
     },
     {
      "at": "cinder",
-     "text": "Go east through the west gate. Turn right behind it and follow the slope up past the fire elementals to the red panel at the top. Clear around it, then feed it 15 red crystals."
+     "text": "Leave the pond and go west, with the mountain on your left. At its far end turn left and follow the slope up past the fire elementals to the red panel at the top. Clear around it, then feed it 15 red crystals."
     },
     {
      "at": "titanosaur",
-     "text": "Go back down the slope to the wide stone road. He appears as you come near the gate and walks along the road."
+     "text": "Go back down the slope to the wide stone road and follow it west. He appears as you come near the gate and walks along the road."
     },
     {
      "at": "snowtalon",
@@ -369,7 +372,7 @@
     },
     {
      "at": "vitrix",
-     "text": "Go back west a short way. The green panel is in the cave under the big tree on the north wall. Feed it 15 green crystals."
+     "text": "Go back west a short way. The green panel is at the back of the cave under the big tree on the north wall. Feed it 15 green crystals."
     },
     {
      "at": "venomridge",
@@ -377,7 +380,7 @@
     },
     {
      "at": "bolt",
-     "text": "The yellow panel is a few steps away. Feed it 15 yellow crystals."
+     "text": "The yellow panel is a few steps away, against the south wall between yellow crystals. Feed it 15 yellow crystals."
     },
     {
      "at": "thunderhoof",
@@ -400,15 +403,29 @@
    "stops": [
     {
      "at": "entrance",
-     "text": "You start on a hill at the west end. Jump down into the pond at its foot: the line begins there. You can use your mount here. Bring 15 red, 15 blue, 15 green and 15 yellow Power Crystals: they feed the panels that call four of the bosses."
+     "text": "You start in a stone hall high on a hill at the south edge of the valley. Bring 15 red, 15 blue, 15 green and 15 yellow Power Crystals: they feed the panels that call four of the bosses."
+    },
+    {
+     "title": "The Ledge",
+     "pos": [
+      5911.5,
+      63.6,
+      -978
+     ],
+     "text": "Walk out of the hall to the ledge and jump down into the pond below. You can use your mount from there.",
+     "drop": [
+      5895,
+      12,
+      -1005
+     ]
     },
     {
      "at": "cinder",
-     "text": "Go east through the west gate. Turn right behind it and follow the slope up past the fire elementals to the red panel at the top. Clear around it, then feed it 15 red crystals."
+     "text": "Leave the pond and go west, with the mountain on your left. At its far end turn left and follow the slope up past the fire elementals to the red panel at the top. Clear around it, then feed it 15 red crystals."
     },
     {
      "at": "titanosaur",
-     "text": "Go back down the slope to the wide stone road. He appears as you come near the gate and walks along the road."
+     "text": "Go back down the slope to the wide stone road and follow it west. He appears as you come near the gate and walks along the road."
     },
     {
      "at": "snowtalon",
@@ -416,7 +433,7 @@
     },
     {
      "at": "vitrix",
-     "text": "Follow the north wall east and go up the ramp. The green panel is in the cave under the big tree on the north wall. Feed it 15 green crystals. Two hunters with a raptor pack walk near here."
+     "text": "Follow the north wall east and go up the ramp. The green panel is at the back of the cave under the big tree on the north wall. Feed it 15 green crystals. Two hunters with a raptor pack walk near here."
     },
     {
      "at": "venomridge",
@@ -424,7 +441,7 @@
     },
     {
      "at": "bolt",
-     "text": "The yellow panel is a few steps away. Feed it 15 yellow crystals."
+     "text": "The yellow panel is a few steps away, against the south wall between yellow crystals. Feed it 15 yellow crystals."
     },
     {
      "at": "nanaya",
