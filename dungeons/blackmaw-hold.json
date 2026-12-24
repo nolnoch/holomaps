@@ -261,9 +261,9 @@
    "name": "Withermaw",
    "kind": "boss",
    "pos": [
-    -3661,
-    293,
-    3575
+    -3735,
+    284,
+    3374
    ],
    "notes": [
     "Pick up the maggots when they come out.",
@@ -293,9 +293,9 @@
    "name": "Bonesnout the Unbroken",
    "kind": "boss",
    "pos": [
-    -3410,
-    251.4,
-    3380
+    -3388,
+    248.9,
+    3343
    ],
    "notes": [
     "Kill the four Legashi Ritualists first: each one makes him easier to hurt.",
@@ -379,7 +379,7 @@
     },
     {
      "at": "withermaw",
-     "text": "Go north-east across the village to the cave mouth in the hills on its north side. Follow the tunnel round to the left. At the wide place keep right, then turn left twice around the rock. Follow the long tunnel west to its end by the pond.",
+     "text": "Go north-east across the village to the cave mouth in the hills on its north side. Follow the tunnel round to the left. At the wide place keep right and take the passage on the right. It bends left into the big room at the north-east end, where Withermaw waits.",
      "via": [
       [
        -3565,
@@ -453,7 +453,7 @@
     },
     {
      "at": "withermaw",
-     "text": "Go north-east across the village to the cave mouth in the hills on its north side. Follow the tunnel round to the left. At the wide place keep right, then turn left twice around the rock. Follow the long tunnel west to its end by the pond.",
+     "text": "Go north-east across the village to the cave mouth in the hills on its north side. Follow the tunnel round to the left. At the wide place keep right and take the passage on the right. It bends left into the big room at the north-east end, where Withermaw waits.",
      "via": [
       [
        -3565,

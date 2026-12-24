@@ -124,9 +124,9 @@
    "name": "Saltspine",
    "kind": "boss",
    "pos": [
-    3765,
-    145.1,
-    -2165
+    3785,
+    145.2,
+    -2073
    ],
    "approx": true,
    "notes": [
@@ -157,9 +157,9 @@
    "name": "Highland Horror",
    "kind": "boss",
    "pos": [
-    3935,
-    139.1,
-    -1655
+    3815,
+    135.1,
+    -1640
    ],
    "approx": true,
    "notes": [
@@ -246,11 +246,11 @@
     },
     {
      "at": "horror",
-     "text": "Leave the dig by the south exit. He stands beside the small camp hut just outside it. Slimes surround him: clear those first."
+     "text": "Short detour into the dead end on the north side of the dig. Slimes surround him: clear those first."
     },
     {
      "at": "guardian",
-     "text": "Follow the path south, then east past the spiders to the ruins. It stays inactive until someone uses the Archival Panel, on the right, so set up first."
+     "text": "Take the long south exit out of the dig, then east past the spiders to the ruins. It stays inactive until someone uses the Archival Panel, on the right, so set up first."
     }
    ]
   }
