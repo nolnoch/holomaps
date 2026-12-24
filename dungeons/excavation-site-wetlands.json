@@ -112,11 +112,10 @@
    "name": "Entrance",
    "kind": "entrance",
    "pos": [
-    3765,
-    165.6,
-    -2485
+    3702,
+    166,
+    -2359
    ],
-   "approx": true,
    "notes": []
   },
   {
@@ -189,11 +188,11 @@
   {
    "id": "full",
    "name": "Full clear",
-   "note": "The three bosses with loot. The game files don't hold boss positions, so every marker here is an estimate from guides and terrain.",
+   "note": "The three bosses with loot. The game files don't hold boss positions, so every marker except the entrance is an estimate from guides and terrain.",
    "stops": [
     {
      "at": "entrance",
-     "text": "Zone in at the expedition camp and follow the path west, down to the lake."
+     "text": "You start at the portal, with the ruined camp behind you. Go west, down to the lake."
     },
     {
      "at": "saltspine",
@@ -221,11 +220,11 @@
   {
    "id": "horror",
    "name": "With Highland Horror",
-   "note": "Adds the Alliance quest boss. The game files don't hold boss positions, so every marker here is an estimate from guides and terrain.",
+   "note": "Adds the Alliance quest boss. The game files don't hold boss positions, so every marker except the entrance is an estimate from guides and terrain.",
    "stops": [
     {
      "at": "entrance",
-     "text": "Zone in at the expedition camp and follow the path west, down to the lake."
+     "text": "You start at the portal, with the ruined camp behind you. Go west, down to the lake."
     },
     {
      "at": "saltspine",
