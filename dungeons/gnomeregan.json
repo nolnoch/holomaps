@@ -488,6 +488,73 @@
  ],
  "routes": [
   {
+   "id": "jump",
+   "name": "Jump run",
+   "note": "Jumps from the upper walkway down to Viscous Fallout. Skips Grubbis and the Clean Zone.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the tunnel to the upper walkway of the Hall of Gears. Kill Mobile Alert Systems first, at range: they call guards. If someone wants Grubbis, do him first (see the full clear) and come back here."
+    },
+    {
+     "title": "Jump onto the Gear",
+     "pos": [
+      440,
+      -154,
+      50
+     ],
+     "text": "Go left along the walkway, with the hall on your right. Soon after the corner the edge has no rail. Heal to full, dismiss pets, and all jump together onto the big slanted gear, 43 yards down. It costs about half of your health. Do not miss the gear: the floor is 13 yards deeper.",
+     "drop": [
+      440,
+      -197.1,
+      63
+     ]
+    },
+    {
+     "title": "Off the Gear",
+     "pos": [
+      440,
+      -200.4,
+      58
+     ],
+     "text": "Step off the low edge of the gear to the floor of the hall.",
+     "drop": [
+      440,
+      -210,
+      55
+     ],
+     "via": [
+      [
+       440,
+       -197.1,
+       63
+      ],
+      [
+       440,
+       -200.4,
+       58
+      ]
+     ]
+    },
+    {
+     "at": "viscous",
+     "text": "You are in his hall. Heal up before you pull anything."
+    },
+    {
+     "at": "electrocutioner",
+     "text": "Out by the west door of the hall. The tunnel bends left, then right, down to the Launch Bay. Turn right and go half way round the ring to the bridge. Clear the platform before you pull."
+    },
+    {
+     "at": "pummeler",
+     "text": "Back over the bridge and left round the ring to the stairwell on the outer wall. Take it down, go through the machine hall, and left into the labs. Right at the first corner, left at the next: he is half way along that side."
+    },
+    {
+     "at": "thermaplugg",
+     "text": "Back the way you came: right at the corner, then left at the next one, out of the labs. Go through the machine hall to the lower ring of the Launch Bay, left, and left again into the long tunnel down. It bends right twice to the last door. Watch for the Dark Iron Ambassador, a rare boss, and for land mines."
+    }
+   ]
+  },
+  {
    "id": "full",
    "name": "Full clear",
    "note": "Every boss, from the main entrance.",

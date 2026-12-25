@@ -481,11 +481,11 @@
   {
    "id": "jump",
    "name": "Jump run",
-   "note": "Jumps from the entrance into the Conservatory. Skips Pusillin and Lethtendris.",
+   "note": "Jumps from the entrance into the Conservatory. Skips only Pusillin.",
    "stops": [
     {
      "at": "entrance",
-     "text": "Zone in. This way skips Pusillin, so you get no Crescent Key, and Lethtendris too.",
+     "text": "Zone in. This way skips Pusillin, so you get no Crescent Key.",
      "title": "Main Entrance"
     },
     {
@@ -503,8 +503,30 @@
      ]
     },
     {
+     "title": "Along the Wall",
+     "pos": [
+      125,
+      -55.5,
+      -206
+     ],
+     "text": "Turn right and follow the wall to the south end of the garden. Do not cross the middle: it is full of packs."
+    },
+    {
+     "title": "Far Corner",
+     "pos": [
+      132,
+      -56,
+      -350
+     ],
+     "text": "Turn left and keep to the south wall. The door is in the far corner."
+    },
+    {
+     "at": "lethtendris",
+     "text": "Through the door, then left into the pool hall. Cross to the right-hand side at the first walkway and go back along that side to its near end. The ramp there winds up to the left. At the top go right to her platform."
+    },
+    {
      "at": "hydrospawn",
-     "text": "Right, across the Conservatory to the door in the far right corner. Behind it go left into his hall."
+     "text": "Back down the ramp and right, up the hall. Clear the room, then pull him."
     },
     {
      "at": "zevrim",

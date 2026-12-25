@@ -424,7 +424,7 @@
   {
    "id": "full",
    "name": "Full clear",
-   "note": "From the Winterspring entrance, all nine fights. The first five can be done in any order. No source gives boss positions: the rooms are matched from guides, the exact spots are estimates.",
+   "note": "From the Winterspring entrance, all nine fights. The first five can be done in any order; with Amethrax second you walk back through a cleared cave. No source gives boss positions: the rooms are matched from guides, the exact spots are estimates.",
    "stops": [
     {
      "at": "entrance",
@@ -435,17 +435,17 @@
      "text": "Follow the snow tunnel east, then bear left into the Shimmering Cavern. Go past the big frozen pool. Chillhowl is on the open snow behind it."
     },
     {
-     "title": "Blackmaw Den",
+     "title": "Crystal Tunnel",
      "pos": [
-      -505,
-      624,
-      245
+      -947,
+      621,
+      89
      ],
-     "text": "Turn back toward the frozen pool. Just before it, a tunnel opens in the south wall, on your left. Take it. It turns right, loops back to the left and climbs into the Blackmaw Den, the furbolg village."
+     "text": "Go on north over the snow, then right, uphill along the wide tunnel. Purple crystals start at its top. This way passes no furbolgs or satyrs."
     },
     {
-     "at": "tangleclaw",
-     "text": "Go east past the big hut and over the bridge. The path bends right and climbs past more huts, then turns left into a round room: the Lair of the Seer."
+     "at": "amethrax",
+     "text": "Turn right through the crystals, uphill into the big purple cave. Look for the Frost Giant, and for a clean stretch of outer wall."
     },
     {
      "title": "Lucent Grotto",
@@ -454,11 +454,11 @@
       619,
       122
      ],
-     "text": "Go back out and along the path to the north. Do not cross the bridge again: take the slope that curls down to the left beside it. A gap on the right, marked by purple crystals, leads into the Lucent Grotto."
+     "text": "Leave by the crystal tunnel at the south end of the cave. It goes downhill and bends right into the Lucent Grotto."
     },
     {
-     "at": "amethrax",
-     "text": "Follow the crystals on: right, then left, always uphill, into the big purple cave. Look for the Frost Giant, and for a clean stretch of outer wall."
+     "at": "tangleclaw",
+     "text": "Go out through the gap in the crystals into the furbolg village. Turn left, up the slope beside the bridge. The path bends right and climbs past the huts, then turns left into a round room: the Lair of the Seer."
     },
     {
      "title": "Fungi Forest",
@@ -467,7 +467,7 @@
       585,
       175
      ],
-     "text": "Leave by the crystal tunnel at the north-west end. It goes down into the green Fungi Forest, where the spiders start."
+     "text": "Go back the same way, through the Lucent Grotto and the big purple cave: all of it is clear. Leave by the crystal tunnel at the north-west end of the cave. It goes down into the green Fungi Forest, where the spiders start."
     },
     {
      "at": "khalith",
@@ -478,13 +478,22 @@
      "text": "Climb back out of the hole and go on west through the mushrooms. At the far end a ramp climbs to the left. At its top, turn right and up again to the glowing pool. The tunnel behind the pool is the Mount Hyjal way in."
     },
     {
-     "title": "Night Elf Hall",
+     "title": "Back through the Fungi",
      "pos": [
-      -870,
-      632,
-      515
+      -1050,
+      585,
+      175
      ],
-     "text": "Go back down the upper ramp and straight on, away from the mushrooms, into the old night elf hall. It leads back to the Shimmering Cavern."
+     "text": "Go back down the ramps and through the mushrooms to the Fungi Forest. This way is clear. Shorter, but full of enemies: the night elf hall."
+    },
+    {
+     "title": "Tunnel to the Snow",
+     "pos": [
+      -926,
+      608,
+      204
+     ],
+     "text": "Leave the forest the way you first came in. Where the tunnel splits, bear right, away from the crystals."
     },
     {
      "title": "Prison Door",
@@ -493,7 +502,7 @@
       594.5,
       172
      ],
-     "text": "Go east out of the hall and across the snow, always downhill, with the frozen pool on your right. The big door with the two stone owls is at the bottom, under the purple cave. One Brooch of the Wardens opens it for the whole raid."
+     "text": "Out onto the snow and left, always downhill along the rock on your left. The big door with the two stone owls is at the bottom, under the purple cave. One Brooch of the Wardens opens it for the whole raid."
     },
     {
      "at": "dellynar",

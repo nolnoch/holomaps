@@ -232,7 +232,7 @@
    ],
    "notes": [
     "Booze Spit is a cone: face him away from the group.",
-    "He passes out drunk now and then. A Tribute run walks past him while he sleeps."
+    "He passes out drunk now and then. On a Tribute run do not kill him: walk past while he sleeps."
    ]
   },
   {
@@ -424,7 +424,7 @@
     },
     {
      "at": "kreeg",
-     "text": "Follow the walk round. Wait until he falls asleep, then walk past quietly."
+     "text": "Follow the walk round. Do not kill him: every guard left alive makes the chest better. Wait until he falls asleep, then walk past quietly."
     },
     {
      "at": "chest",

@@ -281,12 +281,27 @@
    "name": "Solakar Flamewreath",
    "kind": "boss",
    "pos": [
+    -80,
+    93,
+    -280
+   ],
+   "notes": [
+    "Optional. Taking the Father Flame starts waves of dragonkin, and he comes last.",
+    "Fight by the wall. Do not chase anything across the eggs.",
+    "He stuns everyone close to him."
+   ]
+  },
+  {
+   "id": "flame",
+   "name": "The Father Flame",
+   "kind": "npc",
+   "pos": [
     -76,
     91.5,
     -334.7
    ],
    "notes": [
-    "Optional. Taking the Father Flame starts waves of dragonkin, and he comes last.",
+    "Taking it starts the waves of dragonkin. Solakar Flamewreath comes last.",
     "Fight by the wall. Do not chase anything across the eggs.",
     "He stuns everyone close to him."
    ]
@@ -431,8 +446,8 @@
      "text": "Out by the far door into the egg room, then at once left along the wall. Do not touch the eggs, because whelps come out."
     },
     {
-     "at": "solakar",
-     "text": "Right, along the end wall to the Father Flame. Taking it starts the fight. Many groups skip him."
+     "at": "flame",
+     "text": "Right, along the end wall to the Father Flame. Taking it starts the fight. Solakar Flamewreath and his dragonkin come from the other end of the room, so wait for them here. Many groups skip him."
     },
     {
      "title": "Back along the Wall",
@@ -448,8 +463,17 @@
      "text": "On past the door you came in by and up the ramp in the corner. It doubles back to the right. Straight on along the landing and up the first stairs."
     },
     {
+     "title": "Walkway above the Eggs",
+     "pos": [
+      -104,
+      107,
+      -282
+     ],
+     "text": "Do not go through the forge hall: it is full of packs. Go back down the first stairs and along the walkway above the egg room."
+    },
+    {
      "at": "jed",
-     "text": "To the other end of the hall. If he is not here, go on."
+     "text": "Up the second stairs at the end of the walkway. If he is not here, go on."
     },
     {
      "at": "rend",
@@ -508,7 +532,7 @@
     },
     {
      "at": "rend",
-     "text": "Out by the far door into the egg room, then right and up the ramp in the corner. Do not touch the eggs. The ramp doubles back to the right. Go along the landing, left up the second stairs and right through the forge hall. Up the steps, right along the passage to its end, left, and left again through the gate into the arena. Rest first, because the waves come without a break."
+     "text": "Out by the far door into the egg room, then right and up the ramp in the corner. Do not touch the eggs. The ramp doubles back to the right. Go along the landing, left up the second stairs, then right, away from the forge hall. Up the steps, right along the passage to its end, left, and left again through the gate into the arena. Rest first, because the waves come without a break."
     },
     {
      "at": "drakkisath",

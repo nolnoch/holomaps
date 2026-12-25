@@ -288,8 +288,48 @@
  ],
  "routes": [
   {
-   "id": "full",
+   "id": "normal",
    "name": "Full clear",
+   "note": "Every boss, without walking back at the end. The Questioner dies before you can take Mason Connery's quest: for that quest use the next route. The game files do not hold boss positions: the rooms come from guides, the exact spots are estimates.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Walk down the ramp. The corridor at the bottom leads to a crossing, and every fight on this floor starts from there."
+    },
+    {
+     "at": "cazass",
+     "text": "Go straight over the crossing to the round room at the end of the corridor. Clear the corridor first, so nothing joins the fight."
+    },
+    {
+     "at": "wrex",
+     "text": "Go back to the crossing and turn right. Clear the cells on both sides of the corridor as you pass. The round room at the end is his."
+    },
+    {
+     "at": "questioner",
+     "text": "Go back and straight over the first crossing. At the next one go right, into the round room."
+    },
+    {
+     "title": "Stairs Down",
+     "pos": [
+      8764,
+      12.1,
+      2905
+     ],
+     "text": "Go back out of the round room and straight over the crossing: the stairs down are ahead."
+    },
+    {
+     "at": "katerina",
+     "text": "At the bottom of the stairs, turn left. Wrex's keyring opens the locked door. Katerina is in the corridor behind it, on the right."
+    },
+    {
+     "at": "zarla",
+     "text": "Follow the corridor to the right into a round room, then take the door on the left. Clear the cells on both sides. A pack of five guards the big hall: pull it back into the corridor."
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "name": "Quest order",
    "note": "Every boss, with the Questioner last so that Mason Connery's quest works. The game files do not hold boss positions: the rooms come from guides, the exact spots are estimates.",
    "stops": [
     {

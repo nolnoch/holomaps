@@ -436,7 +436,7 @@
   {
    "id": "short",
    "name": "Straight to the key",
-   "note": "Two jumps to Rattlegore and his key, then the study.",
+   "note": "One jump off the bridge, then Rattlegore and his key, then the study.",
    "stops": [
     {
      "at": "entrance",
@@ -458,22 +458,8 @@
      ]
     },
     {
-     "title": "Hole in the Floor",
-     "pos": [
-      -152.5,
-      109.6,
-      141.5
-     ],
-     "text": "You land in the lower hall. With the bridge above you, go to the end of the hall you came from, and through the gate up into the next hall. The Great Ossuary is behind the gate on the left. Just inside it, the first alcove on the left has a hole in the floor: drop through.",
-     "drop": [
-      -152.5,
-      95.9,
-      137.3
-     ]
-    },
-    {
      "at": "rattlegore",
-     "text": "He stands in the middle of this floor. Clear the constructs round him first, one at a time."
+     "text": "You land in the lower hall. With the bridge above you, go to the end of the hall you came from, and through the gate up into the next hall. The Great Ossuary is behind the gate on the left. Keep to its left wall and go to the stairs at the back. The whelps on the way cannot be skipped. Down there, kill only the two skeletons near him: one of them comes with him from behind. Leave the others."
     },
     {
      "at": "marduk",

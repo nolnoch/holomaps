@@ -229,7 +229,25 @@
       30.3,
       1390
      ],
-     "text": "Pull the first groups back out of the door. Then clear the whole chapel, the left and right wings and the small side rooms too: Mograine calls everyone who is left."
+     "text": "Pull the first groups back out of the door. Then clear the whole chapel, one side after the other. You must clear both wings and the small side rooms too: Mograine calls everyone who is left."
+    },
+    {
+     "title": "Left Wing: First Room",
+     "pos": [
+      -1160,
+      30.4,
+      1438
+     ],
+     "text": "Into the left-hand wing. Clear it, and the first small room on its far side too."
+    },
+    {
+     "title": "Left Wing: Second Room",
+     "pos": [
+      -1160,
+      30.4,
+      1457
+     ],
+     "text": "Then the small room beside it. Now the left side is clear."
     },
     {
      "title": "Torch",
@@ -238,7 +256,7 @@
       31.4,
       1343.8
      ],
-     "text": "Into the right-hand wing. Take the last small room on its far side. The torch on the wall there opens a secret door. Skip this and the next stop if you do not want Fairbanks."
+     "text": "Back across the chapel into the right-hand wing, and clear it the same way. The torch on the wall of the last small room on its far side opens a secret door. If you do not want Fairbanks, leave the torch and skip the next stop, but still clear this wing."
     },
     {
      "at": "fairbanks",

@@ -560,6 +560,84 @@
    "notes": []
   },
   {
+   "id": "statue1",
+   "name": "Statue 1: South",
+   "kind": "npc",
+   "pos": [
+    515.6,
+    -148.7,
+    95.3
+   ],
+   "notes": [
+    "Click it as number 1 of six."
+   ]
+  },
+  {
+   "id": "statue2",
+   "name": "Statue 2: North",
+   "kind": "npc",
+   "pos": [
+    419.8,
+    -148.7,
+    94.5
+   ],
+   "notes": [
+    "Click it as number 2 of six."
+   ]
+  },
+  {
+   "id": "statue3",
+   "name": "Statue 3: South-West",
+   "kind": "npc",
+   "pos": [
+    491.4,
+    -148.7,
+    136
+   ],
+   "notes": [
+    "Click it as number 3 of six."
+   ]
+  },
+  {
+   "id": "statue4",
+   "name": "Statue 4: South-East",
+   "kind": "npc",
+   "pos": [
+    491.5,
+    -148.7,
+    53.5
+   ],
+   "notes": [
+    "Click it as number 4 of six."
+   ]
+  },
+  {
+   "id": "statue5",
+   "name": "Statue 5: North-West",
+   "kind": "npc",
+   "pos": [
+    443.9,
+    -148.7,
+    136.1
+   ],
+   "notes": [
+    "Click it as number 5 of six."
+   ]
+  },
+  {
+   "id": "statue6",
+   "name": "Statue 6: North-East",
+   "kind": "npc",
+   "pos": [
+    443.4,
+    -148.7,
+    53.8
+   ],
+   "notes": [
+    "Click it as number 6 of six."
+   ]
+  },
+  {
    "id": "atalalarion",
    "name": "Atal'alarion",
    "kind": "boss",
@@ -732,76 +810,56 @@
      "text": "Zone in. Two passages lead ahead to the stairs, and both reach the same ring. Priests here heal: interrupt them. Big zombies hit hardest, so keep those on you."
     },
     {
-     "title": "South Statue",
+     "title": "Clear the Ring: South Side",
      "pos": [
-      515.6,
-      -148.7,
-      95.3
+      559,
+      -149,
+      88
      ],
-     "text": "Take the left passage and go down the stairs to the statue ring. Go left, half way round. A short tunnel on the inside leads to each statue. Clear the Murk Worms on the way, because they attack on sight."
+     "text": "Take the left passage and go down the stairs to the statue ring. Go left, half way round. Kill the Murk Worms on the way, because they attack on sight. Leave the statues for now."
     },
     {
-     "title": "North Statue",
+     "title": "Clear the Ring: North Side",
      "pos": [
-      419.8,
-      -148.7,
-      94.5
+      377,
+      -149,
+      105
      ],
-     "text": "Back to the ring, right, and round to the far side."
+     "text": "Go on the same way round, up the west side to the north, and kill the rest of the worms.",
+     "via": [
+      [
+       499,
+       -149,
+       176
+      ]
+     ]
     },
     {
-     "title": "South-West Statue",
-     "pos": [
-      491.4,
-      -148.7,
-      136
-     ],
-     "text": "Left out of the tunnel and round the west side."
-    },
-    {
-     "title": "South-East Statue",
-     "pos": [
-      491.5,
-      -148.7,
-      53.5
-     ],
-     "text": "Left out of the tunnel and past the south statue."
-    },
-    {
-     "title": "North-West Statue",
-     "pos": [
-      443.9,
-      -148.7,
-      136.1
-     ],
-     "text": "Left out of the tunnel, up the east side and past the north statue."
-    },
-    {
-     "title": "North-East Statue",
+     "title": "The Six Statues",
      "pos": [
       443.4,
       -148.7,
       53.8
      ],
-     "text": "Right out of the tunnel, past the north statue. This is the last one, and Atal'alarion appears in the pool below."
+     "text": "Clear the last piece of the ring, back to the north-east. Then click the statues in this order: south, north, south-west, south-east, north-west, north-east. A short tunnel on the inside of the ring leads to each one. One player can run the order while the group waits here, at the last statue. Then Atal'alarion appears in the pool below."
     },
     {
      "title": "Jump to the Pool",
      "pos": [
-      453.5,
+      448,
       -148.7,
-      45
+      52.5
      ],
-     "text": "Jump off the left side of the balcony onto the walkway round the pool, 25 yards down. Clear the worms and heal up.",
+     "text": "Heal to full, then jump off the balcony straight into the pool. It is 41 yards down and can cost about half of your health.",
      "drop": [
-      459,
-      -173.2,
-      42.5
+      450,
+      -190,
+      60
      ]
     },
     {
      "at": "atalalarion",
-     "text": "Step down into the shallow water. You can come back up by the ramp on the north side."
+     "text": "He stands in the middle of the pool. Heal up and clear the worms before you pull him. You can come back up by the ramp on the north side."
     },
     {
      "at": "hukku",
@@ -847,11 +905,20 @@
     },
     {
      "at": "dreamscythe",
-     "text": "Back to the big round floor. Clear the packs around it, and those in front of the north stairs."
+     "text": "Back to the big round floor. Clear the packs around it."
+    },
+    {
+     "title": "North Hall",
+     "pos": [
+      299,
+      -91,
+      88
+     ],
+     "text": "Take the north hall to the foot of the stairs, with whelps on the way and a dragonkin pack at the end. Kill them all: when you fight Eranikus he calls every dragonkin on this floor, and they run to him."
     },
     {
      "at": "avatar",
-     "text": "Optional, and you need the quest item. From the round floor take the north-west hall. It bends left into his room."
+     "text": "Optional, and you need the quest item. Back to the round floor, then right: the north-west hall bends left into his room."
     },
     {
      "at": "morphaz",
@@ -916,11 +983,20 @@
     },
     {
      "at": "dreamscythe",
-     "text": "Back to the big round floor. Clear the packs around it, and those in front of the north stairs."
+     "text": "Back to the big round floor. Clear the packs around it."
+    },
+    {
+     "title": "North Hall",
+     "pos": [
+      299,
+      -91,
+      88
+     ],
+     "text": "Take the north hall to the foot of the stairs, with whelps on the way and a dragonkin pack at the end. Kill them all: when you fight Eranikus he calls every dragonkin on this floor, and they run to him."
     },
     {
      "at": "morphaz",
-     "text": "Clear your way down the south hall until you see them."
+     "text": "Back across the round floor, and clear your way down the south hall until you see them."
     },
     {
      "at": "eranikus",

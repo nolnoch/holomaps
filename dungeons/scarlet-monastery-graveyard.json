@@ -224,6 +224,26 @@
  ],
  "routes": [
   {
+   "id": "short",
+   "name": "Bosses only",
+   "note": "Vishas, then straight to Thalnos. Leave the undead at the sides alone.",
+   "stops": [
+    {
+     "at": "entrance",
+     "text": "Zone in and follow the passage.",
+     "title": "Entrance"
+    },
+    {
+     "at": "vishas",
+     "text": "The passage turns left and goes down the stairs. At the foot turn right and follow the long hall to its end. The door on the left leads into the Chamber of Atonement. Turn right inside: he is at the end of that aisle."
+    },
+    {
+     "at": "thalnos",
+     "text": "Turn left and leave by the door at the end. Turn right in the hall behind it, then take the stairs on the left up to the graveyard. Go straight across to the tomb in the middle of the back wall. Go down the stairs inside, turn left at the bottom, and left again at each turn after that. The last stairs end in his crypt. A rare can stand on the left or right of the path: pull him from range, you need not walk up to him."
+    }
+   ]
+  },
+  {
    "id": "full",
    "name": "Full clear",
    "note": "Both bosses and the three rares.",
@@ -286,26 +306,6 @@
     {
      "at": "thalnos",
      "text": "Back along the covered walk to the tomb in the middle. Its steps are on the graveyard side: turn right up them, and go down the stairs inside. Turn left at the bottom, and left again at each turn after that. The last stairs end in his crypt."
-    }
-   ]
-  },
-  {
-   "id": "short",
-   "name": "Bosses only",
-   "note": "Vishas, then straight to Thalnos.",
-   "stops": [
-    {
-     "at": "entrance",
-     "text": "Zone in and follow the passage.",
-     "title": "Entrance"
-    },
-    {
-     "at": "vishas",
-     "text": "The passage turns left and goes down the stairs. At the foot turn right and follow the long hall to its end. The door on the left leads into the Chamber of Atonement. Turn right inside: he is at the end of that aisle."
-    },
-    {
-     "at": "thalnos",
-     "text": "Turn left and leave by the door at the end. Turn right in the hall behind it, then take the stairs on the left up to the graveyard. Go straight across to the tomb in the middle of the back wall. Go down the stairs inside, turn left at the bottom, and left again at each turn after that. The last stairs end in his crypt."
     }
    ]
   }

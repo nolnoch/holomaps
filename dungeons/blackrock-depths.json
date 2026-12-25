@@ -466,6 +466,19 @@
    ]
   },
   {
+   "id": "kegs",
+   "name": "Thunderbrew Kegs",
+   "kind": "npc",
+   "pos": [
+    -916.7,
+    -49.8,
+    -150.1
+   ],
+   "notes": [
+    "Three kegs in this side room. Break all three and Hurley Blackbreath comes."
+   ]
+  },
+  {
    "id": "plugger",
    "name": "Plugger Spazzring",
    "kind": "boss",
@@ -667,7 +680,7 @@
       -60,
       -49
      ],
-     "text": "Turn the lock with the key. It closes the giant doors on the highway, and their top is your bridge to the West Garrison. Bael'Gar and Lord Incendius are cut off by road from here on."
+     "text": "Turn the lock with the key. It closes the giant doors on the highway, and their top is your bridge to the West Garrison. Lord Incendius is cut off by road from here on, Bael'Gar is not."
     },
     {
      "at": "angerforge",
@@ -733,7 +746,7 @@
   {
    "id": "full",
    "name": "Full clear",
-   "note": "Every boss. Do the highway bosses before you turn the Shadowforge Lock, because it shuts the road.",
+   "note": "Every boss. Lord Incendius comes before the Shadowforge Lock, because it shuts his road.",
    "stops": [
     {
      "at": "entrance",
@@ -772,8 +785,20 @@
      "text": "Down to the highway from the hall, then along the walkway to the platform over the lava."
     },
     {
-     "at": "baelgar",
-     "text": "Follow the highway all the way to its west end. Stay on the road."
+     "title": "Back to the Shrine",
+     "pos": [
+      -530.2,
+      -43,
+      -243.9
+     ],
+     "text": "Do not follow the highway: the road to Bael'Gar is full of packs. Go back the way you came, which is already clear: the Hall of Crafting, the ledge, the Domicile and over the bridge to the shrine.",
+     "via": [
+      [
+       -857,
+       -50.1,
+       -309
+      ]
+     ]
     },
     {
      "title": "Shadowforge Lock",
@@ -782,11 +807,15 @@
       -60,
       -49
      ],
-     "text": "Back along the road, through the Shadowforge Gate on the left and the East Garrison Door. Turn the lock with the key. It closes the giant doors on the highway, and their top is your bridge to the West Garrison. Bael'Gar and Lord Incendius are cut off by road from here on."
+     "text": "Back round the upper level of the arena and down the stairs into the East Garrison. Turn the lock with the key. It closes the giant doors on the highway, and their top is your bridge to the West Garrison. Lord Incendius is cut off by road from here on, Bael'Gar is not."
+    },
+    {
+     "at": "baelgar",
+     "text": "Out by the East Garrison Door and down through the gate to the highway. Follow the road to its west end."
     },
     {
      "at": "angerforge",
-     "text": "Across the bridge into the West Garrison, then left down the stairs."
+     "text": "Back along the road, through the gate on the left and the East Garrison Door. Then go up the stairs and across the bridge into the West Garrison, then left down the stairs."
     },
     {
      "at": "argelmach",
@@ -800,6 +829,10 @@
       -165
      ],
      "text": "Leave the patrons alone: killing them or stealing anything angers the whole bar. Ribbly, Hurley and Plugger are optional."
+    },
+    {
+     "at": "hurley",
+     "text": "Go into the side room and break the three Thunderbrew kegs. Fight him here."
     },
     {
      "at": "rocknot",
