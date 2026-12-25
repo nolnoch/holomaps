@@ -28,14 +28,18 @@ button:disabled { opacity: .35; cursor: default; }
 #compass i { position: absolute; left: calc(50% - 1px); top: 1.15rem; width: 2px; height: .8rem; background: var(--line); }
 #compass b { position: absolute; left: 0; right: 0; top: .1rem; text-align: center; font-size: .85rem; color: var(--route); }
 
-#foot { position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%); width: min(46rem, calc(100vw - 2rem)); display: grid; grid-template-columns: auto 1fr auto; gap: .6rem .8rem; }
+#foot { position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%); width: min(56rem, calc(100vw - 2rem)); display: grid; grid-template-columns: auto 1fr auto; gap: .6rem .8rem; }
 #card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1.1rem 1rem; min-height: 9.6rem; }
 #card h2 { font-size: 1.6rem; font-weight: 600; line-height: 1.2; color: var(--zone); }
 #stop-meta { color: var(--dim); font-variant-numeric: tabular-nums; margin-bottom: .35rem; }
 #stop-text { font-size: 1.1rem; line-height: 1.4; }
+#stop-start { color: var(--dim); line-height: 1.4; margin-bottom: .35rem; } #stop-start:empty { display: none; }
 #stop-notes { padding: 0; margin-top: .45rem; list-style: none; font-size: 1.1rem; line-height: 1.4; }
 #stop-notes li::before { content: "▸ "; color: var(--zone); }
-#prev, #next { font-size: 2rem; width: 3.2rem; }
+#prev, #next { width: 8.2rem; padding: .5rem .3rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; }
+#prev b, #next b { font-size: 2rem; font-weight: 400; line-height: 1; }
+#prev span, #next span { font-size: .95rem; line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; color: var(--dim); }
+#next:not(:disabled) { border-color: var(--route); } #next span { color: var(--ink); }
 #pips { grid-column: 1 / -1; display: flex; gap: .3rem; list-style: none; padding: 0; }
 #pips li { flex: 1; }
 #pips button { width: 100%; height: .75rem; padding: 0; border-radius: 3px; background: color-mix(in srgb, var(--c) 28%, #050c12); border-color: transparent; }
@@ -71,12 +75,14 @@ button:disabled { opacity: .35; cursor: default; }
   #editor:not([hidden]) ~ #foot { left: 1.6rem; transform: none; width: min(46rem, calc(100vw - 25.8rem)); }
   #editor:not([hidden]) ~ #status { left: 25rem; top: 1.4rem; bottom: auto; }
 }
-@media (max-width: 760px) { #head h1 { font-size: 1.4rem; } #tools { top: auto; bottom: 17rem; } #route-note { display: none; } }
+/* Low windows: smaller text on the card leaves the map more room. */
+@media (max-height: 800px) { #stop-text, #stop-notes { font-size: 1rem; } #stop-start { font-size: .92rem; } }
+@media (max-width: 760px) { #prev, #next { width: 6.4rem; padding: .5rem .2rem; } #prev span, #next span { font-size: .75rem; } #head h1 { font-size: 1.4rem; } #tools { top: auto; bottom: calc(var(--foot, 15rem) + 2rem); } #route-note { display: none; } }
 /* Phones: the card takes the full width with the arrows under it. The tools need a mouse or keyboard, or more room. */
 @media (max-width: 480px) {
   #tools { display: none; }
-  #foot { left: 1rem; right: 1rem; bottom: .8rem; width: auto; transform: none; grid-template-columns: auto 1fr auto; align-items: center; }
+  #foot { left: 1rem; right: 1rem; bottom: .8rem; width: auto; transform: none; grid-template-columns: 1fr 1fr; align-items: center; }
   #card { grid-column: 1 / -1; order: -1; min-height: 0; max-height: 42vh; overflow: auto; padding: .6rem .9rem .7rem; }
   #card h2 { font-size: 1.3rem; } #stop-text, #stop-notes { font-size: 1rem; }
-  #prev, #next { height: 2.75rem; line-height: 1; padding: 0; } #next { order: 1; } #pips { grid-column: auto; }
+  #prev, #next { width: auto; min-width: 0; min-height: 2.75rem; padding: .2rem .7rem; flex-direction: row; justify-content: flex-start; } #next { flex-direction: row-reverse; } #prev span, #next span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; }
 }

@@ -106,6 +106,12 @@ async function start() {
           if (to.length) [x, y] = to.reduce((m, n) => (Math.hypot(n[0] - x, n[1] - y) < Math.hypot(m[0] - x, m[1] - y) ? n : m));
         }
         const hit = () => taken.find((t) => x < t[2] && x + w > t[0] && y < t[3] && y + h > t[1]);
+        // Between two panels that can end on the other one. The current stop then takes the nearest place clear of them all.
+        if (now && taken.slice(0, hud).includes(hit()!)) {
+          const [x0, y0] = [x, y], panels = taken.slice(0, hud), xs = [x0, ...panels.flatMap((t) => [t[0] - w - 4, t[2] + 4])], ys = [y0, ...panels.flatMap((t) => [t[1] - h - 4, t[3] + 4])];
+          const free = xs.flatMap((p) => ys.map((q) => [p, q])).filter(([p, q]) => p >= 0 && q >= 0 && p + w <= W && q + h <= H && !panels.some((t) => p < t[2] && p + w > t[0] && q < t[3] && q + h > t[1]));
+          if (free.length) [x, y] = free.reduce((m, n) => (Math.hypot(n[0] - x0, n[1] - y0) < Math.hypot(m[0] - x0, m[1] - y0) ? n : m));
+        }
         const climb = () => { for (let t = hit(); t && tries < 6; t = hit(), tries++) { if (taken.indexOf(t) < hud) { tries = 6; break; } y = t[1] - h - 2; } };
         climb();
         if (!step && l.stop && tries > 1) { l.el.classList.add('short'); [w, h] = size(l); start(); climb(); }
@@ -120,7 +126,8 @@ async function start() {
   const rank = (l: Label) => (l.stop === step && step ? 0 : l.stop !== undefined ? 1 : l.zone ? 3 : 2);
 
   // ---- route and steps ----
-  function setRoute(r: Route, at = 0, keepView = false) {
+  /** A route opens on its first stop, not on the overview: that is the view that shows how the map works. */
+  function setRoute(r: Route, at = 1, keepView = false) {
     route = r; if (d.routes.includes(r)) builtIn = r; line?.group.removeFromParent(); line?.dispose();
     line = makeRouteLine(r); scene.add(line.group);
     buildLabels();
@@ -142,9 +149,14 @@ async function start() {
     $('stop-title').textContent = s.title;
     const total = route.stops.reduce((n, k) => n + k.length, 0), room = roomOf.get(s.room);
     $('stop-meta').textContent = i ? [`Stop ${i} of ${route.stops.length - 1}`, room?.name, prev?.drop ? `${Math.round(prev.pos[1] - prev.drop[1])} yd fall, then ${s.length} yd` : `${s.length} yd`, s.swim ? `${s.swim} yd swimming` : '', m?.approx ? 'estimated spot' : ''].filter(Boolean).join(' · ') : `${route.stops.length - 1} stops · ${total.toLocaleString('en')} yd in all`;
+    // Maps open on the first stop, so its card also says what the start says.
+    $('stop-start').textContent = i === 1 ? prev.text : '';
     $('stop-text').textContent = s.text;
     $('stop-notes').replaceChildren(...(m?.notes ?? []).map((n) => { const li = document.createElement('li'); li.textContent = n; return li; }));
-    $<HTMLButtonElement>('prev').disabled = i === 0; $<HTMLButtonElement>('next').disabled = i === route.stops.length - 1;
+    for (const [id, k, say] of [['prev', i - 1, 'Previous'], ['next', i + 1, 'Next']] as const) {
+      const b = $<HTMLButtonElement>(id), to = route.stops[k], name = !to ? '' : k ? to.title : 'Overview';
+      b.disabled = !to; b.querySelector('span')!.textContent = name; b.setAttribute('aria-label', !to || k ? `${say} stop${to ? `: ${name}` : ''}` : name);
+    }
     [...$('pips').querySelectorAll('button')].forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     labels.forEach((l) => l.stop !== undefined && (l.el.className = stopClass(l.stop)));
     const pts = i ? legPoints(route, i).pts : everything;
@@ -196,8 +208,9 @@ async function start() {
     camera.updateProjectionMatrix();
   }
   addEventListener('resize', resize); resize();
+  new ResizeObserver(() => document.documentElement.style.setProperty('--foot', `${$('foot').offsetHeight}px`)).observe($('foot')); // narrow windows put the tools above the card
   const [hashRoute, hashStep] = location.hash.slice(1).split('/');
-  setRoute(d.routes.find((r) => r.id === hashRoute) ?? d.routes[0], Number(hashStep) || 0, true);
+  setRoute(d.routes.find((r) => r.id === hashRoute) ?? d.routes.find((r) => r.id === 'full') ?? d.routes[0], hashStep ? Number(hashStep) || 0 : 1, true);
   camera.position.sub(controls.target); controls.target.set(0, 0, 0); go(step, true);
   shell.rooms.forEach((r) => (r.uniforms.level.value = r.target));
   let last = 0;

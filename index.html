@@ -42,8 +42,8 @@
         <h2>How to use a map</h2>
         <figure><img src="/pictures/stop.webp" alt="A map open at stop 4 of Wailing Caverns: the route line runs to Lord Pythas, with directions and boss notes on a card below." width="1600" height="900" loading="lazy"></figure>
         <ol>
-          <li><h3>Look at the whole dungeon</h3><p>Each area has its own colour, and the stops are numbered in the order you reach them. Drag to turn the map and scroll to zoom.</p></li>
-          <li><h3>Go one stop at a time</h3><p>Press <kbd>→</kbd> for the next stop and <kbd>←</kbd> to go back. The map moves to that stretch of the route and lights up the rooms you walk through.</p></li>
+          <li><h3>Start at the first stop</h3><p>A map opens on the way from the entrance to the first stop. Drag to turn it and scroll to zoom. Overview shows the whole dungeon.</p></li>
+          <li><h3>Go one stop at a time</h3><p>Press <kbd>→</kbd> for the next stop and <kbd>←</kbd> to go back; the buttons beside the card name both. The map moves to that stretch of the route and lights up the rooms you walk through.</p></li>
           <li><h3>Read the card before you pull</h3><p>It gives the way to the stop, the distance, and what to interrupt or avoid at a boss.</p></li>
           <li><h3>Change the route if you like</h3><p>With Edit route you draw your own line. It stays on ground you can walk on.</p></li>
         </ol>
@@ -73,14 +73,15 @@
     </aside>
     <section id="editor" hidden></section>
     <footer id="foot">
-      <button id="prev" aria-label="Previous stop">‹</button>
+      <button id="prev" aria-label="Previous stop"><b>‹</b><span></span></button>
       <div id="card" aria-live="polite">
         <h2 id="stop-title"></h2>
         <p id="stop-meta"></p>
+        <p id="stop-start"></p>
         <p id="stop-text"></p>
         <ul id="stop-notes"></ul>
       </div>
-      <button id="next" aria-label="Next stop">›</button>
+      <button id="next" aria-label="Next stop"><b>›</b><span></span></button>
       <ol id="pips"></ol>
     </footer>
     <p id="status" role="status"></p>

@@ -13,7 +13,7 @@ function dungeonList() {
           <img src="/dungeons/${d.id}/picture.webp" alt="" width="960" height="600" loading="lazy">
           <h3><a href="/?d=${d.id}">${esc(d.name)}</a></h3>
           <p>${esc(d.subtitle)}</p>
-          <ul>${d.routes.map((r) => `<li><a href="/?d=${d.id}#${r.id}/0">${esc(r.name)} <span>${r.stops.length - 1} stops</span></a></li>`).join('')}</ul>
+          <ul>${d.routes.map((r) => `<li><a href="/?d=${d.id}#${r.id}/1">${esc(r.name)} <span>${r.stops.length - 1} stops</span></a></li>`).join('')}</ul>
         </li>`).join('');
 }
 
