@@ -49,8 +49,9 @@ async function start() {
     const box = new THREE.Box3().setFromPoints(pts.map((p) => new THREE.Vector3(...p))), t1 = box.getCenter(new THREE.Vector3()), v = new THREE.Vector3();
     // The view centre sits at 38.5% of the height (see resize): keep the points above the stop card, whatever its height.
     const tall = Math.max(0.2, Math.min(0.54, 1.8 * ($('foot').getBoundingClientRect().top / innerHeight - 0.385)));
+    const list = $('names').getBoundingClientRect(), wide = list.width ? Math.min(0.8, 2 * (list.left / innerWidth - 0.5)) : 0.8; // clear of the list of stops
     let dist = 70;
-    for (const p of pts) { v.set(...p).sub(t1); dist = Math.max(dist, v.dot(dir) + Math.max(Math.abs(v.dot(right)) / (tx * 0.8), Math.abs(v.dot(up)) / (ty * tall))); }
+    for (const p of pts) { v.set(...p).sub(t1); dist = Math.max(dist, v.dot(dir) + Math.max(Math.abs(v.dot(right)) / (tx * wide), Math.abs(v.dot(up)) / (ty * tall))); }
     const p1 = t1.clone().addScaledVector(dir, dist);
     if (instant || matchMedia('(prefers-reduced-motion: reduce)').matches) { camera.position.copy(p1); controls.target.copy(t1); fly = undefined; } else fly = { p0: camera.position.clone(), p1, t0: controls.target.clone(), t1, at: performance.now() };
   }
@@ -86,15 +87,17 @@ async function start() {
   }
   const v = new THREE.Vector3();
   function placeLabels() {
-    const taken = ['head', 'tools', 'foot', 'editor'].map((k) => $(k).getBoundingClientRect()).filter((r) => r.width).map((r): [number, number, number, number] => [r.left, r.top, r.right, r.bottom]), hud = taken.length, W = innerWidth, H = innerHeight;
+    const listed = $('names').offsetWidth > 0; // the list names the stops, so the map needs only their numbers
+    const taken = ['head', 'tools', 'foot', 'editor', 'names'].map((k) => $(k).getBoundingClientRect()).filter((r) => r.width).map((r): [number, number, number, number] => [r.left, r.top, r.right, r.bottom]), hud = taken.length, W = innerWidth, H = innerHeight;
     const order = [...labels].sort((a, b) => rank(a) - rank(b));
     for (const l of order) {
       v.copy(l.pos).project(camera);
-      let hide = !showLabels || v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || (!!l.zone && step !== 0);
+      let hide = !showLabels || (!step && l.stop === undefined && !l.zone) || v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || (!!l.zone && step !== 0);
       if (!hide) {
         l.el.hidden = false;
-        // On the overview, a stop whose name finds no room near its place shows only its number, so the labels don't bury the map.
-        l.el.classList.remove('short');
+        // Only the current stop, its neighbours and the entrance keep their names on a step. On an overview without the list,
+        // a stop whose name finds no room near its place shows only its number, so the labels don't bury the map.
+        l.el.classList.toggle('short', !!l.stop && (step ? Math.abs(l.stop - step) > 1 : listed));
         let [w, h] = size(l); const ax = ((v.x + 1) / 2) * W; let x = 0, y = 0, tries = 0;
         const start = () => { x = ax - w / 2; y = ((1 - v.y) / 2) * H - h; tries = 0; };
         start();
@@ -129,7 +132,7 @@ async function start() {
   /** A route opens on its first stop, not on the overview: that is the view that shows how the map works. */
   function setRoute(r: Route, at = 1, keepView = false) {
     route = r; if (d.routes.includes(r)) builtIn = r; line?.group.removeFromParent(); line?.dispose();
-    line = makeRouteLine(r); scene.add(line.group);
+    line = makeRouteLine(r, r.stops.map(colorAt)); scene.add(line.group);
     buildLabels();
     const box = $('routes'); box.textContent = '';
     for (const o of [...d.routes, ...(editor?.route ? [editor.route] : [])]) {
@@ -138,6 +141,10 @@ async function start() {
     $('route-note').textContent = r.note;
     const pips = $('pips'); pips.textContent = '';
     r.stops.forEach((s, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.title = i ? s.title : 'Overview'; b.setAttribute('aria-label', b.title); b.style.setProperty('--c', colorAt(s)); b.onclick = () => go(i); li.append(b); pips.append(li); });
+    $('names').replaceChildren(...r.stops.slice(1).map((s, k) => {
+      const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('b'), name = document.createElement('span');
+      n.textContent = String(k + 1); name.textContent = s.title; b.append(n, name); b.style.setProperty('--c', colorAt(s)); b.onclick = () => go(k + 1); li.append(b); return li;
+    }));
     go(Math.min(at, r.stops.length - 1), false, keepView);
   }
   function go(i: number, instant = false, keepView = false) {
@@ -159,6 +166,8 @@ async function start() {
     }
     [...$('pips').querySelectorAll('button')].forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     labels.forEach((l) => l.stop !== undefined && (l.el.className = stopClass(l.stop)));
+    // The overview is about the place: bright rooms, a faint route, and the stops named in a list beside the map.
+    $('labels').classList.toggle('faint', !i); $('names').hidden = i > 0;
     const pts = i ? legPoints(route, i).pts : everything;
     // On a leg, hide whatever hangs over the highest point of the walk and dim the rooms it does not touch.
     const cut = i ? pts.reduce((h, p) => Math.max(h, p[1]), -1e9) + 14 : 1e6, on = new Set([...s.rooms, s.room, prev?.room]);

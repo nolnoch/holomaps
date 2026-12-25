@@ -21,7 +21,7 @@ async function render({ view, file, bare, crop, width }: Picture) {
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1.5, reducedMotion: 'reduce' });
   await page.goto(`${server.resolvedUrls!.local[0]}?d=${view}`);
   await page.waitForFunction(() => document.querySelector('#stop-title')?.textContent, null, { timeout: 60000 });
-  if (bare) await page.addStyleTag({ content: 'body { background: #000 !important; } #labels, #head, #tools, #foot, #status { visibility: hidden !important; }' });
+  if (bare) await page.addStyleTag({ content: 'body { background: #000 !important; } #labels, #head, #tools, #foot, #names, #status { visibility: hidden !important; }' });
   await page.waitForTimeout(4000); // the rooms fade to their brightness
   const png = (await page.screenshot({ timeout: 60000 })).toString('base64');
   // The browser is the image encoder too.

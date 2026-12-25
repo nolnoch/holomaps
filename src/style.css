@@ -50,7 +50,7 @@ button:disabled { opacity: .35; cursor: default; }
 #labels div { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 1rem; padding: .1rem .5rem; border-radius: 3px; background: #04090fc4; border-left: 3px solid var(--c); will-change: transform; }
 #labels .zone { background: none; border: 0; color: var(--c); opacity: .8; font-size: 1.05rem; text-shadow: 0 0 6px var(--bg), 0 0 3px var(--bg); }
 #labels .rare { font-style: italic; }
-#labels .far { opacity: .45; }
+#labels .far, #labels.faint .stop:not(.entrance) { opacity: .5; }
 /* A stop: its number in a box of the area's colour, then its name. */
 #labels .stop { display: flex; padding: 0; border: 0; overflow: hidden; font-size: 1.05rem; }
 #labels .stop b { min-width: 1.7rem; padding: .1rem .4rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--c); color: #04121a; }
@@ -60,6 +60,13 @@ button:disabled { opacity: .35; cursor: default; }
 /* The current stop swaps the two: a dark number on a coloured name. */
 #labels .on { background: var(--c); color: #04121a; font-weight: 600; font-size: 1.2rem; box-shadow: 0 0 0 2px var(--c); }
 #labels .on b { background: #04121a; color: var(--c); }
+
+/* The stops by name, on the overview. */
+#names { position: fixed; top: 5rem; right: 1.6rem; max-width: 20rem; max-height: calc(100vh - 6.4rem); overflow: auto; list-style: none; padding: .4rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+#names button { display: flex; gap: .6rem; width: 100%; padding: .22rem .5rem .22rem .3rem; text-align: left; background: none; border-color: transparent; }
+#names button:hover { border-color: var(--c); }
+#names b { flex: none; align-self: start; min-width: 1.7rem; text-align: center; font-variant-numeric: tabular-nums; background: var(--c); color: #04121a; border-radius: 2px; }
+#editor:not([hidden]) ~ #names { display: none; }
 
 #editor { position: fixed; top: 5rem; right: 1.6rem; width: 21rem; max-height: calc(100vh - 7rem); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; display: grid; gap: .7rem; }
 #editor p { color: var(--dim); line-height: 1.4; }
@@ -75,8 +82,11 @@ button:disabled { opacity: .35; cursor: default; }
   #editor:not([hidden]) ~ #foot { left: 1.6rem; transform: none; width: min(46rem, calc(100vw - 25.8rem)); }
   #editor:not([hidden]) ~ #status { left: 25rem; top: 1.4rem; bottom: auto; }
 }
+/* The list ends above the card where the two would meet, and needs a window that has room for it beside the map. */
+@media (max-width: 1600px) { #names { max-height: calc(100vh - 7.4rem - var(--foot, 15rem)); } }
+@media (max-width: 1100px) { #names { display: none; } }
 /* Low windows: smaller text on the card leaves the map more room. */
-@media (max-height: 800px) { #stop-text, #stop-notes { font-size: 1rem; } #stop-start { font-size: .92rem; } }
+@media (max-height: 800px) { #names button { font-size: .9rem; padding-block: .1rem; } #stop-text, #stop-notes { font-size: 1rem; } #stop-start { font-size: .92rem; } }
 @media (max-width: 760px) { #prev, #next { width: 6.4rem; padding: .5rem .2rem; } #prev span, #next span { font-size: .75rem; } #head h1 { font-size: 1.4rem; } #tools { top: auto; bottom: calc(var(--foot, 15rem) + 2rem); } #route-note { display: none; } }
 /* Phones: the card takes the full width with the arrows under it. The tools need a mouse or keyboard, or more room. */
 @media (max-width: 480px) {
