@@ -755,7 +755,7 @@
     },
     {
      "at": "sylvestris",
-     "text": "Turn left and leave the garden by its north gate. Go right, round the corner tower, then uphill with the garden wall on your right. At the top, bear left up the wide road to the round ruin at its end."
+     "text": "Turn left and leave the garden by its north gate. Go right, round the corner tower, then uphill with the garden wall on your right. At the top, bear left up the wide road to the round ruin at its end. Once the wing is done, a Summit Hippogryph here flies you back to Bandalar's platform."
     }
    ]
   },
@@ -797,7 +797,7 @@
     },
     {
      "at": "kathris",
-     "text": "Leave the platform on the far side and swim to the shore, where a tunnel starts. At the fork keep right: both ways meet again. The tunnel runs down to a bridge. Cross it and go through the gate into the round Burial Chamber."
+     "text": "Leave the platform on the far side and swim to the shore, where a tunnel starts. At the fork keep right: both ways meet again. The tunnel runs down to a bridge. Cross it and go through the gate into the round Burial Chamber. Once the wing is done, a Summit Hippogryph here flies you back to Bandalar's platform."
     }
    ]
   },
@@ -825,7 +825,7 @@
     },
     {
      "at": "tracker",
-     "text": "Leave the lake on its west side and turn right. The path climbs along the slope. At the top, turn left onto the high plateau."
+     "text": "Leave the lake on its west side and turn right. The path climbs along the slope. At the top, turn left onto the high plateau. Once the wing is done, a Summit Hippogryph here flies you back to Bandalar's platform."
     }
    ]
   },
@@ -841,7 +841,7 @@
       1195,
       4925
      ],
-     "text": "Start of the last part. With all nine bosses of the three wings dead, go back to Bandalar's platform."
+     "text": "Start of the last part. With all nine bosses of the three wings dead, go back to Bandalar's platform: a Summit Hippogryph flies there from the end of each wing."
     },
     {
      "at": "council",
