@@ -508,11 +508,12 @@
    "name": "Arcanic Enigma",
    "kind": "boss",
    "pos": [
-    -338,
-    91,
-    233
+    -324,
+    90.3,
+    192
    ],
    "notes": [
+    "It wanders the spiral path, so the marker is only a typical position.",
     "Two Mana Phantoms come with it. They die first: interrupt Mana Burn.",
     "Ask for a dispel when someone is turned into a small creature."
    ],
@@ -528,6 +529,7 @@
     288
    ],
    "notes": [
+    "It wanders the market, so the marker is only a typical position.",
     "Turn it away from the group: Arcing Smash hits everyone in front.",
     "Malfunction takes 2 seconds to cast. Stop it with a stun."
    ],
@@ -595,15 +597,24 @@
     },
     {
      "at": "enigma",
-     "text": "Go on past the garden and turn right, into the market. The Enigma walks around there, so look for it before you pull anything else."
+     "text": "Go on to the street behind the garden and turn right, with the market on your left. Go past the last shop, then turn left before the wide steps, into a small garden with a tree. The path there winds round in a spiral, and the Enigma walks around on it."
     },
     {
      "at": "sentinel",
-     "text": "Go west along the shops. Books fly at you on the way: kill them before you pull the Sentinel."
+     "text": "Go back out to the street and turn right. After the first shop, turn right into the lane between the shops and follow it round to the left. The Sentinel wanders the market, so look for it first. Books fly at you on the way: kill them before you pull it."
     },
     {
      "at": "shade",
      "text": "Go back to the main street and follow it to the right, over the bridge to the Violet Citadel. Archmage Modera stands on the steps inside. Talk to her when all the bosses you want are dead: she opens a portal to the Shade's room."
+    },
+    {
+     "title": "The Well",
+     "pos": [
+      -290,
+      94.6,
+      243.5
+     ],
+     "text": "When you have the last quest items too, go back over the bridge and left round the garden in the middle of the city, with the market on your left. The well stands in the middle of the street. Jump in: it puts you back in the sewers, at the north end of the raised walk between Atrexis and Lyn. Follow the walk, take the ramp on the right down into the basin, cross it and go out the way you first came in. You hand in the quests at the entrance."
     }
    ]
   },
@@ -638,11 +649,20 @@
     },
     {
      "at": "sentinel",
-     "text": "Leave the garden and turn right, up the street. Go past the garden in the middle of the city to the shops behind it. Books fly at you on the way: kill them before you pull the Sentinel."
+     "text": "Leave the garden and turn right, up the street. Go past the garden in the middle of the city to the shops behind it. The Sentinel wanders the market, so look for it first. Books fly at you on the way: kill them before you pull it."
     },
     {
      "at": "shade",
      "text": "Go back to the main street and follow it to the right, over the bridge to the Violet Citadel. Archmage Modera stands on the steps inside. Talk to her when all the bosses you want are dead: she opens a portal to the Shade's room."
+    },
+    {
+     "title": "The Well",
+     "pos": [
+      -290,
+      94.6,
+      243.5
+     ],
+     "text": "When you have the last quest items too, go back over the bridge and left round the garden in the middle of the city, with the market on your left. The well stands in the middle of the street. Jump in: it puts you back in the sewers, at the north end of the raised walk between Atrexis and Lyn. Follow the walk, take the ramp on the right down into the basin, cross it and go out the way you first came in. You hand in the quests at the entrance."
     }
    ]
   }
