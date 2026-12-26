@@ -119,6 +119,21 @@
    "notes": []
   },
   {
+   "id": "safe",
+   "name": "Safe Spot",
+   "kind": "npc",
+   "pos": [
+    3933,
+    146,
+    -2010
+   ],
+   "notes": [
+    "Saltspine, from the lake: Dust Storm (10 yd) makes you miss 25% more for 5 s, so your threat drops. Tendon Rip slows you heavily.",
+    "Shadetooth, from the thicket: here his 5 s fear can't send you into the raptors in the tall grass. He attacks 30% faster near the end.",
+    "Don't pull Shadetooth on across the water: he can reset."
+   ]
+  },
+  {
    "id": "saltspine",
    "name": "Saltspine",
    "kind": "boss",
@@ -129,9 +144,10 @@
    ],
    "approx": true,
    "notes": [
-    "Patrols the edge of the lake, so the marker is only a typical position.",
+    "Patrols the edge of the lake, so the marker is only a typical position. Pull him to the Safe Spot.",
     "Dust Storm (10 yd): you miss 25% more for 5 s, so your threat drops.",
-    "Tendon Rip slows you heavily. Fatal Bite hits hard."
+    "Tendon Rip slows you heavily. Fatal Bite hits hard.",
+    "He can petrify: don't fight him together with Shadetooth."
    ]
   },
   {
@@ -145,10 +161,10 @@
    ],
    "approx": true,
    "notes": [
-    "Patrols the whole thicket path with two raptors.",
-    "Terrifying Roar fears for 5 s and can send you into more raptors: Tremor Totem, or Fear Ward on you.",
+    "Patrols the whole thicket path with two raptors. Pull him to the Safe Spot.",
+    "Terrifying Roar fears for 5 s. In the thicket that sends you into more raptors in the tall grass.",
     "Enrages near the end (20–30% health): attacks 30% faster.",
-    "Don't pull him back across the water: he can reset."
+    "Don't pull him on past the Safe Spot and across the water: he can reset."
    ]
   },
   {
@@ -188,28 +204,103 @@
   {
    "id": "full",
    "name": "Full clear",
-   "note": "The three bosses with loot. The game files don't hold boss positions, so every marker except the entrance is an estimate from guides and terrain.",
+   "note": "The three bosses with loot. Along the walls, with both early bosses pulled to one safe corner, one at a time. Boss positions are estimates from guides and terrain, because the game files don't hold them.",
    "stops": [
     {
      "at": "entrance",
-     "text": "You start at the portal, with the ruined camp behind you. Go west, down to the lake."
+     "text": "You start at the portal, with the ruined camp behind you. Head for the lake along the wall on your left."
     },
     {
-     "at": "saltspine",
-     "text": "Clear the crocolisks along the shore first and pick your spot before he comes past. Fight him there; don't drag him around."
+     "title": "South Shore",
+     "pos": [
+      3868,
+      146,
+      -2147
+     ],
+     "via": [
+      [
+       3797.0,
+       165.8,
+       -2250.0
+      ],
+      [
+       3803.0,
+       162.2,
+       -2246.5
+      ],
+      [
+       3806.0,
+       160.5,
+       -2242.5
+      ],
+      [
+       3806.5,
+       160.7,
+       -2236.0
+      ],
+      [
+       3806.5,
+       158.9,
+       -2231.0
+      ],
+      [
+       3806.5,
+       155.1,
+       -2225.0
+      ],
+      [
+       3806.5,
+       150.6,
+       -2221.0
+      ],
+      [
+       3806.5,
+       146.0,
+       -2217.8
+      ],
+      [
+       3807.0,
+       145.1,
+       -2214.5
+      ]
+     ],
+     "text": "Stay high along the wall, slide down the slope at its end into the lake and swim round the corner to the south shore. The path down to the lake works too. Leave Saltspine alone for now."
     },
     {
-     "at": "shadetooth",
-     "text": "Cross the lake to the west shore and follow the path through the thicket. Raptors hide in the tall grass: clear it on both sides before you pull him."
+     "at": "safe",
+     "via": [
+      [
+       3904,
+       149,
+       -2086
+      ]
+     ],
+     "text": "Follow the south shore, wall on your left, to the dry corner by the thicket. Pull the bosses here one at a time: Saltspine petrifies and Shadetooth fears, so never fight both at once."
     },
     {
-     "title": "Dig Site",
+     "title": "Thicket Wall",
+     "pos": [
+      3908,
+      137,
+      -1791
+     ],
+     "via": [
+      [
+       3911,
+       139,
+       -1827
+      ]
+     ],
+     "text": "Keep the wall on your left and stay out of the tall grass in the middle: raptors hide in it."
+    },
+    {
+     "title": "Dragonmaw Camp",
      "pos": [
       3862,
       130.8,
       -1637
      ],
-     "text": "The Dragonmaw camp. Dodge the Saboteur's bombs. The Warder has Mortal Strike and a net. With a Thaumaturgist, kill its fire elemental first."
+     "text": "Only for quest kills. If nobody needs them, turn left before the camp and go straight to the Guardian. Dodge the Saboteur's bombs. The Warder has Mortal Strike and a net. With a Thaumaturgist, kill its fire elemental first."
     },
     {
      "at": "guardian",
@@ -220,28 +311,103 @@
   {
    "id": "horror",
    "name": "With Highland Horror",
-   "note": "Adds the Alliance quest boss. The game files don't hold boss positions, so every marker except the entrance is an estimate from guides and terrain.",
+   "note": "Adds the Alliance quest boss. Along the walls, with both early bosses pulled to one safe corner, one at a time. Boss positions are estimates from guides and terrain, because the game files don't hold them.",
    "stops": [
     {
      "at": "entrance",
-     "text": "You start at the portal, with the ruined camp behind you. Go west, down to the lake."
+     "text": "You start at the portal, with the ruined camp behind you. Head for the lake along the wall on your left."
     },
     {
-     "at": "saltspine",
-     "text": "Clear the crocolisks along the shore first and pick your spot before he comes past. Fight him there; don't drag him around."
+     "title": "South Shore",
+     "pos": [
+      3868,
+      146,
+      -2147
+     ],
+     "via": [
+      [
+       3797.0,
+       165.8,
+       -2250.0
+      ],
+      [
+       3803.0,
+       162.2,
+       -2246.5
+      ],
+      [
+       3806.0,
+       160.5,
+       -2242.5
+      ],
+      [
+       3806.5,
+       160.7,
+       -2236.0
+      ],
+      [
+       3806.5,
+       158.9,
+       -2231.0
+      ],
+      [
+       3806.5,
+       155.1,
+       -2225.0
+      ],
+      [
+       3806.5,
+       150.6,
+       -2221.0
+      ],
+      [
+       3806.5,
+       146.0,
+       -2217.8
+      ],
+      [
+       3807.0,
+       145.1,
+       -2214.5
+      ]
+     ],
+     "text": "Stay high along the wall, slide down the slope at its end into the lake and swim round the corner to the south shore. The path down to the lake works too. Leave Saltspine alone for now."
     },
     {
-     "at": "shadetooth",
-     "text": "Cross the lake to the west shore and follow the path through the thicket. Raptors hide in the tall grass: clear it on both sides before you pull him."
+     "at": "safe",
+     "via": [
+      [
+       3904,
+       149,
+       -2086
+      ]
+     ],
+     "text": "Follow the south shore, wall on your left, to the dry corner by the thicket. Pull the bosses here one at a time: Saltspine petrifies and Shadetooth fears, so never fight both at once."
     },
     {
-     "title": "Dig Site",
+     "title": "Thicket Wall",
+     "pos": [
+      3908,
+      137,
+      -1791
+     ],
+     "via": [
+      [
+       3911,
+       139,
+       -1827
+      ]
+     ],
+     "text": "Keep the wall on your left and stay out of the tall grass in the middle: raptors hide in it."
+    },
+    {
+     "title": "Dragonmaw Camp",
      "pos": [
       3862,
       130.8,
       -1637
      ],
-     "text": "The Dragonmaw camp. Dodge the Saboteur's bombs. The Warder has Mortal Strike and a net. With a Thaumaturgist, kill its fire elemental first."
+     "text": "On the way to the Highland Horror. Dodge the Saboteur's bombs. The Warder has Mortal Strike and a net. With a Thaumaturgist, kill its fire elemental first."
     },
     {
      "at": "horror",
