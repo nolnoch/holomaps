@@ -17,11 +17,6 @@
    "color": "#fbbf24"
   },
   {
-   "id": "roogug",
-   "name": "Roogug's Camp",
-   "color": "#fb923c"
-  },
-  {
    "id": "heads",
    "name": "Death's Head Camps",
    "color": "#f472b6"
@@ -45,6 +40,11 @@
    "id": "charlga",
    "name": "Charlga's Camp",
    "color": "#c084fc"
+  },
+  {
+   "id": "closed",
+   "name": "Closed Passage",
+   "color": "#64748b"
   }
  ],
  "rooms": {
@@ -77,15 +77,15 @@
    "zone": "heads"
   },
   "7": {
-   "name": "Passage to Roogug",
-   "zone": "roogug"
+   "name": "Passage over the Trench",
+   "zone": "closed"
   },
   "8": {
-   "name": "Passage to Roogug",
-   "zone": "front"
+   "name": "Closed Passage",
+   "zone": "closed"
   },
   "9": {
-   "name": "Vine Bridges",
+   "name": "Roogug's Platform",
    "zone": "vines"
   },
   "10": {
@@ -129,19 +129,19 @@
    "zone": "heads"
   },
   "21": {
-   "name": "Passage to Roogug",
-   "zone": "roogug"
+   "name": "Closed Passage",
+   "zone": "closed"
   },
   "22": {
-   "name": "Roogug's Camp",
-   "zone": "roogug"
+   "name": "Roogug's Old Camp",
+   "zone": "closed"
   },
   "23": {
    "name": "Quilguard Camp",
    "zone": "ramtusk"
   },
   "24": {
-   "name": "Vine Bridges",
+   "name": "Roogug's Platform",
    "zone": "vines"
   },
   "25": {
@@ -150,6 +150,10 @@
   }
  },
  "sources": [
+  {
+   "label": "Blizzard forums: where Roogug stands now",
+   "url": "https://us.forums.blizzard.com/en/wow/t/brutal-armor-warrior-quest-roogug-not-in-rfk/2405598"
+  },
   {
    "label": "WoW.gg: Razorfen Kraul",
    "url": "https://wow.gg/guides/razorfen-kraul"
@@ -178,22 +182,6 @@
     1544.6
    ],
    "notes": []
-  },
-  {
-   "id": "roogug",
-   "name": "Roogug",
-   "kind": "boss",
-   "pos": [
-    -2143,
-    80.4,
-    1581.6
-   ],
-   "notes": [
-    "Optional.",
-    "Clear his platform first.",
-    "Kill, hold or banish the Stone Rumbler beside him.",
-    "Interrupt Lightning Bolt and kill the Earthgrab Totem, which roots."
-   ]
   },
   {
    "id": "aggem",
@@ -251,6 +239,23 @@
     "Rare. Kill or banish the Stone Rumbler first.",
     "He runs for help when he is nearly dead."
    ]
+  },
+  {
+   "id": "roogug",
+   "name": "Roogug",
+   "kind": "boss",
+   "pos": [
+    -2066,
+    76.7,
+    1737
+   ],
+   "notes": [
+    "He used to stand near the entrance. Players find him here now.",
+    "Warriors need his Vial of Phlogiston for their armor quest.",
+    "Kill, hold or banish the Stone Rumbler beside him.",
+    "Interrupt Lightning Bolt and kill the Earthgrab Totem, which roots."
+   ],
+   "approx": true
   },
   {
    "id": "agathelos",
@@ -331,16 +336,12 @@
    "stops": [
     {
      "at": "entrance",
-     "text": "Zone in and follow the thorn tunnel.",
+     "text": "Zone in and follow the thorn tunnel. It bends right and ends at a fork. A thorn wall closes the left branch: go right.",
      "title": "Entrance"
     },
     {
-     "at": "roogug",
-     "text": "The tunnel bends right to a fork. Take the left branch and stay on the high path: it curves right, all the way round. Cross the camp at the end, then bear left onto his platform. You can skip him: take the right branch at the fork instead."
-    },
-    {
      "at": "aggem",
-     "text": "Back to the fork. Go straight on, past the way to the entrance on the right, and through the first camp. The path drops at the far end and curves left in a wide half circle. When it comes up again, turn sharp left into the row of camps. He is at the far end, on the right."
+     "text": "Right at the fork and through the first camp. The path drops at the far end and curves left in a wide half circle. When it comes up again, turn sharp left into the row of camps. He is at the far end, on the right."
     },
     {
      "at": "jargba",
@@ -355,8 +356,12 @@
      "text": "Back down the slope, then sharp right at its foot. Go through the Quilguards' camp and out onto the vine bridge. He is not always there. Fight in the middle of the vine: whoever is knocked off falls into the trench and pulls what is down there."
     },
     {
+     "at": "roogug",
+     "text": "Over the next bridge, which bends left to a wide platform. He is in the group on the left, before the long vine."
+    },
+    {
      "at": "agathelos",
-     "text": "Straight on over the bridges and along the long vine. At its end bear left into the bat cave. Cross it to the far end, where Ward Keepers and Ward Guardians stand at a magic ward. Clear them. The tunnel behind the ward bends left to him."
+     "text": "On along the long vine. At its end bear left into the bat cave. Cross it to the far end, where Ward Keepers and Ward Guardians stand at a magic ward. Clear them. The tunnel behind the ward bends left to him."
     },
     {
      "at": "blind",
